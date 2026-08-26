@@ -3,7 +3,7 @@
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
-import { contactLinks, experience, projects, skills } from './data'
+import { contactLinks, experience, profile, projects, skills } from './data'
 
 function OrbitalMark() {
   return <div className="orbital-mark" aria-hidden="true"><span /><span /><span /></div>
@@ -51,9 +51,9 @@ export function PortfolioClient() {
 
       <section id="top" className="hero-section section-pad">
         <motion.div className="hero-copy" style={{ y: heroY }}>
-          <p className="eyebrow reveal">Independent designer <span className="accent">+</span> developer</p>
+          <p className="eyebrow reveal">Full-Stack Developer <span className="accent">+</span> Product Builder</p>
           <h1 className="hero-title">Interfaces<br /><em>with intent.</em></h1>
-          <div className="hero-bottom"><p className="hero-description">I&apos;m Heet Viradiya — I shape digital products, visual systems, and the moments in between.</p><a href="#work" className="circle-link magnetic" onPointerMove={magnetic} onPointerLeave={resetMagnetic} aria-label="Scroll to selected work"><ArrowDownRight size={25} /></a></div>
+          <div className="hero-bottom"><p className="hero-description">{profile.intro}</p><a href="#work" className="circle-link magnetic" onPointerMove={magnetic} onPointerLeave={resetMagnetic} aria-label="Scroll to selected work"><ArrowDownRight size={25} /></a></div>
         </motion.div>
         <div className="hero-index mono">01 <span>/</span> 04</div>
       </section>
@@ -66,7 +66,7 @@ export function PortfolioClient() {
 
       <section className="skills-section section-pad">
         <div className="section-label mono">( What I bring )</div>
-        <div className="skills-layout"><div className="skills-heading"><span className="giant-number">08</span><p>tools, instincts,<br />and a little magic.</p></div><div className="skill-list">{skills.map((skill, i) => <motion.div key={skill} className="skill-row" initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}><span className="mono">0{i + 1}</span><span>{skill}</span><ArrowUpRight size={17} /></motion.div>)}</div></div>
+        <div className="skills-layout"><div className="skills-heading"><span className="giant-number">{String(skills.length).padStart(2, '0')}</span><p>tools, instincts,<br />and a little magic.</p></div><div className="skill-list">{skills.map((skill, i) => <motion.div key={skill} className="skill-row" initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}><span className="mono">0{i + 1}</span><span>{skill}</span><ArrowUpRight size={17} /></motion.div>)}</div></div>
       </section>
 
       <section className="work-section section-pad" id="work">
@@ -76,7 +76,7 @@ export function PortfolioClient() {
 
       <section className="experience-section section-pad"><div className="section-label mono">( The path so far )</div><div className="experience-list">{experience.map(item => <div className="experience-row" key={item.year}><span className="mono">{item.year}</span><strong>{item.role}</strong><span>{item.place}</span></div>)}</div></section>
 
-      <section className="contact-section section-pad" id="contact"><div className="contact-top"><div className="section-label mono">( Let&apos;s make something )</div><span className="mono">04 <span>/</span> 04</span></div><h2>Have a good<br /><em>feeling?</em></h2><a className="contact-email" href="mailto:hello@heetviradiya.dev">hello@heetviradiya.dev <ArrowUpRight size={28} /></a><div className="contact-footer">{contactLinks.map(link => <a key={link.label} href={link.href}>{link.label}</a>)}<span className="mono">© 2026 HV</span></div></section>
+      <section className="contact-section section-pad" id="contact"><div className="contact-top"><div className="section-label mono">( Let&apos;s make something )</div><span className="mono">04 <span>/</span> 04</span></div><h2>Have a good<br /><em>feeling?</em></h2><a className="contact-email" href={`mailto:${profile.email}`}>{profile.email} <ArrowUpRight size={28} /></a><div className="contact-footer">{contactLinks.map(link => <a key={link.label} href={link.href}>{link.label}</a>)}<span className="mono">© 2026 HV</span></div></section>
     </main>
   )
 }
