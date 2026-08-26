@@ -11,7 +11,21 @@ function OrbitalMark() {
 
 export function PortfolioClient() {
   const [open, setOpen] = useState(false)
+  const [scrollDirection, setScrollDirection] = useState<'up' | 'down'>('down')
   const shellRef = useRef<HTMLElement>(null)
+  const lastScrollY = useRef(0)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const currentY = window.scrollY
+      if (Math.abs(currentY - lastScrollY.current) > 4) {
+        setScrollDirection(currentY < lastScrollY.current ? 'up' : 'down')
+        lastScrollY.current = currentY
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   useEffect(() => {
     const shell = shellRef.current
@@ -39,7 +53,7 @@ export function PortfolioClient() {
   const heroY = useTransform(smoothProgress, [0, 0.25], [0, -90])
 
   return (
-    <main ref={shellRef} className="site-shell">
+    <main ref={shellRef} className={`site-shell scroll-direction-${scrollDirection}`}>
       <motion.div className="progress-line" style={{ scaleX: smoothProgress }} />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Heet Viradiya home"><OrbitalMark /><span>HV<span className="accent">/</span>26</span></a>
