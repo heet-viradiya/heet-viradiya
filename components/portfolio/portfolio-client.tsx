@@ -2,7 +2,7 @@
 
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { contactLinks, experience, projects, skills } from './data'
 
 function OrbitalMark() {
@@ -11,12 +11,35 @@ function OrbitalMark() {
 
 export function PortfolioClient() {
   const [open, setOpen] = useState(false)
+  const shellRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const shell = shellRef.current
+    if (!shell || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const onMove = (event: PointerEvent) => {
+      shell.style.setProperty('--pointer-x', `${event.clientX}px`)
+      shell.style.setProperty('--pointer-y', `${event.clientY}px`)
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => window.removeEventListener('pointermove', onMove)
+  }, [])
+
+  const magnetic = (event: React.PointerEvent<HTMLElement>) => {
+    const target = event.currentTarget
+    const rect = target.getBoundingClientRect()
+    target.style.setProperty('--mx', `${(event.clientX - (rect.left + rect.width / 2)) * 0.12}px`)
+    target.style.setProperty('--my', `${(event.clientY - (rect.top + rect.height / 2)) * 0.12}px`)
+  }
+  const resetMagnetic = (event: React.PointerEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty('--mx', '0px')
+    event.currentTarget.style.setProperty('--my', '0px')
+  }
   const { scrollYProgress } = useScroll()
   const smoothProgress = useSpring(scrollYProgress, { stiffness: 80, damping: 30 })
   const heroY = useTransform(smoothProgress, [0, 0.25], [0, -90])
 
   return (
-    <main className="site-shell">
+    <main ref={shellRef} className="site-shell">
       <motion.div className="progress-line" style={{ scaleX: smoothProgress }} />
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Heet Viradiya home"><OrbitalMark /><span>HV<span className="accent">/</span>26</span></a>
@@ -30,7 +53,7 @@ export function PortfolioClient() {
         <motion.div className="hero-copy" style={{ y: heroY }}>
           <p className="eyebrow reveal">Independent designer <span className="accent">+</span> developer</p>
           <h1 className="hero-title">Interfaces<br /><em>with intent.</em></h1>
-          <div className="hero-bottom"><p className="hero-description">I&apos;m Heet Viradiya — I shape digital products, visual systems, and the moments in between.</p><a href="#work" className="circle-link" aria-label="Scroll to selected work"><ArrowDownRight size={25} /></a></div>
+          <div className="hero-bottom"><p className="hero-description">I&apos;m Heet Viradiya — I shape digital products, visual systems, and the moments in between.</p><a href="#work" className="circle-link magnetic" onPointerMove={magnetic} onPointerLeave={resetMagnetic} aria-label="Scroll to selected work"><ArrowDownRight size={25} /></a></div>
         </motion.div>
         <div className="hero-index mono">01 <span>/</span> 04</div>
       </section>
