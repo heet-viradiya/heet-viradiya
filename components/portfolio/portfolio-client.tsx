@@ -14,14 +14,21 @@ export function PortfolioClient() {
   const [scrollDirection, setScrollDirection] = useState<'up' | 'down'>('down')
   const shellRef = useRef<HTMLElement>(null)
   const lastScrollY = useRef(0)
+  const scrollTick = useRef<number | null>(null)
 
   useEffect(() => {
     const onScroll = () => {
-      const currentY = window.scrollY
-      if (Math.abs(currentY - lastScrollY.current) > 4) {
-        setScrollDirection(currentY < lastScrollY.current ? 'up' : 'down')
-        lastScrollY.current = currentY
-      }
+      if (scrollTick.current) return
+      scrollTick.current = window.requestAnimationFrame(() => {
+        const currentY = window.scrollY
+        const delta = currentY - lastScrollY.current
+        if (Math.abs(delta) > 2) {
+          setScrollDirection(delta < 0 ? 'up' : 'down')
+          shellRef.current?.style.setProperty('--scroll-drift', `${Math.max(-1, Math.min(1, delta / 18))}`)
+          lastScrollY.current = currentY
+        }
+        scrollTick.current = null
+      })
     }
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -74,9 +81,11 @@ export function PortfolioClient() {
 
       <section className="manifesto-section section-pad" id="about">
         <div className="section-label mono">( A little context )</div>
-        <div className="manifesto"><p>I care about the space where <span className="muted">clarity</span> meets character.</p><p className="indent">Digital experiences should feel <span className="accent-text">considered</span> — not decorated.</p></div>
+        <div className="manifesto"><p className="kinetic-line">I care about the space where <span className="muted">clarity</span> meets character.</p><p className="indent kinetic-line">Digital experiences should feel <span className="accent-text">considered</span> — not decorated.</p></div>
         <div className="manifesto-foot"><span>Scroll to explore</span><span className="rule" /><span className="mono">02</span></div>
       </section>
+
+      <div className="scroll-signal" aria-hidden="true"><span>BUILD WITH INTENT</span><span>BUILD WITH INTENT</span><span>BUILD WITH INTENT</span><span>BUILD WITH INTENT</span></div>
 
       <section className="skills-section section-pad">
         <div className="section-label mono">( What I bring )</div>
