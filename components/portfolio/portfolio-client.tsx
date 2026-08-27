@@ -2,11 +2,17 @@
 
 import { motion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { contactLinks, experience, profile, projects, skills } from './data'
+
+function WordReveal({ children, className = '' }: { children: string; className?: string }) {
+  return <span className={`word-reveal ${className}`}>{children.split(' ').map((word, index) => <motion.span key={`${word}-${index}`} className="reveal-word" initial={{ color: 'var(--muted)' }} whileInView={{ color: 'var(--foreground)' }} viewport={{ once: false, amount: .65 }} transition={{ duration: .45, delay: index * .045, ease: 'easeOut' }}>{word}{index < children.split(' ').length - 1 ? ' ' : ''}</motion.span>)}</span>
+}
 
 export function PortfolioClient() {
   const [open, setOpen] = useState(false)
+  const [dark, setDark] = useState(false)
+  useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light' }, [dark])
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 30 })
   const heroY = useTransform(progress, [0, 0.22], [0, -80])
@@ -21,7 +27,7 @@ export function PortfolioClient() {
           <a href="#about" onClick={() => setOpen(false)}>About</a>
           <a href="#contact" onClick={() => setOpen(false)}>Contact</a>
         </nav>
-        <button className="editorial-menu" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X size={20} /> : <Menu size={20} />}</button>
+        <div className="header-actions"><button className="theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}><span className="theme-dot" /> {dark ? 'Light' : 'Dark'}</button><button className="editorial-menu" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X size={20} /> : <Menu size={20} />}</button></div>
       </header>
 
       <section id="top" className="editorial-hero">
@@ -35,7 +41,7 @@ export function PortfolioClient() {
 
       <section id="about" className="editorial-about editorial-section">
         <div className="section-kicker"><span>(01)</span><span>About the approach</span></div>
-        <div className="about-grid"><p className="about-lede">I build digital products that are <i>useful, clear,</i> and made to last.</p><div className="about-copy"><p>From academic systems to community platforms, I turn complex requirements into focused experiences.</p><p>My work sits between product thinking, thoughtful interfaces, and reliable full-stack engineering.</p></div></div>
+        <div className="about-grid"><p className="about-lede"><WordReveal>I build digital products that are useful, clear, and made to last.</WordReveal></p><div className="about-copy"><p>From academic systems to community platforms, I turn complex requirements into focused experiences.</p><p>My work sits between product thinking, thoughtful interfaces, and reliable full-stack engineering.</p></div></div>
       </section>
 
       <section id="work" className="editorial-work editorial-section">
@@ -45,7 +51,7 @@ export function PortfolioClient() {
 
       <section className="editorial-values editorial-section">
         <div className="section-kicker"><span>(03)</span><span>What I bring</span></div>
-        <div className="values-grid"><p className="values-lede">Good work is a balance of <i>precision</i> and curiosity.</p><div className="skill-columns">{skills.map((skill, i) => <div className="skill-line" key={skill}><span>{String(i + 1).padStart(2, '0')}</span><strong>{skill}</strong></div>)}</div></div>
+        <div className="values-grid"><p className="values-lede"><WordReveal>Good work is a balance of precision and curiosity.</WordReveal></p><div className="skill-columns">{skills.map((skill, i) => <div className="skill-line" key={skill}><span>{String(i + 1).padStart(2, '0')}</span><strong>{skill}</strong></div>)}</div></div>
       </section>
 
       <section className="editorial-background editorial-section">
