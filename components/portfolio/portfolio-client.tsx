@@ -2,7 +2,7 @@
 
 import { motion, useMotionValue, useScroll, useSpring, useTransform } from 'framer-motion'
 import { ArrowDownRight, ArrowUpRight, Menu, X } from 'lucide-react'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { contactLinks, experience, profile, projects, skills } from './data'
 
 function Words({ children }: { children: string }) {
@@ -28,7 +28,6 @@ export function PortfolioClient() {
   const cursorY = useMotionValue(0)
   const smoothX = useSpring(cursorX, { stiffness: 160, damping: 22 })
   const smoothY = useSpring(cursorY, { stiffness: 160, damping: 22 })
-  const orbitSkills = useMemo(() => skills.slice(0, 8), [])
 
   useEffect(() => { const saved = window.localStorage.getItem('heet-theme'); const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches; setDark(saved ? saved === 'dark' : prefersDark) }, [])
   useEffect(() => { document.documentElement.dataset.theme = dark ? 'dark' : 'light'; window.localStorage.setItem('heet-theme', dark ? 'dark' : 'light') }, [dark])
@@ -40,7 +39,7 @@ export function PortfolioClient() {
     {preview && <motion.div className="cursor-preview" style={{ x: smoothX, y: smoothY }} initial={{ opacity: 0, scale: .8 }} animate={{ opacity: 1, scale: 1 }}><small>{preview.project.year} / {preview.project.type}</small><strong>{preview.project.title}</strong><span>{preview.project.tags.join(' · ')}</span><em>VIEW PROJECT ↗</em></motion.div>}
     <header className="editorial-header"><a href="#top" className="editorial-logo" aria-label="Heet Viradiya home">HV<span>.</span></a><nav className={open ? 'editorial-nav is-open' : 'editorial-nav'} aria-label="Main navigation">{[['work','Work'],['about','About'],['contact','Contact']].map(([id,label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}</nav><div className="header-actions"><button className="theme-toggle" onClick={() => setDark(!dark)} aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}><span className="theme-dot" /> {dark ? 'Light' : 'Dark'}</button><button className="editorial-menu" onClick={() => setOpen(!open)} aria-label={open ? 'Close menu' : 'Open menu'}>{open ? <X size={20} /> : <Menu size={20} />}</button></div></header>
 
-    <section id="top" className="editorial-hero"><motion.div className="editorial-hero-copy" style={{ y: heroY }}><p className="eyebrow">Portfolio / 2026</p><h1>Heet<br /><i>Viradiya</i></h1><div className="hero-intro"><p>{profile.intro}</p><a href="#work" className="text-link">Explore work <ArrowDownRight size={18} /></a></div><div className="hero-orbit" aria-hidden="true">{orbitSkills.map((skill, i) => <span key={skill} style={{ ['--i' as string]: i }}>{skill}</span>)}</div></motion.div><div className="hero-aside"><span>Full-stack developer<br />& product builder</span><span>{profile.location}</span></div></section>
+    <section id="top" className="editorial-hero"><motion.div className="editorial-hero-copy" style={{ y: heroY }}><p className="eyebrow">Portfolio / 2026</p><h1>Heet<br /><i>Viradiya</i></h1><div className="hero-intro"><p>{profile.intro}</p><a href="#work" className="text-link">Explore work <ArrowDownRight size={18} /></a></div></motion.div><div className="hero-aside"><span>Full-stack developer<br />& product builder</span><span>{profile.location}</span></div></section>
 
     <section id="about" className="editorial-about editorial-section"><div className="section-kicker"><span>(01)</span><span>About the approach</span></div><div className="about-grid"><p className="about-lede"><Words>I build digital products that are useful, clear, and made to last.</Words></p><div className="about-copy"><p><Words>From academic systems to community platforms, I turn complex requirements into focused experiences.</Words></p><p>My work sits between product thinking, thoughtful interfaces, and reliable full-stack engineering.</p></div></div></section>
 
