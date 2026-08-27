@@ -3,8 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
-  title: 'Heet Viradiya — Designer + Developer',
-  description: 'The portfolio of Heet Viradiya, an independent designer and developer shaping digital products with intent.',
+  title: 'Heet Viradiya — Full-Stack Developer',
+  description: 'The portfolio of Heet Viradiya, a full-stack developer and product builder creating useful, clear digital experiences.',
   generator: 'v0.app',
 }
 
