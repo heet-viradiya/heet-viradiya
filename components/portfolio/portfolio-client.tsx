@@ -1,6 +1,6 @@
-"use client";
+"use client"
 
-import { motion, useScroll, useSpring, useTransform } from "framer-motion";
+import { motion, useScroll, useSpring, useTransform } from "framer-motion"
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -8,9 +8,19 @@ import {
   Copy,
   Menu,
   X,
-} from "lucide-react";
-import { useEffect, useRef, useState } from "react";
-import { portfolioData } from "./portfolio_data";
+} from "lucide-react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useTheme } from "next-themes"
+import { portfolioData } from "./portfolio_data"
+
+const emptySubscribe = () => () => {}
+function useMounted() {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  )
+}
 
 const {
   contactLinks,
@@ -21,7 +31,7 @@ const {
   sections,
   footer,
   navigation,
-} = portfolioData;
+} = portfolioData
 
 function Words({ children }: { children: string }) {
   return (
@@ -41,10 +51,10 @@ function Words({ children }: { children: string }) {
         </motion.span>
       ))}
     </span>
-  );
+  )
 }
 function StatusLine() {
-  const [time, setTime] = useState("");
+  const [time, setTime] = useState("")
   useEffect(() => {
     const update = () =>
       setTime(
@@ -52,73 +62,71 @@ function StatusLine() {
           timeZone: "Asia/Kolkata",
           hour: "2-digit",
           minute: "2-digit",
-        }).format(new Date()),
-      );
-    update();
-    const id = window.setInterval(update, 60000);
-    return () => window.clearInterval(id);
-  }, []);
+        }).format(new Date())
+      )
+    update()
+    const id = window.setInterval(update, 60000)
+    return () => window.clearInterval(id)
+  }, [])
   return (
     <div className="status-line">
       <span className="status-pulse" /> {profile.availability.toUpperCase()}{" "}
       <span>{profile.location.toUpperCase()}</span>
       <span>LOCAL TIME {time}</span>
     </div>
-  );
+  )
 }
 
 export function PortfolioClient() {
+  const { resolvedTheme, setTheme } = useTheme()
+  const mounted = useMounted()
   const [open, setOpen] = useState(false),
-    [dark, setDark] = useState(false),
     [active, setActive] = useState("ABOUT"),
     [copied, setCopied] = useState(false),
     [preview, setPreview] = useState<{
-      project: (typeof projects)[number];
-      x: number;
-      y: number;
-    } | null>(null);
-  const shellRef = useRef<HTMLElement>(null);
+      project: (typeof projects)[number]
+      x: number
+      y: number
+    } | null>(null)
+  const shellRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll(),
     progress = useSpring(scrollYProgress, { stiffness: 80, damping: 30 }),
-    heroY = useTransform(progress, [0, 0.22], [0, -80]);
+    heroY = useTransform(progress, [0, 0.22], [0, -80])
+
   useEffect(() => {
-    const saved = window.localStorage.getItem("heet-theme");
-    setDark(
-      saved
-        ? saved === "dark"
-        : window.matchMedia("(prefers-color-scheme: dark)").matches,
-    );
-  }, []);
+    const saved = window.localStorage.getItem("heet-theme")
+    if (saved && !window.localStorage.getItem("theme")) {
+      setTheme(saved)
+    }
+  }, [setTheme])
+
+  const isDark = mounted ? resolvedTheme === "dark" : false
+
   useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-    window.localStorage.setItem("heet-theme", dark ? "dark" : "light");
-  }, [dark]);
-  useEffect(() => {
-    const ids = ["about", "work", "values", "background", "contact"];
+    const ids = ["about", "work", "values", "background", "contact"]
     const obs = new IntersectionObserver(
       (entries) =>
         entries.forEach(
           (entry) =>
-            entry.isIntersecting && setActive(entry.target.id.toUpperCase()),
+            entry.isIntersecting && setActive(entry.target.id.toUpperCase())
         ),
-      { rootMargin: "-35% 0px -55% 0px" },
-    );
+      { rootMargin: "-35% 0px -55% 0px" }
+    )
     ids.forEach(
       (id) =>
-        document.getElementById(id) &&
-        obs.observe(document.getElementById(id)!),
-    );
-    return () => obs.disconnect();
-  }, []);
+        document.getElementById(id) && obs.observe(document.getElementById(id)!)
+    )
+    return () => obs.disconnect()
+  }, [])
   const copyEmail = async () => {
-    await navigator.clipboard?.writeText(profile.email);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  };
+    await navigator.clipboard?.writeText(profile.email)
+    setCopied(true)
+    window.setTimeout(() => setCopied(false), 1800)
+  }
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
-    setOpen(false);
-  };
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+    setOpen(false)
+  }
   return (
     <main ref={shellRef} className="editorial-shell" id="top">
       <motion.div className="progress-line" style={{ scaleX: progress }} />
@@ -164,10 +172,13 @@ export function PortfolioClient() {
         <div className="header-actions">
           <button
             className="theme-toggle"
-            onClick={() => setDark(!dark)}
-            aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
+            onClick={() =>
+              setTheme(resolvedTheme === "dark" ? "light" : "dark")
+            }
+            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
           >
-            <span className="theme-dot" /> {dark ? "Light" : "Dark"}
+            <span className="theme-dot" />{" "}
+            {mounted ? (isDark ? "Light" : "Dark") : "Dark"}
           </button>
           <button
             className="editorial-menu"
@@ -394,5 +405,5 @@ export function PortfolioClient() {
         </footer>
       </section>
     </main>
-  );
+  )
 }

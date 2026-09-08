@@ -1,7 +1,7 @@
-import { portfolioData } from "./portfolio_data";
+import { portfolioData } from "./portfolio_data"
 
-export { portfolioData };
-export type { PortfolioProject } from "./portfolio_data";
+export { portfolioData }
+export type { PortfolioProject } from "./portfolio_data"
 
 export const {
   profile,
@@ -12,5 +12,5 @@ export const {
   contactLinks,
   sections,
   footer,
-} = portfolioData;
-export const skills = skillGroups.flatMap((group) => group.items);
+} = portfolioData
+export const skills = skillGroups.flatMap((group) => group.items)

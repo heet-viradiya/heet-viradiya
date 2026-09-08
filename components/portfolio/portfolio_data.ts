@@ -124,6 +124,6 @@ export const portfolioData = {
   ],
   sections: ["ABOUT", "WORK", "VALUES", "BACKGROUND", "CONTACT"],
   footer: "© 2026 Heet Viradiya",
-} as const;
+} as const
 
-export type PortfolioProject = (typeof portfolioData.projects)[number];
+export type PortfolioProject = (typeof portfolioData.projects)[number]
