@@ -14,14 +14,11 @@ interface HeroProps {
 export function Hero({ heroY, onNavigate }: HeroProps) {
   return (
     <section className="relative block border-b border-line px-[6vw] pt-16 pb-12 min-[701px]:flex min-[701px]:items-end min-[701px]:justify-between min-[701px]:px-[9vw] min-[701px]:pt-20 min-[701px]:pb-14 lg:pt-53 lg:pb-23">
-      <motion.div
-        className="relative w-full max-w-[850px]"
-        style={{ y: heroY }}
-      >
-        <p className="font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase">
+      <motion.div className="relative w-full max-w-212.5" style={{ y: heroY }}>
+        <p className="font-mono text-[11px] tracking-widest text-muted-foreground uppercase">
           Portfolio / 2026
         </p>
-        <h1 className="mt-4 mb-8 font-serif text-[clamp(5rem,23vw,9rem)] leading-[0.78] font-normal tracking-[-0.1em] text-foreground min-[701px]:mt-4 min-[701px]:mb-10 min-[701px]:text-[clamp(5.5rem,15vw,15rem)] lg:mt-5 lg:mb-12">
+        <h1 className="mt-4 mb-8 font-serif text-[clamp(5rem,23vw,9rem)] leading-[0.78] font-normal -tracking-widest text-foreground min-[701px]:mt-4 min-[701px]:mb-10 min-[701px]:text-[clamp(5.5rem,15vw,15rem)] lg:mt-5 lg:mb-12">
           Heet
           <br />
           <i className="font-serif font-normal text-muted-foreground">
@@ -29,12 +26,12 @@ export function Hero({ heroY, onNavigate }: HeroProps) {
           </i>
         </h1>
         <div className="block min-[701px]:flex min-[701px]:items-end min-[701px]:gap-[8vw]">
-          <p className="mb-[34px] max-w-[300px] text-[15px] leading-normal text-muted-foreground min-[701px]:mb-0">
+          <p className="mb-8.5 max-w-75 text-[15px] leading-normal text-muted-foreground min-[701px]:mb-0">
             {profile.intro}
           </p>
           <div className="flex flex-wrap items-center gap-7 min-[701px]:flex-nowrap">
             <button
-              className="inline-flex cursor-pointer items-center gap-2.5 border-b border-foreground pb-2 font-mono text-xs tracking-[0.1em] text-foreground uppercase transition-[gap,color] duration-300 hover:gap-[18px]"
+              className="inline-flex cursor-pointer items-center gap-2.5 border-b border-foreground pb-2 font-mono text-xs tracking-widest text-foreground uppercase transition-[gap,color] duration-300 hover:gap-4.5"
               onClick={() => onNavigate("work")}
             >
               Explore work <ArrowDownRight size={18} />

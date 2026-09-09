@@ -10,14 +10,14 @@ export default function NotFound() {
           className="font-serif text-2xl tracking-[-0.08em]"
           aria-label="Home"
         >
-          HV<span className="text-[var(--accent)]">.</span>
+          HV<span className="text-accent">.</span>
         </Link>
         <div className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
           404 / Page Not Found
         </div>
       </header>
 
-      <section className="flex flex-1 flex-col items-center justify-center px-6 py-28 text-center">
+      <section className="flex flex-1 flex-col items-center justify-center px-6 pt-15 pb-24 text-center">
         <div className="mx-auto flex max-w-2xl flex-col items-center">
           <p className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
             Error (404)
@@ -39,7 +39,7 @@ export default function NotFound() {
           <div className="flex items-center justify-center gap-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 border-b border-foreground pb-2 font-mono text-xs tracking-[0.1em] text-foreground uppercase transition-[gap,color] duration-300 hover:gap-[18px]"
+              className="inline-flex items-center gap-2.5 border-b border-foreground pb-2 font-mono text-xs tracking-widest text-foreground uppercase transition-[gap,color] duration-300 hover:gap-4.5"
             >
               Return to portfolio <ArrowUpRight size={18} />
             </Link>
@@ -47,7 +47,7 @@ export default function NotFound() {
         </div>
       </section>
 
-      <footer className="flex items-center justify-between border-t border-[var(--line)] px-6 py-6 font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase md:px-12 lg:px-16">
+      <footer className="flex items-center justify-between border-t border-line px-6 py-6 font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase md:px-12 lg:px-16">
         <span>Heet Viradiya</span>
         <span>HV. · 2026</span>
       </footer>
