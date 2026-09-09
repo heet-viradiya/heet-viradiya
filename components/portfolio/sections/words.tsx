@@ -6,11 +6,11 @@ export function Words({ children }: { children: string }) {
   const words = children.split(" ")
 
   return (
-    <span className="word-reveal" aria-label={children}>
+    <span className="inline" aria-label={children}>
       {words.map((word, i) => (
         <motion.span
           key={`${word}-${i}`}
-          className="reveal-word"
+          className="inline transition-colors duration-300"
           aria-hidden="true"
           initial={{ color: "var(--muted)" }}
           whileInView={{ color: "var(--foreground)" }}

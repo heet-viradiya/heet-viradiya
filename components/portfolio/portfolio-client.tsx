@@ -53,7 +53,11 @@ export function PortfolioClient() {
   }
 
   return (
-    <main ref={shellRef} className="editorial-shell" id="top">
+    <main
+      ref={shellRef}
+      className="overflow-x-clip overflow-y-visible"
+      id="top"
+    >
       <ProgressBar progress={progress} />
       <SectionMarker active={active} />
       <CursorPreview preview={preview} />

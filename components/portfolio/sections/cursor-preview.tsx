@@ -14,17 +14,23 @@ export function CursorPreview({ preview }: { preview: PreviewState }) {
 
   return (
     <motion.div
-      className="cursor-preview"
+      className="pointer-events-none fixed z-50 flex w-[220px] max-w-[calc(100vw-32px)] flex-col gap-2 border border-[var(--line)] bg-[var(--card)] p-4 text-[var(--card-foreground)] shadow-[12px_12px_0_var(--accent)]"
       style={{ left: preview.x, top: preview.y }}
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
     >
-      <small>
+      <small className="font-mono text-[9px] uppercase text-muted-foreground">
         {preview.project.year} / {preview.project.type}
       </small>
-      <strong>{preview.project.title}</strong>
-      <span>{preview.project.tags.join(" · ")}</span>
-      <em>CASE STUDY ↗</em>
+      <strong className="font-serif text-[24px] font-normal leading-tight text-foreground">
+        {preview.project.title}
+      </strong>
+      <span className="font-mono text-[9px] uppercase text-muted-foreground">
+        {preview.project.tags.join(" · ")}
+      </span>
+      <em className="font-mono text-[9px] not-italic text-[var(--accent)]">
+        CASE STUDY ↗
+      </em>
     </motion.div>
   )
 }
