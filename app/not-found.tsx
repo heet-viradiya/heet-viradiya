@@ -12,18 +12,18 @@ export default function NotFound() {
         >
           HV<span className="text-[var(--accent)]">.</span>
         </Link>
-        <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+        <div className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
           404 / Page Not Found
         </div>
       </header>
 
       <section className="flex flex-1 flex-col items-center justify-center px-6 py-28 text-center">
         <div className="mx-auto flex max-w-2xl flex-col items-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">
+          <p className="font-mono text-[11px] tracking-[0.18em] text-muted-foreground uppercase">
             Error (404)
           </p>
 
-          <h1 className="my-6 text-center font-serif text-[clamp(4.5rem,13vw,11rem)] font-normal leading-[0.82] tracking-[-0.08em]">
+          <h1 className="my-6 text-center font-serif text-[clamp(4.5rem,13vw,11rem)] leading-[0.82] font-normal tracking-[-0.08em]">
             Lost in
             <br />
             <i className="font-serif font-normal text-muted-foreground">
@@ -39,7 +39,7 @@ export default function NotFound() {
           <div className="flex items-center justify-center gap-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 border-b border-foreground pb-2 font-mono text-xs uppercase tracking-[0.1em] text-foreground transition-[gap,color] duration-300 hover:gap-[18px]"
+              className="inline-flex items-center gap-2.5 border-b border-foreground pb-2 font-mono text-xs tracking-[0.1em] text-foreground uppercase transition-[gap,color] duration-300 hover:gap-[18px]"
             >
               Return to portfolio <ArrowUpRight size={18} />
             </Link>

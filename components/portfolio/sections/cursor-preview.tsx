@@ -19,16 +19,16 @@ export function CursorPreview({ preview }: { preview: PreviewState }) {
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
     >
-      <small className="font-mono text-[9px] uppercase text-muted-foreground">
+      <small className="font-mono text-[9px] text-muted-foreground uppercase">
         {preview.project.year} / {preview.project.type}
       </small>
-      <strong className="font-serif text-[24px] font-normal leading-tight text-foreground">
+      <strong className="font-serif text-[24px] leading-tight font-normal text-foreground">
         {preview.project.title}
       </strong>
-      <span className="font-mono text-[9px] uppercase text-muted-foreground">
+      <span className="font-mono text-[9px] text-muted-foreground uppercase">
         {preview.project.tags.join(" · ")}
       </span>
-      <em className="font-mono text-[9px] not-italic text-[var(--accent)]">
+      <em className="font-mono text-[9px] text-[var(--accent)] not-italic">
         CASE STUDY ↗
       </em>
     </motion.div>

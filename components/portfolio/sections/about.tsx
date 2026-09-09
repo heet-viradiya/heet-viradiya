@@ -31,7 +31,7 @@ export function About() {
       className="border-b border-line px-6 py-20 md:px-12 md:py-28 lg:px-16 lg:py-32"
     >
       {/* Section Kicker */}
-      <div className="mb-14 flex items-center justify-between border-b border-[var(--line)]/60 pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+      <div className="mb-14 flex items-center justify-between border-b border-[var(--line)]/60 pb-4 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
         <span>(01) About</span>
         <span>Philosophy &amp; Approach</span>
         <span className="hidden sm:inline">Craft / Mindset</span>
@@ -39,7 +39,7 @@ export function About() {
 
       {/* Main Lede Statement */}
       <div className="mb-20 max-w-4xl">
-        <p className="font-serif text-[clamp(2.4rem,5.5vw,5rem)] font-normal leading-[1.05] tracking-tight text-foreground">
+        <p className="font-serif text-[clamp(2.4rem,5.5vw,5rem)] leading-[1.05] font-normal tracking-tight text-foreground">
           <Words>
             I build digital products that are useful, clear, and made to last.
           </Words>
@@ -68,10 +68,10 @@ export function About() {
       {/* Availability Footer Note */}
       <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--line)]/60 pt-8">
         <div className="flex items-center gap-3 font-mono text-[12px] text-muted-foreground">
-          <span className="inline-block h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />
+          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" />
           <span>{profile.availability}</span>
         </div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
+        <div className="font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase">
           Next.js · TypeScript · Full-Stack
         </div>
       </div>

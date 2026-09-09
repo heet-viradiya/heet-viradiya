@@ -18,10 +18,10 @@ export function Hero({ heroY, onNavigate }: HeroProps) {
         className="relative w-full max-w-[850px]"
         style={{ y: heroY }}
       >
-        <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground">
+        <p className="font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase">
           Portfolio / 2026
         </p>
-        <h1 className="mt-4 mb-8 font-serif text-[clamp(5rem,23vw,9rem)] font-normal leading-[0.78] tracking-[-0.1em] text-foreground min-[701px]:mt-4 min-[701px]:mb-10 min-[701px]:text-[clamp(5.5rem,15vw,15rem)] lg:mt-5 lg:mb-12">
+        <h1 className="mt-4 mb-8 font-serif text-[clamp(5rem,23vw,9rem)] leading-[0.78] font-normal tracking-[-0.1em] text-foreground min-[701px]:mt-4 min-[701px]:mb-10 min-[701px]:text-[clamp(5.5rem,15vw,15rem)] lg:mt-5 lg:mb-12">
           Heet
           <br />
           <i className="font-serif font-normal text-muted-foreground">
@@ -34,13 +34,13 @@ export function Hero({ heroY, onNavigate }: HeroProps) {
           </p>
           <div className="flex flex-wrap items-center gap-7 min-[701px]:flex-nowrap">
             <button
-              className="inline-flex cursor-pointer items-center gap-2.5 border-b border-foreground pb-2 font-mono text-xs uppercase tracking-[0.1em] text-foreground transition-[gap,color] duration-300 hover:gap-[18px]"
+              className="inline-flex cursor-pointer items-center gap-2.5 border-b border-foreground pb-2 font-mono text-xs tracking-[0.1em] text-foreground uppercase transition-[gap,color] duration-300 hover:gap-[18px]"
               onClick={() => onNavigate("work")}
             >
               Explore work <ArrowDownRight size={18} />
             </button>
             <button
-              className="cursor-pointer font-mono text-[11px] uppercase tracking-[0.12em] text-foreground transition-opacity duration-300 hover:opacity-45"
+              className="cursor-pointer font-mono text-[11px] tracking-[0.12em] text-foreground uppercase transition-opacity duration-300 hover:opacity-45"
               onClick={() => onNavigate("contact")}
             >
               Let&apos;s talk
@@ -48,7 +48,7 @@ export function Hero({ heroY, onNavigate }: HeroProps) {
           </div>
         </div>
       </motion.div>
-      <div className="mt-10 flex flex-row justify-between text-left font-mono text-[11px] uppercase leading-normal text-muted-foreground min-[701px]:mt-0 min-[701px]:flex-col min-[701px]:gap-7 min-[701px]:text-right">
+      <div className="mt-10 flex flex-row justify-between text-left font-mono text-[11px] leading-normal text-muted-foreground uppercase min-[701px]:mt-0 min-[701px]:flex-col min-[701px]:gap-7 min-[701px]:text-right">
         <span>
           Full-stack developer
           <br />

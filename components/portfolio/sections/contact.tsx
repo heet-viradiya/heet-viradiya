@@ -13,11 +13,11 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="flex min-h-[75vh] flex-col justify-between border-t border-[var(--line)] bg-[#181915] px-6 pt-14 pb-6 text-[#f3f1eb] dark:bg-[#0e0f0c] dark:text-[#f3f1eb] md:min-h-[80vh] md:px-12 md:pt-20 md:pb-8 lg:px-16 lg:pt-24 lg:pb-8"
+      className="flex min-h-[75vh] flex-col justify-between border-t border-[var(--line)] bg-[#181915] px-6 pt-14 pb-6 text-[#f3f1eb] md:min-h-[80vh] md:px-12 md:pt-20 md:pb-8 lg:px-16 lg:pt-24 lg:pb-8 dark:bg-[#0e0f0c] dark:text-[#f3f1eb]"
     >
       {/* Top Section Kicker */}
       <div>
-        <div className="mb-22 flex items-center justify-between border-b border-[var(--line)]/40 pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-[#898982]">
+        <div className="mb-22 flex items-center justify-between border-b border-[var(--line)]/40 pb-4 font-mono text-[11px] tracking-[0.14em] text-[#898982] uppercase">
           <span>(05)</span>
           <span>Get in touch</span>
           <span className="hidden sm:inline">Open for projects</span>
@@ -27,7 +27,7 @@ export function Contact() {
 
       {/* Main Left-Aligned Heading */}
       <div className="my-[4vw]">
-        <h2 className="font-serif text-[clamp(4.2rem,12vw,13rem)] font-normal leading-[0.78] tracking-[-0.1em] text-[#f3f1eb]">
+        <h2 className="font-serif text-[clamp(4.2rem,12vw,13rem)] leading-[0.78] font-normal tracking-[-0.1em] text-[#f3f1eb]">
           Let&apos;s make
           <br />
           <i className="font-serif font-normal text-[var(--accent)]">
@@ -44,12 +44,12 @@ export function Contact() {
             <span>{profile.email}</span>
             <ArrowUpRight
               size={26}
-              className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+              className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
             />
           </a>
 
           <button
-            className="flex cursor-pointer items-center gap-2 py-2 font-mono text-[11px] uppercase tracking-[0.1em] text-[#f3f1eb] transition-colors hover:text-[var(--accent)] focus-visible:outline-none"
+            className="flex cursor-pointer items-center gap-2 py-2 font-mono text-[11px] tracking-[0.1em] text-[#f3f1eb] uppercase transition-colors hover:text-[var(--accent)] focus-visible:outline-none"
             onClick={() => copy(profile.email)}
           >
             {copied ? <Check size={16} /> : <Copy size={16} />}
@@ -59,7 +59,7 @@ export function Contact() {
       </div>
 
       {/* Footer */}
-      <footer className="flex flex-wrap items-center gap-8 border-t border-[#898982]/30 pt-8 font-mono text-[11px] uppercase tracking-[0.08em] text-[#898982]">
+      <footer className="flex flex-wrap items-center gap-8 border-t border-[#898982]/30 pt-8 font-mono text-[11px] tracking-[0.08em] text-[#898982] uppercase">
         {contactLinks.map((link) => (
           <a
             key={link.label}

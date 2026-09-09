@@ -24,7 +24,7 @@ export function StatusLine() {
 
   return (
     <div className="flex flex-wrap items-center gap-5 font-mono text-[10px] tracking-[0.08em] text-muted-foreground">
-      <span className="inline-block h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />
+      <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" />
       <span>{profile.availability.toUpperCase()}</span>
       <span>{profile.location.toUpperCase()}</span>
       <span>LOCAL TIME {time}</span>

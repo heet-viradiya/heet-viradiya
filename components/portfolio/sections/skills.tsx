@@ -10,7 +10,7 @@ export function Skills() {
       className="border-b border-line px-6 py-20 md:px-12 md:py-28 lg:px-16 lg:py-32"
     >
       {/* Section Kicker */}
-      <div className="mb-14 flex items-center justify-between border-b border-[var(--line)]/60 pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+      <div className="mb-14 flex items-center justify-between border-b border-[var(--line)]/60 pb-4 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
         <span>(03) Tools &amp; Stack</span>
         <span>Technical Capabilities</span>
         <span className="hidden sm:inline">Modern Web Architecture</span>
@@ -18,7 +18,7 @@ export function Skills() {
 
       {/* Lede Quote */}
       <div className="mb-16 max-w-4xl">
-        <h2 className="font-serif text-[clamp(2.4rem,5.5vw,4.8rem)] font-normal leading-[1.05] tracking-tight text-foreground">
+        <h2 className="font-serif text-[clamp(2.4rem,5.5vw,4.8rem)] leading-[1.05] font-normal tracking-tight text-foreground">
           <Words>Good work is a balance of precision and curiosity.</Words>
         </h2>
       </div>

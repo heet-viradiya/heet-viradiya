@@ -5,8 +5,8 @@ export default function Loading() {
         <div className="font-serif text-3xl tracking-[-0.08em]">
           HV<span className="text-[var(--accent)]">.</span>
         </div>
-        <div className="mt-4 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
-          <span className="inline-block h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />
+        <div className="mt-4 flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+          <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-[var(--accent)]" />
           <span>Loading</span>
         </div>
       </div>

@@ -10,7 +10,7 @@ export function Background() {
       className="border-b border-line px-6 py-20 md:px-12 md:py-28 lg:px-16 lg:py-32"
     >
       {/* Section Kicker */}
-      <div className="mb-14 flex items-center justify-between border-b border-[var(--line)]/60 pb-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted-foreground">
+      <div className="mb-14 flex items-center justify-between border-b border-[var(--line)]/60 pb-4 font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
         <span>(04) Background</span>
         <span>Education &amp; Credentials</span>
         <span>Foundation</span>
@@ -18,8 +18,10 @@ export function Background() {
 
       {/* Lede Statement */}
       <div className="mb-16 max-w-4xl md:mb-20">
-        <h2 className="font-serif text-[clamp(2.4rem,5.5vw,4.8rem)] font-normal leading-[1.05] tracking-tight text-foreground">
-          <Words>A solid foundation in computer science and software craft.</Words>
+        <h2 className="font-serif text-[clamp(2.4rem,5.5vw,4.8rem)] leading-[1.05] font-normal tracking-tight text-foreground">
+          <Words>
+            A solid foundation in computer science and software craft.
+          </Words>
         </h2>
       </div>
 
@@ -48,7 +50,7 @@ export function Background() {
               </p>
             </div>
 
-            <div className="font-mono text-[11px] uppercase tracking-[0.1em] text-muted-foreground sm:text-right">
+            <div className="font-mono text-[11px] tracking-[0.1em] text-muted-foreground uppercase sm:text-right">
               Verified Institution
             </div>
           </div>
@@ -56,7 +58,7 @@ export function Background() {
       </div>
 
       {/* Proof Row */}
-      <div className="mt-20 grid grid-cols-1 gap-4 border-t border-[var(--line)]/60 pt-8 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground sm:grid-cols-3 sm:items-center">
+      <div className="mt-20 grid grid-cols-1 gap-4 border-t border-[var(--line)]/60 pt-8 font-mono text-[11px] tracking-[0.12em] text-muted-foreground uppercase sm:grid-cols-3 sm:items-center">
         <span>Architected with care</span>
         <strong className="text-center font-normal text-foreground">
           Next.js · React · TypeScript · AI

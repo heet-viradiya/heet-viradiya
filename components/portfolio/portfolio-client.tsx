@@ -18,7 +18,13 @@ import {
 } from "./sections"
 import type { PreviewState } from "./sections"
 
-const SECTION_IDS = ["about", "work", "values", "background", "contact"] as const
+const SECTION_IDS = [
+  "about",
+  "work",
+  "values",
+  "background",
+  "contact",
+] as const
 
 export function PortfolioClient() {
   const [open, setOpen] = useState(false)
