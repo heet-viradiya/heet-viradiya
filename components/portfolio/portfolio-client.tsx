@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react"
 import { useScroll, useSpring, useTransform } from "framer-motion"
+import { useLenis } from "lenis/react"
 import { useSectionTracker } from "@/hooks/use-section-tracker"
 import {
   ProgressBar,
@@ -23,6 +24,7 @@ export function PortfolioClient() {
   const [open, setOpen] = useState(false)
   const [preview, setPreview] = useState<PreviewState>(null)
   const shellRef = useRef<HTMLElement>(null)
+  const lenis = useLenis()
 
   const { scrollYProgress } = useScroll()
   const progress = useSpring(scrollYProgress, { stiffness: 80, damping: 30 })
@@ -31,7 +33,22 @@ export function PortfolioClient() {
   const active = useSectionTracker(SECTION_IDS)
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
+    if (id === "top") {
+      if (lenis) {
+        lenis.scrollTo(0, { duration: 1.2 })
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" })
+      }
+    } else {
+      const el = document.getElementById(id)
+      if (el) {
+        if (lenis) {
+          lenis.scrollTo(el, { duration: 1.2 })
+        } else {
+          el.scrollIntoView({ behavior: "smooth" })
+        }
+      }
+    }
     setOpen(false)
   }
 
