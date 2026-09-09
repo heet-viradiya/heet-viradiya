@@ -1,11 +1,30 @@
 import { Analytics } from "@vercel/analytics/next"
-import type { Viewport } from "next"
+import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 
+export const metadata: Metadata = {
+  title: "Heet Viradiya — Full-Stack Developer & Product Builder",
+  description:
+    "I build useful digital products from idea to interface — with thoughtful design and reliable full-stack engineering.",
+  openGraph: {
+    title: "Heet Viradiya — Full-Stack Developer & Product Builder",
+    description:
+      "I build useful digital products from idea to interface — with thoughtful design and reliable full-stack engineering.",
+    url: "https://heetviradiya.codes",
+    siteName: "Heet Viradiya",
+    locale: "en_US",
+    type: "website",
+  },
+  metadataBase: new URL("https://heetviradiya.codes"),
+}
+
 export const viewport: Viewport = {
-  colorScheme: "dark",
-  themeColor: "#11110f",
+  colorScheme: "dark light",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f1eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#121310" },
+  ],
   userScalable: true,
 }
 
