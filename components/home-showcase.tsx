@@ -338,6 +338,7 @@ export function HomeShowcase() {
                     <ProjectStage
                       project={project}
                       xray={xray}
+                      preload={idx === 0}
                       className="group-hover:scale-[1.012]"
                     />
                   </Link>
@@ -380,21 +381,53 @@ export function HomeShowcase() {
                           {project.stack.join(" · ")}
                         </p>
                       </div>
-                      <Link
-                        href={`/work/${project.slug}`}
-                        prefetch={true}
-                        transitionTypes={["nav-forward"]}
-                        className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
-                      >
-                        <span>Read Case Study</span>
-                        <HugeiconsIcon
-                          icon={ArrowRight02Icon}
-                          size={14}
-                          strokeWidth={1.75}
-                          className="transition-transform duration-300 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </Link>
+                      <div className="flex flex-col gap-2.5 pt-1">
+                        <Link
+                          href={`/work/${project.slug}`}
+                          prefetch={true}
+                          transitionTypes={["nav-forward"]}
+                          className="inline-flex w-fit items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-accent transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+                        >
+                          <span>Read Case Study</span>
+                          <HugeiconsIcon
+                            icon={ArrowRight02Icon}
+                            size={14}
+                            strokeWidth={1.75}
+                            className="transition-transform duration-300 group-hover:translate-x-0.5"
+                            aria-hidden="true"
+                          />
+                        </Link>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <a
+                            href={project.liveUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-8 items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[0.7rem] text-foreground transition-colors hover:border-border-control hover:bg-surface-elevated"
+                          >
+                            Live
+                            <HugeiconsIcon
+                              icon={ArrowUpRight01Icon}
+                              size={12}
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                            />
+                          </a>
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-8 items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[0.7rem] text-muted transition-colors hover:border-border-control hover:bg-surface-elevated hover:text-foreground"
+                          >
+                            GitHub
+                            <HugeiconsIcon
+                              icon={ArrowUpRight01Icon}
+                              size={12}
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                            />
+                          </a>
+                        </div>
+                      </div>
                     </div>
                   </div>
                   <HairlineRule className="bg-border/80" />

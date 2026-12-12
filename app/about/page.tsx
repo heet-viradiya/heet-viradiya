@@ -16,11 +16,28 @@ import {
   PROFILE,
   SKILL_GROUPS,
 } from "@/data/portfolio";
+import { getAboutPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About — Experience, Education & Tech Stack",
   description:
-    "About Heet Viradiya — Full-Stack Developer specializing in Next.js, React, TypeScript, PostgreSQL, Supabase, Firebase, and Generative AI.",
+    "About Heet Viradiya — Full-Stack Developer in Ahmedabad, India specializing in Next.js, React, TypeScript, PostgreSQL, Supabase, MongoDB, Firebase, and Google Generative AI.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    title: `About ${PROFILE.name} — ${PROFILE.role}`,
+    description: PROFILE.summary,
+    url: "/about",
+    type: "profile",
+    firstName: "Heet",
+    lastName: "Viradiya",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `About ${PROFILE.name} — ${PROFILE.role}`,
+    description: PROFILE.summary,
+  },
 };
 
 export default function AboutPage() {
@@ -42,6 +59,12 @@ export default function AboutPage() {
         id="main-content"
         className="mx-auto w-full max-w-[1440px] px-5 pt-28 pb-16 sm:px-10 sm:pt-36 md:px-[4.5rem]"
       >
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(getAboutPageJsonLd()),
+          }}
+        />
         <section className="pb-14">
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
             About · {PROFILE.location}

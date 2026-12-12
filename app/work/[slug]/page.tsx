@@ -2,6 +2,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowLeft02Icon,
   ArrowRight02Icon,
+  ArrowUpRight01Icon,
   CheckmarkCircle02Icon,
 } from "@hugeicons/core-free-icons";
 import type { Metadata } from "next";
@@ -10,7 +11,8 @@ import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { HairlineRule, Reveal, TextReveal } from "@/components/motion-primitives";
 import { ProjectStage } from "@/components/project-stage";
-import { PROJECTS, getProjectBySlug } from "@/data/portfolio";
+import { PROFILE, PROJECTS, getProjectBySlug } from "@/data/portfolio";
+import { getCaseStudyJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -24,9 +26,31 @@ export async function generateMetadata({
   if (!project) {
     return { title: "Project Not Found" };
   }
+  const canonicalPath = `/work/${project.slug}`;
   return {
     title: `${project.title} — ${project.subtitle}`,
     description: project.impact,
+    keywords: [
+      project.title,
+      project.subtitle,
+      project.domain,
+      ...project.stack,
+      PROFILE.name,
+    ],
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${project.title} — ${project.subtitle} | ${PROFILE.name}`,
+      description: project.impact,
+      url: canonicalPath,
+      type: "article",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — ${project.subtitle}`,
+      description: project.impact,
+    },
   };
 }
 
@@ -50,7 +74,7 @@ function CaseStudyFallback() {
       </div>
 
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10 md:px-[4.5rem]">
-        <div className="-mt-8 aspect-[16/9] w-full rounded-2xl border border-border bg-hero-surface sm:-mt-12" />
+        <div className="-mt-8 aspect-[2940/1696] w-full rounded-2xl border border-border bg-hero-surface sm:-mt-12" />
       </div>
     </div>
   );
@@ -77,6 +101,12 @@ async function CaseStudyDetails({
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(getCaseStudyJsonLd(project)),
+        }}
+      />
       <section
         data-surface="dark"
         className="bg-hero-bg pt-8 pb-16 text-hero-fg sm:pt-10 sm:pb-24"
@@ -102,6 +132,36 @@ async function CaseStudyDetails({
               <p className="mt-2 text-base leading-relaxed text-white/90">
                 {project.impact}
               </p>
+              <div className="mt-5 flex flex-wrap gap-2.5">
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-hero-fg px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-hero-bg transition-transform duration-200 hover:-translate-y-0.5"
+                >
+                  <span>Visit Live App</span>
+                  <HugeiconsIcon
+                    icon={ArrowUpRight01Icon}
+                    size={14}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </a>
+                <a
+                  href={project.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-hero-fg transition-colors hover:bg-white/12"
+                >
+                  <span>Source on GitHub</span>
+                  <HugeiconsIcon
+                    icon={ArrowUpRight01Icon}
+                    size={14}
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
+                </a>
+              </div>
             </Reveal>
           </div>
         </div>
@@ -110,14 +170,9 @@ async function CaseStudyDetails({
       <div className="mx-auto max-w-[1440px] px-5 sm:px-10 md:px-[4.5rem]">
         <Reveal immediate delay={0.08} y={24}>
           <div className="-mt-8 overflow-hidden rounded-2xl border border-border shadow-xl sm:-mt-12">
-            <ProjectStage project={project} interactive={true} />
+            <ProjectStage project={project} preload={true} />
           </div>
         </Reveal>
-
-        <p className="mt-3 font-mono text-xs text-muted">
-          Interactive preview: click the controls inside the simulation above to
-          inspect {project.title}&apos;s core behavior.
-        </p>
 
         <section className="grid gap-10 py-14 md:grid-cols-2 lg:gap-16 lg:py-20">
           <Reveal>

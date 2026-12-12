@@ -9,6 +9,7 @@ import {
   useScroll,
 } from "motion/react";
 import * as m from "motion/react-m";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -173,41 +174,51 @@ export function SiteHeader() {
             elevated && !menuOpen ? "max-w-full" : "max-w-[1296px]"
           }`}
         >
-          {/* Left: Brand signature + availability radar indicator */}
+          {/* Left: Custom logo mark + brand signature + availability indicator */}
           <div className="flex items-center md:col-span-3">
             <Link
               href="/"
               transitionTypes={["nav-back"]}
               className="group inline-flex min-h-10 items-center gap-2.5 py-1 transition-transform duration-200 active:scale-[0.97]"
             >
-              <span
-                className="relative flex h-2.5 w-2.5 items-center justify-center"
-                aria-hidden="true"
-              >
-                {!prefersReduced && (
-                  <m.span
-                    animate={{ scale: [1, 2.3], opacity: [0.55, 0] }}
-                    transition={{
-                      duration: 2.6,
-                      repeat: Infinity,
-                      ease: "easeOut",
-                    }}
-                    className="absolute inset-0 rounded-full bg-emerald-400"
-                  />
-                )}
-                <m.span
-                  animate={
-                    prefersReduced
-                      ? undefined
-                      : { scale: [1, 1.18, 1], opacity: [0.9, 1, 0.9] }
-                  }
-                  transition={
-                    prefersReduced
-                      ? undefined
-                      : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
-                  }
-                  className="relative inline-block h-2 w-2 rounded-full bg-emerald-400"
+              <span className="relative inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg shadow-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
+                <Image
+                  src="/logo.svg"
+                  alt=""
+                  width={32}
+                  height={32}
+                  unoptimized
+                  className="h-full w-full rounded-lg object-cover"
                 />
+                <span
+                  className="absolute -right-0.5 -bottom-0.5 flex h-2.5 w-2.5 items-center justify-center"
+                  aria-hidden="true"
+                >
+                  {!prefersReduced && (
+                    <m.span
+                      animate={{ scale: [1, 2.1], opacity: [0.6, 0] }}
+                      transition={{
+                        duration: 2.6,
+                        repeat: Infinity,
+                        ease: "easeOut",
+                      }}
+                      className="absolute inset-0 rounded-full bg-emerald-400"
+                    />
+                  )}
+                  <m.span
+                    animate={
+                      prefersReduced
+                        ? undefined
+                        : { scale: [1, 1.15, 1], opacity: [0.95, 1, 0.95] }
+                    }
+                    transition={
+                      prefersReduced
+                        ? undefined
+                        : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
+                    }
+                    className="relative inline-block h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-background"
+                  />
+                </span>
               </span>
               <span className="font-title text-2xl font-medium tracking-[-0.02em]">
                 Heet

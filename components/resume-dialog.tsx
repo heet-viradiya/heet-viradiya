@@ -132,6 +132,24 @@ export function ResumeDialog({
                       {project.title}:{" "}
                       <span className="italic">{project.subtitle}</span>
                     </h3>
+                    <div className="flex shrink-0 items-center gap-2 font-mono text-[0.65rem]">
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted underline underline-offset-2 transition-colors hover:text-foreground"
+                      >
+                        Live
+                      </a>
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-muted underline underline-offset-2 transition-colors hover:text-foreground"
+                      >
+                        Repo
+                      </a>
+                    </div>
                   </div>
                   <p className="mt-1 font-mono text-[0.7rem] text-accent">
                     {project.stack.join(" · ")}

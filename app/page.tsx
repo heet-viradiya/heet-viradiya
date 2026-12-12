@@ -1,5 +1,27 @@
+import type { Metadata } from "next";
 import { ViewTransition } from "react";
 import { HomeShowcase } from "@/components/home-showcase";
+import { PROFILE } from "@/data/portfolio";
+import { getHomePageJsonLd, serializeJsonLd } from "@/lib/seo";
+
+export const metadata: Metadata = {
+  title: `${PROFILE.name} — ${PROFILE.role} | Next.js, TypeScript & AI`,
+  description: PROFILE.summary,
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: `${PROFILE.name} — ${PROFILE.role} | Next.js, TypeScript & AI`,
+    description: PROFILE.summary,
+    url: "/",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PROFILE.name} — ${PROFILE.role}`,
+    description: PROFILE.summary,
+  },
+};
 
 export default function HomePage() {
   return (
@@ -16,6 +38,12 @@ export default function HomePage() {
       }}
       default="none"
     >
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(getHomePageJsonLd()),
+        }}
+      />
       <HomeShowcase />
     </ViewTransition>
   );

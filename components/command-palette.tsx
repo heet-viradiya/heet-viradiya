@@ -169,6 +169,14 @@ export function CommandPalette({
         action: { kind: "toggle-theme" },
       },
       {
+        id: "action-github",
+        group: "Actions",
+        title: "Open GitHub Profile",
+        subtitle: "github.com/Heet115",
+        keywords: "github git code repositories source",
+        action: { kind: "external", href: PROFILE.github },
+      },
+      {
         id: "action-linkedin",
         group: "Actions",
         title: "Open LinkedIn Profile",

@@ -222,6 +222,22 @@ export function SiteFooter() {
               </a>
               <span aria-hidden="true">/</span>
               <a
+                href={PROFILE.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative inline-flex items-center gap-0.5 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-hero-accent after:transition-transform after:duration-300 hover:text-hero-fg hover:after:scale-x-100"
+              >
+                GitHub
+                <HugeiconsIcon
+                  icon={ArrowUpRight01Icon}
+                  size={14}
+                  strokeWidth={1.75}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </a>
+              <span aria-hidden="true">/</span>
+              <a
                 href={PROFILE.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"

@@ -22,7 +22,7 @@ export default function OpenGraphImage() {
           justifyContent: "space-between",
           backgroundColor: "#14181b",
           color: "#faf6eb",
-          padding: "56px 64px",
+          padding: "44px 64px",
           fontFamily: "sans-serif",
         }}
       >
@@ -77,29 +77,29 @@ export default function OpenGraphImage() {
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: 20,
+            gap: 14,
           }}
         >
           <div
             style={{
               display: "flex",
-              fontSize: 20,
+              fontSize: 18,
               letterSpacing: "0.18em",
               textTransform: "uppercase",
               color: "#f28b66",
             }}
           >
-            {PROFILE.role} · Next.js · TypeScript · PostgreSQL
+            {PROFILE.role} · Next.js · TypeScript · PostgreSQL · MongoDB
           </div>
 
           <div
             style={{
               display: "flex",
-              fontSize: 70,
+              fontSize: 60,
               fontWeight: 700,
               lineHeight: 1.05,
               letterSpacing: "-0.03em",
-              maxWidth: 980,
+              maxWidth: 960,
               color: "#faf6eb",
             }}
           >
@@ -109,20 +109,21 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 24,
-              lineHeight: 1.45,
+              fontSize: 22,
+              lineHeight: 1.4,
               color: "#c7ced2",
               maxWidth: 940,
             }}
           >
-            {PROFILE.summary}
+            Trading desks, IPO &amp; ASBA command centers, atomic ledgers, academic ERPs, and Generative AI concierge products.
           </div>
         </div>
 
         <div
           style={{
             display: "flex",
-            gap: 14,
+            flexWrap: "wrap",
+            gap: 12,
           }}
         >
           {PROJECTS.map((project) => (
@@ -131,10 +132,10 @@ export default function OpenGraphImage() {
               style={{
                 display: "flex",
                 flexDirection: "column",
-                flex: 1,
-                gap: 6,
-                padding: "16px 20px",
-                borderRadius: 16,
+                width: 349,
+                gap: 4,
+                padding: "14px 18px",
+                borderRadius: 14,
                 backgroundColor: "#1b2126",
                 border: "1px solid #2b3339",
               }}
@@ -143,7 +144,7 @@ export default function OpenGraphImage() {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  fontSize: 14,
+                  fontSize: 13,
                   color: project.accentColor,
                   letterSpacing: "0.1em",
                   textTransform: "uppercase",
@@ -155,7 +156,7 @@ export default function OpenGraphImage() {
               <div
                 style={{
                   display: "flex",
-                  fontSize: 22,
+                  fontSize: 20,
                   fontWeight: 600,
                   color: "#faf6eb",
                 }}

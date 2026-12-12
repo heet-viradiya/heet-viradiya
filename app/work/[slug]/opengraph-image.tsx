@@ -160,17 +160,17 @@ export default async function CaseStudyOpenGraphImage({
             borderTop: "1px solid rgba(250, 246, 235, 0.16)",
           }}
         >
-          <div style={{ display: "flex", gap: 10 }}>
-            {project.stack.map((tech) => (
+          <div style={{ display: "flex", gap: 8 }}>
+            {project.stack.slice(0, 5).map((tech) => (
               <div
                 key={tech}
                 style={{
                   display: "flex",
-                  padding: "8px 18px",
+                  padding: "7px 14px",
                   borderRadius: 9999,
                   backgroundColor: "rgba(250, 246, 235, 0.1)",
                   border: "1px solid rgba(250, 246, 235, 0.18)",
-                  fontSize: 18,
+                  fontSize: 16,
                   color: "#faf6eb",
                 }}
               >

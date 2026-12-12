@@ -468,6 +468,15 @@ export function ContactForm() {
 
           <div className="flex flex-wrap gap-3 pt-1">
             <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border bg-surface px-4 py-1 text-xs font-medium transition-colors hover:bg-surface-elevated"
+            >
+              GitHub
+              <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} strokeWidth={1.75} aria-hidden="true" />
+            </a>
+            <a
               href={PROFILE.linkedin}
               target="_blank"
               rel="noopener noreferrer"

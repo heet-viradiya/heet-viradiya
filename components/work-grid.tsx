@@ -1,7 +1,11 @@
 "use client";
 
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowRight02Icon, ShuffleIcon } from "@hugeicons/core-free-icons";
+import {
+  ArrowRight02Icon,
+  ArrowUpRight01Icon,
+  ShuffleIcon,
+} from "@hugeicons/core-free-icons";
 import { AnimatePresence, useReducedMotion } from "motion/react";
 import * as m from "motion/react-m";
 import Link from "next/link";
@@ -9,7 +13,7 @@ import { useState } from "react";
 import { PROJECTS, type ProjectCaseStudy } from "@/data/portfolio";
 import { ProjectStage } from "./project-stage";
 
-type FilterValue = "all" | "systems" | "ai-product";
+type FilterValue = "all" | "finance" | "platforms-ai";
 
 export function WorkGrid() {
   const prefersReduced = useReducedMotion();
@@ -42,9 +46,9 @@ export function WorkGrid() {
         >
           {(
             [
-              { id: "all", label: "All" },
-              { id: "systems", label: "Trading & ERPs" },
-              { id: "ai-product", label: "AI & Product" },
+              { id: "all", label: "All (6)" },
+              { id: "finance", label: "Finance & Ledgers" },
+              { id: "platforms-ai", label: "Platforms & AI" },
             ] as const
           ).map((tab) => {
             const isSelected = filter === tab.id;
@@ -125,6 +129,7 @@ export function WorkGrid() {
               >
                 <ProjectStage
                   project={project}
+                  sizes="(max-width: 768px) 95vw, (max-width: 1280px) 46vw, 620px"
                   className="group-hover:scale-[1.012]"
                 />
               </Link>
@@ -146,25 +151,55 @@ export function WorkGrid() {
                   </span>
                 </div>
                 <p className="text-sm text-muted">{project.subtitle}</p>
-                <div className="mt-1 flex items-center justify-between gap-2 pt-1">
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2 pt-1">
                   <span className="font-mono text-xs text-muted">
-                    {project.stack.join(" · ")}
+                    {project.stack.slice(0, 4).join(" · ")}
                   </span>
-                  <Link
-                    href={`/work/${project.slug}`}
-                    prefetch={true}
-                    transitionTypes={["nav-forward"]}
-                    className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold uppercase tracking-wider text-accent transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
-                  >
-                    <span>Open</span>
-                    <HugeiconsIcon
-                      icon={ArrowRight02Icon}
-                      size={14}
-                      strokeWidth={1.75}
-                      className="transition-transform duration-300 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
+                  <div className="flex items-center gap-3">
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 font-mono text-xs text-muted transition-colors hover:text-foreground"
+                    >
+                      Live
+                      <HugeiconsIcon
+                        icon={ArrowUpRight01Icon}
+                        size={12}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-0.5 font-mono text-xs text-muted transition-colors hover:text-foreground"
+                    >
+                      Repo
+                      <HugeiconsIcon
+                        icon={ArrowUpRight01Icon}
+                        size={12}
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </a>
+                    <Link
+                      href={`/work/${project.slug}`}
+                      prefetch={true}
+                      transitionTypes={["nav-forward"]}
+                      className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold uppercase tracking-wider text-accent transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+                    >
+                      <span>Open</span>
+                      <HugeiconsIcon
+                        icon={ArrowRight02Icon}
+                        size={14}
+                        strokeWidth={1.75}
+                        className="transition-transform duration-300 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
                 </div>
               </div>
             </m.article>
