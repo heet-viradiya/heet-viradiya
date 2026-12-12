@@ -5,6 +5,7 @@ import {
   ArrowRight02Icon,
   ArrowUpRight01Icon,
   Cancel01Icon,
+  ComputerIcon,
   Copy01Icon,
   File01Icon,
   Moon02Icon,
@@ -16,6 +17,7 @@ import * as m from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { setThemePreference, toggleOppositeTheme } from "@/lib/color-scheme";
 import { attachDialogEnhancements, closeDialogSmoothly } from "@/lib/dialog-utils";
 
 type CommandAction =
@@ -23,6 +25,7 @@ type CommandAction =
   | { kind: "resume" }
   | { kind: "copy-email" }
   | { kind: "toggle-theme" }
+  | { kind: "system-theme" }
   | { kind: "external"; href: string };
 
 interface CommandItem {
@@ -32,39 +35,6 @@ interface CommandItem {
   subtitle: string;
   keywords: string;
   action: CommandAction;
-}
-
-function toggleColorScheme() {
-  const meta = document.querySelector<HTMLMetaElement>(
-    'meta[name="color-scheme"]'
-  );
-  const systemDark = window.matchMedia(
-    "(prefers-color-scheme: dark)"
-  ).matches;
-  let stored: string | null = null;
-  try {
-    stored = localStorage.getItem("color-scheme");
-  } catch {
-    stored = null;
-  }
-  const currentRendered =
-    stored === "light" || stored === "dark"
-      ? stored
-      : systemDark
-        ? "dark"
-        : "light";
-  const target = currentRendered === "dark" ? "light" : "dark";
-  const systemVal = systemDark ? "dark" : "light";
-  const nextOverride = target === systemVal ? null : target;
-  try {
-    if (nextOverride) localStorage.setItem("color-scheme", nextOverride);
-    else localStorage.removeItem("color-scheme");
-  } catch {
-    // ignore storage errors
-  }
-  if (meta) {
-    meta.content = nextOverride ?? "light dark";
-  }
 }
 
 export function CommandPalette({
@@ -169,10 +139,18 @@ export function CommandPalette({
       {
         id: "action-theme",
         group: "Actions",
-        title: "Toggle Light / Dark Theme",
-        subtitle: "Switch color scheme preference",
+        title: "Switch Light / Dark Theme",
+        subtitle: "Toggle between warm light and obsidian dark modes",
         keywords: "theme dark light mode appearance",
         action: { kind: "toggle-theme" },
+      },
+      {
+        id: "action-theme-system",
+        group: "Actions",
+        title: "Use System Color Scheme",
+        subtitle: "Sync portfolio appearance with your OS setting",
+        keywords: "theme system auto default os dark light",
+        action: { kind: "system-theme" },
       },
       {
         id: "action-github",
@@ -253,8 +231,14 @@ export function CommandPalette({
         window.setTimeout(() => setCopiedEmail(false), 1800);
         break;
       case "toggle-theme":
-        toggleColorScheme();
-        void closeDialogSmoothly(dialog);
+        void closeDialogSmoothly(dialog).then(() => {
+          toggleOppositeTheme();
+        });
+        break;
+      case "system-theme":
+        void closeDialogSmoothly(dialog).then(() => {
+          setThemePreference(null);
+        });
         break;
       case "external":
         window.open(action.href, "_blank", "noopener,noreferrer");
@@ -297,6 +281,7 @@ export function CommandPalette({
     if (item.action.kind === "copy-email")
       return copiedEmail ? Tick02Icon : Copy01Icon;
     if (item.action.kind === "toggle-theme") return Moon02Icon;
+    if (item.action.kind === "system-theme") return ComputerIcon;
     if (item.action.kind === "external") return ArrowUpRight01Icon;
     return ArrowRight02Icon;
   };

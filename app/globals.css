@@ -2,19 +2,19 @@
 
 :root {
   --bg-light: #faf6eb;
-  --bg-dark: #14181b;
+  --bg-dark: #0d1013;
   --surface-light: #f2ecde;
-  --surface-dark: #1b2025;
+  --surface-dark: #151a1f;
   --surface-elevated-light: #ffffff;
-  --surface-elevated-dark: #22282e;
+  --surface-elevated-dark: #1d232a;
   --ink-light: #14181b;
   --ink-dark: #faf6eb;
   --muted-light: #4e555c;
-  --muted-dark: #a6aeb8;
-  --border-light: rgba(20, 24, 27, 0.14);
-  --border-dark: rgba(250, 246, 235, 0.15);
+  --muted-dark: #adb5bf;
+  --border-light: rgba(20, 24, 27, 0.13);
+  --border-dark: rgba(250, 246, 235, 0.14);
   --border-control-light: #6d737a;
-  --border-control-dark: #8e96a0;
+  --border-control-dark: #7c8590;
   --accent-light: #b93815;
   --accent-dark: #f28b66;
   --accent-ink-light: #ffffff;
@@ -25,6 +25,7 @@
   --error-dark: #f87171;
   --error-bg-light: #fef2f2;
   --error-bg-dark: rgba(248, 113, 113, 0.12);
+  --capsule-shadow: 0 14px 38px -14px rgba(20, 24, 27, 0.22);
 
   /* Fallback defaults (light) for browsers without light-dark() */
   --background: var(--bg-light);
@@ -71,6 +72,7 @@
     --success: var(--success-dark);
     --error: var(--error-dark);
     --error-bg: var(--error-bg-dark);
+    --capsule-shadow: 0 18px 46px -14px rgba(0, 0, 0, 0.72);
   }
 }
 
@@ -88,6 +90,10 @@
     --success: light-dark(var(--success-light), var(--success-dark));
     --error: light-dark(var(--error-light), var(--error-dark));
     --error-bg: light-dark(var(--error-bg-light), var(--error-bg-dark));
+    --capsule-shadow: light-dark(
+      0 14px 38px -14px rgba(20, 24, 27, 0.22),
+      0 18px 46px -14px rgba(0, 0, 0, 0.72)
+    );
   }
 }
 
@@ -105,6 +111,7 @@
   --success: var(--success-dark);
   --error: var(--error-dark);
   --error-bg: var(--error-bg-dark);
+  --capsule-shadow: 0 18px 46px -14px rgba(0, 0, 0, 0.72);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
@@ -121,6 +128,7 @@
   --success: var(--success-light);
   --error: var(--error-light);
   --error-bg: var(--error-bg-light);
+  --capsule-shadow: 0 14px 38px -14px rgba(20, 24, 27, 0.22);
 }
 
 @theme inline {
@@ -133,6 +141,9 @@
   --color-border-control: var(--border-control);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-success: var(--success);
+  --color-error: var(--error);
+  --color-error-bg: var(--error-bg);
   --color-hero-bg: var(--hero-bg);
   --color-hero-surface: var(--hero-surface);
   --color-hero-fg: var(--hero-fg);
@@ -286,6 +297,10 @@ body {
   pointer-events: none;
 }
 
+.theme-label-dark {
+  display: none;
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon-light {
     opacity: 0;
@@ -296,6 +311,12 @@ body {
     opacity: 1;
     transform: scale(1) rotate(0deg);
     pointer-events: auto;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-label-light {
+    display: none;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-label-dark {
+    display: inline;
   }
 }
 
@@ -309,11 +330,45 @@ body {
   transform: scale(1) rotate(0deg);
   pointer-events: auto;
 }
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-label-light {
+  display: none;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-label-dark {
+  display: inline;
+}
+
+/* Circular View-Transition reveal when explicitly toggling light/dark theme */
+html[data-theme-transition="true"]::view-transition-old(root),
+html[data-theme-transition="true"]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-theme-transition="true"]::view-transition-old(root) {
+  z-index: 1;
+}
+
+html[data-theme-transition="true"]::view-transition-new(root) {
+  z-index: 2;
+  animation: theme-reveal 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0px at var(--theme-x, 50%) var(--theme-y, 0%));
+  }
+  to {
+    clip-path: circle(var(--theme-r, 150vmax) at var(--theme-x, 50%) var(--theme-y, 0%));
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .theme-icon-light,
   .theme-icon-dark {
     transition: none;
+  }
+  html[data-theme-transition="true"]::view-transition-new(root) {
+    animation: none;
   }
 }
 

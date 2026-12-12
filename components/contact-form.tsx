@@ -435,7 +435,7 @@ export function ContactForm() {
                       icon={Tick02Icon}
                       size={14}
                       strokeWidth={1.75}
-                      className="text-emerald-600"
+                      className="text-success"
                       aria-hidden="true"
                     />
                     Copied
@@ -621,7 +621,7 @@ export function ContactForm() {
                     icon={Tick02Icon}
                     size={16}
                     strokeWidth={1.75}
-                    className="text-emerald-600"
+                    className="text-success"
                     aria-hidden="true"
                   />
                 ) : (
@@ -658,7 +658,7 @@ export function ContactForm() {
                       icon={Tick02Icon}
                       size={14}
                       strokeWidth={1.75}
-                      className="text-emerald-600"
+                      className="text-success"
                       aria-hidden="true"
                     />
                     Draft Copied
@@ -692,7 +692,7 @@ export function ContactForm() {
                 transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
                 className={`mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm text-foreground ${
                   submitState === "sent"
-                    ? "border-emerald-600/35 bg-emerald-500/8"
+                    ? "border-success/35 bg-success/10"
                     : submitState === "error"
                       ? "border-accent/40 bg-accent/8"
                       : "border-border bg-surface-elevated"
@@ -704,7 +704,7 @@ export function ContactForm() {
                       icon={Tick02Icon}
                       size={18}
                       strokeWidth={1.75}
-                      className="mt-0.5 shrink-0 text-emerald-600"
+                      className="mt-0.5 shrink-0 text-success"
                       aria-hidden="true"
                     />
                   ) : submitState === "error" ? (

@@ -109,7 +109,7 @@ async function CaseStudyDetails({
       />
       <section
         data-surface="dark"
-        className="bg-hero-bg pt-8 pb-16 text-hero-fg sm:pt-10 sm:pb-24"
+        className="border-b border-hero-border bg-hero-bg pt-8 pb-16 text-hero-fg sm:pt-10 sm:pb-24"
       >
         <div className="mx-auto max-w-[1440px] px-5 sm:px-10 md:px-[4.5rem]">
           <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">

@@ -62,7 +62,7 @@ export function SiteFooter() {
     <footer
       ref={footerRef}
       data-surface="dark"
-      className="cv-section relative mx-3 mb-4 mt-20 flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-hero-bg px-6 pt-12 pb-6 text-hero-fg sm:mx-6 sm:mb-8 sm:min-h-[420px] sm:rounded-[2.25rem] sm:px-12 sm:pt-14 sm:pb-8 md:mx-10 md:px-14"
+      className="cv-section relative mx-3 mb-4 mt-20 flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[1.75rem] border border-hero-border bg-hero-bg px-6 pt-12 pb-6 text-hero-fg shadow-[0_24px_64px_-24px_rgba(0,0,0,0.48)] sm:mx-6 sm:mb-8 sm:min-h-[420px] sm:rounded-[2.25rem] sm:px-12 sm:pt-14 sm:pb-8 md:mx-10 md:px-14"
     >
       {/* Minimal scroll-drawn horizon wave + traveling ripple point */}
       <div

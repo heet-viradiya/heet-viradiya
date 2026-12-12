@@ -16,7 +16,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PROFILE } from "@/data/portfolio";
 import { useOverlays } from "./overlay-provider";
-import { ThemeToggle } from "./theme-toggle";
+import { ThemeModeSwitch, ThemeToggle } from "./theme-toggle";
 
 const NAV_LINKS = [
   { href: "/", label: "Home", index: "01" },
@@ -166,8 +166,8 @@ export function SiteHeader() {
           atCaseStudyTop && !menuOpen
             ? "max-w-[1440px] border-b border-transparent bg-transparent px-5 py-3 text-hero-fg sm:px-10 md:px-[4.5rem]"
             : elevated && !menuOpen
-              ? "max-w-[1160px] rounded-full border border-border/90 bg-background/92 px-4 py-2 text-foreground shadow-[0_14px_38px_-14px_rgba(20,24,27,0.22)] backdrop-blur-md sm:px-6"
-              : "max-w-full border-b border-border/80 bg-background/92 px-5 py-3 text-foreground backdrop-blur-md sm:px-10 md:px-[4.5rem]"
+              ? "max-w-[1160px] rounded-full border border-border/90 bg-background/90 px-4 py-2 text-foreground ring-1 ring-inset ring-foreground/[0.04] backdrop-blur-md [box-shadow:var(--capsule-shadow)] sm:px-6"
+              : "max-w-full border-b border-border/80 bg-background/90 px-5 py-3 text-foreground backdrop-blur-md sm:px-10 md:px-[4.5rem]"
         }`}
       >
         <div
@@ -537,9 +537,12 @@ export function SiteHeader() {
                 </m.div>
               </nav>
 
-              <div className="mt-5 flex items-center justify-between border-t border-hero-border pt-4 font-mono text-xs text-hero-muted">
-                <span>{PROFILE.location}</span>
-                <span>{PROFILE.email}</span>
+              <div className="mt-5 space-y-4 border-t border-hero-border pt-4">
+                <ThemeModeSwitch />
+                <div className="flex items-center justify-between font-mono text-xs text-hero-muted">
+                  <span>{PROFILE.location}</span>
+                  <span>{PROFILE.email}</span>
+                </div>
               </div>
             </m.div>
           </>

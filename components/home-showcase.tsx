@@ -123,7 +123,7 @@ export function HomeShowcase() {
           rawPointerX.set(0);
           rawPointerY.set(0);
         }}
-        className="relative flex h-[100svh] min-h-[560px] w-full flex-col justify-between overflow-hidden bg-hero-bg px-5 py-8 text-hero-fg sm:px-10 sm:py-10"
+        className="relative flex h-[100svh] min-h-[560px] w-full flex-col justify-between overflow-hidden border-b border-hero-border bg-hero-bg px-5 py-8 text-hero-fg sm:px-10 sm:py-10"
       >
         <m.div
           className="pointer-events-none absolute inset-0"
