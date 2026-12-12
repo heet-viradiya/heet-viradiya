@@ -9,8 +9,6 @@ import {
 } from "motion/react";
 import { cloneElement, isValidElement, useRef } from "react";
 
-const TEXT_REVEAL_EASE = [0.22, 1, 0.36, 1] as const;
-
 function extractPlainText(node: React.ReactNode): string {
   if (typeof node === "string" || typeof node === "number") {
     return String(node);
@@ -45,19 +43,19 @@ function renderLetterRevealNodes(
       return Array.from(segment).map((char, charOffset) => {
         const currentIndex = cursor.index;
         cursor.index += 1;
+        const delayMs = Math.round((baseDelay + currentIndex * step) * 1000);
         return (
-          <m.span
+          <span
             key={`${path}-${segIdx}-${charOffset}-${currentIndex}`}
-            initial={{ opacity: 0.2 }}
-            animate={{ opacity: active ? 1 : 0.2 }}
-            transition={{
-              duration: 0.36,
-              delay: baseDelay + currentIndex * step,
-              ease: TEXT_REVEAL_EASE,
-            }}
+            className={active ? "hv-letter-animate" : undefined}
+            style={
+              active
+                ? { animationDelay: `${delayMs}ms` }
+                : { opacity: 0.2 }
+            }
           >
             {char}
-          </m.span>
+          </span>
         );
       });
     });

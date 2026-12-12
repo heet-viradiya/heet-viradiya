@@ -459,6 +459,39 @@ body {
   .animate-float-cue {
     animation: gentle-float 2.6s ease-in-out infinite;
   }
+  .animate-hero-orbit {
+    animation: hv-slow-orbit 42s linear infinite;
+    will-change: transform;
+  }
+  .hv-letter-animate {
+    animation-name: hv-letter-reveal;
+    animation-duration: 360ms;
+    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    animation-fill-mode: both;
+  }
+}
+
+.cv-section {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 560px;
+}
+
+@keyframes hv-letter-reveal {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hv-slow-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 @keyframes gentle-float {

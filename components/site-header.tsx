@@ -4,6 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowUpRight01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import {
   AnimatePresence,
+  LayoutGroup,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -165,8 +166,8 @@ export function SiteHeader() {
           atCaseStudyTop && !menuOpen
             ? "max-w-[1440px] border-b border-transparent bg-transparent px-5 py-3 text-hero-fg sm:px-10 md:px-[4.5rem]"
             : elevated && !menuOpen
-              ? "max-w-[1160px] rounded-full border border-border/90 bg-background/84 px-4 py-2 text-foreground shadow-[0_14px_38px_-14px_rgba(20,24,27,0.22)] backdrop-blur-xl sm:px-6"
-              : "max-w-full border-b border-border/80 bg-background/88 px-5 py-3 text-foreground backdrop-blur-md sm:px-10 md:px-[4.5rem]"
+              ? "max-w-[1160px] rounded-full border border-border/90 bg-background/92 px-4 py-2 text-foreground shadow-[0_14px_38px_-14px_rgba(20,24,27,0.22)] backdrop-blur-md sm:px-6"
+              : "max-w-full border-b border-border/80 bg-background/92 px-5 py-3 text-foreground backdrop-blur-md sm:px-10 md:px-[4.5rem]"
         }`}
       >
         <div
@@ -194,30 +195,10 @@ export function SiteHeader() {
                   className="absolute -right-0.5 -bottom-0.5 flex h-2.5 w-2.5 items-center justify-center"
                   aria-hidden="true"
                 >
-                  {!prefersReduced && (
-                    <m.span
-                      animate={{ scale: [1, 2.1], opacity: [0.6, 0] }}
-                      transition={{
-                        duration: 2.6,
-                        repeat: Infinity,
-                        ease: "easeOut",
-                      }}
-                      className="absolute inset-0 rounded-full bg-emerald-400"
-                    />
+                  {!prefersReduced && !hiddenOnHero && (
+                    <span className="absolute inset-0 animate-ping rounded-full bg-emerald-400 opacity-60 [animation-duration:2.6s]" />
                   )}
-                  <m.span
-                    animate={
-                      prefersReduced
-                        ? undefined
-                        : { scale: [1, 1.15, 1], opacity: [0.95, 1, 0.95] }
-                    }
-                    transition={
-                      prefersReduced
-                        ? undefined
-                        : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }
-                    }
-                    className="relative inline-block h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-background"
-                  />
+                  <span className="relative inline-block h-2 w-2 rounded-full bg-emerald-400 ring-2 ring-background" />
                 </span>
               </span>
               <span className="font-title text-2xl font-medium tracking-[-0.02em]">
@@ -234,15 +215,16 @@ export function SiteHeader() {
             aria-label="Primary"
             className="hidden justify-center md:col-span-6 md:flex"
           >
-            <div
-              onMouseLeave={() => setHoveredHref(null)}
-              className={`inline-flex items-center gap-1 rounded-full border p-1 transition-colors ${
-                atCaseStudyTop
-                  ? "border-white/15 bg-white/[0.06]"
-                  : "border-border bg-surface/80"
-              }`}
-            >
-              {NAV_LINKS.map((item) => {
+            <LayoutGroup id="site-nav">
+              <div
+                onMouseLeave={() => setHoveredHref(null)}
+                className={`inline-flex items-center gap-1 rounded-full border p-1 transition-colors ${
+                  atCaseStudyTop
+                    ? "border-white/15 bg-white/[0.06]"
+                    : "border-border bg-surface/80"
+                }`}
+              >
+                {NAV_LINKS.map((item) => {
                 const active = isRouteActive(item.href);
                 const hovered = hoveredHref === item.href;
 
@@ -324,7 +306,8 @@ export function SiteHeader() {
                   </Link>
                 );
               })}
-            </div>
+              </div>
+            </LayoutGroup>
           </nav>
 
           {/* Right: Command Palette + Theme switch + Resume CTA + Mobile menu trigger */}

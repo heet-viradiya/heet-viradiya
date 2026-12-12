@@ -2,7 +2,7 @@
 
 import "lenis/dist/lenis.css";
 import { ReactLenis, useLenis } from "lenis/react";
-import { LayoutGroup, LazyMotion, MotionConfig, domMax } from "motion/react";
+import { LazyMotion, MotionConfig, domMax } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { OverlayProvider } from "./overlay-provider";
@@ -43,9 +43,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           }}
         >
           <RouteScrollSync />
-          <LayoutGroup>
-            <OverlayProvider>{children}</OverlayProvider>
-          </LayoutGroup>
+          <OverlayProvider>{children}</OverlayProvider>
         </ReactLenis>
       </LazyMotion>
     </MotionConfig>

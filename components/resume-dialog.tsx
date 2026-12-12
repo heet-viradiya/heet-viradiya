@@ -21,9 +21,11 @@ import { attachDialogEnhancements, closeDialogSmoothly } from "@/lib/dialog-util
 export function ResumeDialog({
   dialogRef,
   onDialogClose,
+  onReady,
 }: {
   dialogRef: React.RefObject<HTMLDialogElement | null>;
   onDialogClose: () => void;
+  onReady?: () => void;
 }) {
   const titleId = useId();
   const prefersReduced = useReducedMotion();
@@ -33,6 +35,10 @@ export function ResumeDialog({
     if (!dialog) return;
     return attachDialogEnhancements(dialog, onDialogClose);
   }, [dialogRef, onDialogClose]);
+
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
 
   return (
     <dialog

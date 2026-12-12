@@ -71,10 +71,12 @@ export function CommandPalette({
   dialogRef,
   onOpenResume,
   onDialogClose,
+  onReady,
 }: {
   dialogRef: React.RefObject<HTMLDialogElement | null>;
   onOpenResume: () => void;
   onDialogClose: () => void;
+  onReady?: () => void;
 }) {
   const router = useRouter();
   const prefersReduced = useReducedMotion();
@@ -101,6 +103,10 @@ export function CommandPalette({
       onDialogClose();
     });
   }, [dialogRef, onDialogClose]);
+
+  useEffect(() => {
+    onReady?.();
+  }, [onReady]);
 
   const items: CommandItem[] = useMemo(
     () => [

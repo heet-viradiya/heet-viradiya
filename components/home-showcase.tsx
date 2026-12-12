@@ -8,7 +8,13 @@ import {
   ArrowUpRight01Icon,
   Layers01Icon,
 } from "@hugeicons/core-free-icons";
-import { AnimatePresence, useReducedMotion } from "motion/react";
+import {
+  AnimatePresence,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "motion/react";
 import * as m from "motion/react-m";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -39,15 +45,23 @@ export function HomeShowcase() {
   const [selectedSkillGroup, setSelectedSkillGroup] = useState<string>("all");
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [statementIndex, setStatementIndex] = useState(0);
-  const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
+  const rawPointerX = useMotionValue(0);
+  const rawPointerY = useMotionValue(0);
+  const sphereX = useSpring(rawPointerX, { stiffness: 120, damping: 24 });
+  const sphereY = useSpring(rawPointerY, { stiffness: 120, damping: 24 });
+  const glowX = useTransform(sphereX, (v) => v * 0.45);
+  const glowY = useTransform(sphereY, (v) => v * 0.45);
 
   useEffect(() => {
-    const prefersReduced =
+    const prefersReducedMotion =
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    if (prefersReducedMotion) return;
 
     const timer = window.setInterval(() => {
+      if (document.hidden || window.scrollY > window.innerHeight * 0.95) {
+        return;
+      }
       setStatementIndex((prev) => (prev + 1) % HERO_STATEMENTS.length);
     }, 4200);
     return () => window.clearInterval(timer);
@@ -79,35 +93,24 @@ export function HomeShowcase() {
       <section
         data-surface="dark"
         onMouseMove={(event) => {
+          if (prefersReduced) return;
           const rect = event.currentTarget.getBoundingClientRect();
           const nx = (event.clientX - rect.left) / rect.width - 0.5;
           const ny = (event.clientY - rect.top) / rect.height - 0.5;
-          setPointerOffset({ x: nx * 18, y: ny * 18 });
+          rawPointerX.set(nx * 18);
+          rawPointerY.set(ny * 18);
         }}
-        onMouseLeave={() => setPointerOffset({ x: 0, y: 0 })}
+        onMouseLeave={() => {
+          rawPointerX.set(0);
+          rawPointerY.set(0);
+        }}
         className="relative flex h-[100svh] min-h-[560px] w-full flex-col justify-between overflow-hidden bg-hero-bg px-5 py-8 text-hero-fg sm:px-10 sm:py-10"
       >
         <m.div
-          animate={
-            prefersReduced
-              ? undefined
-              : {
-                  x: pointerOffset.x * 0.45,
-                  y: pointerOffset.y * 0.45,
-                  opacity: [0.85, 1, 0.85],
-                }
-          }
-          transition={
-            prefersReduced
-              ? undefined
-              : {
-                  x: { type: "spring", stiffness: 90, damping: 24 },
-                  y: { type: "spring", stiffness: 90, damping: 24 },
-                  opacity: { duration: 5.5, repeat: Infinity, ease: "easeInOut" },
-                }
-          }
           className="pointer-events-none absolute inset-0"
           style={{
+            x: prefersReduced ? 0 : glowX,
+            y: prefersReduced ? 0 : glowY,
             backgroundImage:
               "radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.065), transparent 56%)",
           }}
@@ -120,13 +123,12 @@ export function HomeShowcase() {
           <div className="relative flex w-full max-w-[1360px] items-center justify-center py-8">
             <m.div
               initial={prefersReduced ? false : { opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1, x: pointerOffset.x, y: pointerOffset.y }}
+              animate={{ opacity: 1, scale: 1 }}
               transition={{
                 opacity: { duration: 0.9, ease: [0.22, 1, 0.36, 1] },
                 scale: { duration: 1.0, ease: [0.22, 1, 0.36, 1] },
-                x: { type: "spring", stiffness: 120, damping: 24 },
-                y: { type: "spring", stiffness: 120, damping: 24 },
               }}
+              style={prefersReduced ? undefined : { x: sphereX, y: sphereY }}
               className="pointer-events-none absolute inset-0 flex items-center justify-center"
               aria-hidden="true"
             >
@@ -152,14 +154,9 @@ export function HomeShowcase() {
                   fill="url(#obsidian-sphere)"
                 />
                 <circle cx="210" cy="210" r="168" fill="url(#rim-glow)" />
-                <m.g
-                  animate={prefersReduced ? undefined : { rotate: 360 }}
-                  transition={
-                    prefersReduced
-                      ? undefined
-                      : { duration: 42, repeat: Infinity, ease: "linear" }
-                  }
-                  style={{ originX: "210px", originY: "210px" }}
+                <g
+                  className={prefersReduced ? undefined : "animate-hero-orbit"}
+                  style={{ transformOrigin: "210px 210px", transformBox: "view-box" }}
                 >
                   <ellipse
                     cx="210"
@@ -177,7 +174,7 @@ export function HomeShowcase() {
                     r="3.2"
                     fill="rgba(242, 139, 102, 0.85)"
                   />
-                </m.g>
+                </g>
               </svg>
             </m.div>
 
@@ -328,7 +325,7 @@ export function HomeShowcase() {
 
             {PROJECTS.map((project, idx) => (
               <Reveal key={project.slug} delay={idx === 0 ? 0 : 0.04} y={24}>
-                <article className="group">
+                <article className={idx > 0 ? "group cv-section" : "group"}>
                   <Link
                     href={`/work/${project.slug}`}
                     prefetch={true}
@@ -338,7 +335,6 @@ export function HomeShowcase() {
                     <ProjectStage
                       project={project}
                       xray={xray}
-                      preload={idx === 0}
                       className="group-hover:scale-[1.012]"
                     />
                   </Link>
@@ -438,7 +434,7 @@ export function HomeShowcase() {
 
           <section
             aria-labelledby="skills-heading"
-            className="py-16 sm:py-24"
+            className="cv-section py-16 sm:py-24"
           >
             <HairlineRule className="mb-14 sm:mb-16" />
             <Reveal>
@@ -636,7 +632,7 @@ export function HomeShowcase() {
 
           <section
             aria-labelledby="credentials-heading"
-            className="py-16 sm:py-24"
+            className="cv-section py-16 sm:py-24"
           >
             <HairlineRule className="mb-14 sm:mb-16" />
             <Reveal>

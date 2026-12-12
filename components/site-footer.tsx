@@ -59,7 +59,7 @@ export function SiteFooter() {
     <footer
       ref={footerRef}
       data-surface="dark"
-      className="relative mx-3 mb-4 mt-20 flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-hero-bg px-6 pt-12 pb-6 text-hero-fg sm:mx-6 sm:mb-8 sm:min-h-[420px] sm:rounded-[2.25rem] sm:px-12 sm:pt-14 sm:pb-8 md:mx-10 md:px-14"
+      className="cv-section relative mx-3 mb-4 mt-20 flex min-h-[380px] flex-col justify-between overflow-hidden rounded-[1.75rem] bg-hero-bg px-6 pt-12 pb-6 text-hero-fg sm:mx-6 sm:mb-8 sm:min-h-[420px] sm:rounded-[2.25rem] sm:px-12 sm:pt-14 sm:pb-8 md:mx-10 md:px-14"
     >
       {/* Minimal scroll-drawn horizon wave + traveling ripple point */}
       <div
@@ -99,11 +99,7 @@ export function SiteFooter() {
             className="absolute h-9 w-9 rounded-full border border-hero-accent/60"
           />
           {!prefersReduced && (
-            <m.span
-              animate={{ scale: [1, 1.9], opacity: [0.5, 0] }}
-              transition={{ duration: 2.2, repeat: Infinity, ease: "easeOut" }}
-              className="absolute h-4 w-4 rounded-full bg-hero-accent"
-            />
+            <span className="absolute h-4 w-4 animate-ping rounded-full bg-hero-accent opacity-50 [animation-duration:2.4s]" />
           )}
           <span className="h-2.5 w-2.5 rounded-full bg-hero-accent shadow-[0_0_16px_rgba(242,139,102,0.65)]" />
         </m.div>
