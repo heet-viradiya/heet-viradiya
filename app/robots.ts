@@ -11,6 +11,5 @@ export default function robots(): MetadataRoute.Robots {
       },
     ],
     sitemap: `${PROFILE.portfolioUrl}/sitemap.xml`,
-    host: PROFILE.portfolioUrl,
   };
 }
