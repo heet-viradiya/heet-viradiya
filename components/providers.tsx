@@ -5,7 +5,9 @@ import { ReactLenis, useLenis } from "lenis/react";
 import { LazyMotion, MotionConfig, domMax } from "motion/react";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { EditorialCursor } from "./editorial-cursor";
 import { OverlayProvider } from "./overlay-provider";
+import { ToastProvider } from "./toast-provider";
 
 function RouteScrollSync() {
   const pathname = usePathname();
@@ -43,7 +45,12 @@ export function Providers({ children }: { children: React.ReactNode }) {
           }}
         >
           <RouteScrollSync />
-          <OverlayProvider>{children}</OverlayProvider>
+          <ToastProvider>
+            <OverlayProvider>
+              {children}
+              <EditorialCursor />
+            </OverlayProvider>
+          </ToastProvider>
         </ReactLenis>
       </LazyMotion>
     </MotionConfig>

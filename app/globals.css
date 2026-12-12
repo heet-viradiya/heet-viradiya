@@ -585,3 +585,66 @@ dialog.portfolio-dialog[open]:where(:not([data-closing]))::backdrop {
     transition-duration: 0.1s;
   }
 }
+
+/* Keep per-card X-Ray triggers reachable via hover, keyboard focus, or touch */
+.project-frame-wrap .project-xray-trigger {
+  opacity: 0;
+  transition: opacity 180ms ease-out, transform 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.project-frame-wrap:hover .project-xray-trigger,
+.project-frame-wrap:focus-within .project-xray-trigger,
+.project-frame-wrap .project-xray-trigger[aria-pressed="true"],
+.project-frame-wrap .project-xray-trigger:focus-visible {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .project-frame-wrap .project-xray-trigger {
+    opacity: 1;
+  }
+}
+
+/* Top-layer editorial toast notifications with Popover API fallback */
+.portfolio-toast-layer[popover="manual"] {
+  position: fixed;
+  inset: auto 1.25rem 1.25rem auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  max-width: calc(100vw - 2.5rem);
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  transition: opacity 200ms ease-out, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), display 200ms, overlay 200ms;
+  transition-behavior: allow-discrete;
+}
+
+.portfolio-toast-layer[popover="manual"]:is(:popover-open, .\:popover-open) {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+
+  @starting-style {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+.portfolio-toast-fallback {
+  position: fixed;
+  inset: auto 1.25rem 1.25rem auto;
+  z-index: 85;
+  max-width: calc(100vw - 2.5rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-toast-layer[popover="manual"] {
+    transform: none;
+    transition-duration: 100ms;
+  }
+  .portfolio-toast-layer[popover="manual"]:is(:popover-open, .\:popover-open) {
+    transform: none;
+  }
+}

@@ -7,6 +7,7 @@ import {
   ArrowRight02Icon,
   ArrowUpRight01Icon,
   Layers01Icon,
+  Search01Icon,
 } from "@hugeicons/core-free-icons";
 import {
   AnimatePresence,
@@ -24,6 +25,7 @@ import {
   PROJECTS,
   SKILL_GROUPS,
   getProjectsForSkill,
+  type ProjectSlug,
 } from "@/data/portfolio";
 import {
   HairlineRule,
@@ -31,7 +33,8 @@ import {
   Reveal,
   TextReveal,
 } from "./motion-primitives";
-import { ProjectStage } from "./project-stage";
+import { useOverlays } from "./overlay-provider";
+import { ProjectCardFrame } from "./project-card-frame";
 
 const HERO_STATEMENTS = [
   { top: "HEET VIRADIYA.", bottom: "FULL-STACK BY CRAFT." },
@@ -41,7 +44,11 @@ const HERO_STATEMENTS = [
 export function HomeShowcase() {
   const lenis = useLenis();
   const prefersReduced = useReducedMotion();
+  const { openCommandPalette } = useOverlays();
   const [xray, setXray] = useState(false);
+  const [cardXrayOverrides, setCardXrayOverrides] = useState<
+    Partial<Record<ProjectSlug, boolean>>
+  >({});
   const [selectedSkillGroup, setSelectedSkillGroup] = useState<string>("all");
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [statementIndex, setStatementIndex] = useState(0);
@@ -75,6 +82,18 @@ export function HomeShowcase() {
   const matchedProjects = activeSkill ? getProjectsForSkill(activeSkill) : [];
 
   const activeStatement = HERO_STATEMENTS[statementIndex];
+
+  const handleToggleGlobalXray = () => {
+    setXray((prev) => !prev);
+    setCardXrayOverrides({});
+  };
+
+  const handleToggleCardXray = (slug: ProjectSlug) => {
+    setCardXrayOverrides((prev) => {
+      const current = prev[slug] ?? xray;
+      return { ...prev, [slug]: !current };
+    });
+  };
 
   const handleHeroScrollCue = () => {
     const target = document.getElementById("manifesto");
@@ -117,7 +136,32 @@ export function HomeShowcase() {
           aria-hidden="true"
         />
 
-        <div className="h-6" aria-hidden="true" />
+        <div className="relative z-10 flex items-center justify-between gap-4 px-1 pt-0.5">
+          <p className="inline-flex items-center gap-2 font-mono text-[0.7rem] uppercase tracking-[0.18em] text-hero-fg/65">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-emerald-400"
+              aria-hidden="true"
+            />
+            <span>Heet Viradiya · Ahmedabad</span>
+          </p>
+
+          <button
+            type="button"
+            onClick={openCommandPalette}
+            data-cursor="INDEX"
+            aria-label="Open command index (Command+K)"
+            className="inline-flex min-h-8 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 font-mono text-[0.7rem] uppercase tracking-[0.16em] text-hero-fg/75 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-hero-fg"
+          >
+            <HugeiconsIcon
+              icon={Search01Icon}
+              size={13}
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span className="hidden sm:inline">Index</span>
+            <kbd className="font-mono text-[0.65rem] text-hero-fg/55">⌘K</kbd>
+          </button>
+        </div>
 
         <HeroParallaxWrapper className="relative z-10 flex flex-1 items-center justify-center">
           <div className="relative flex w-full max-w-[1360px] items-center justify-center py-8">
@@ -206,6 +250,7 @@ export function HomeShowcase() {
           <m.button
             type="button"
             onClick={handleHeroScrollCue}
+            data-cursor="SCROLL"
             whileHover={prefersReduced ? undefined : { scale: 1.08, y: -2 }}
             whileTap={prefersReduced ? undefined : { scale: 0.94 }}
             transition={{ type: "spring", stiffness: 420, damping: 26 }}
@@ -252,10 +297,11 @@ export function HomeShowcase() {
                     type="button"
                     role="switch"
                     aria-checked={xray}
+                    data-cursor="X-RAY"
                     whileHover={prefersReduced ? undefined : { y: -1 }}
                     whileTap={prefersReduced ? undefined : { scale: 0.96 }}
                     transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                    onClick={() => setXray((prev) => !prev)}
+                    onClick={handleToggleGlobalXray}
                     className={`inline-flex min-h-10 items-center gap-3 rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
                       xray
                         ? "border-accent bg-accent text-accent-ink shadow-md"
@@ -326,18 +372,11 @@ export function HomeShowcase() {
             {PROJECTS.map((project, idx) => (
               <Reveal key={project.slug} delay={idx === 0 ? 0 : 0.04} y={24}>
                 <article className={idx > 0 ? "group cv-section" : "group"}>
-                  <Link
-                    href={`/work/${project.slug}`}
-                    prefetch={true}
-                    transitionTypes={["nav-forward"]}
-                    className="block overflow-hidden rounded-xl border border-border transition-[transform,box-shadow,border-color] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1.5 group-hover:border-border-control/70 group-hover:shadow-2xl sm:rounded-2xl"
-                  >
-                    <ProjectStage
-                      project={project}
-                      xray={xray}
-                      className="group-hover:scale-[1.012]"
-                    />
-                  </Link>
+                  <ProjectCardFrame
+                    project={project}
+                    cardXrayActive={cardXrayOverrides[project.slug] ?? xray}
+                    onToggleXray={handleToggleCardXray}
+                  />
 
                   <div className="mt-6 grid gap-5 pb-10 lg:grid-cols-12 lg:gap-8">
                     <div className="lg:col-span-6">
@@ -398,6 +437,7 @@ export function HomeShowcase() {
                             href={project.liveUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            data-cursor="OPEN"
                             className="inline-flex min-h-8 items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[0.7rem] text-foreground transition-colors hover:border-border-control hover:bg-surface-elevated"
                           >
                             Live
@@ -412,6 +452,7 @@ export function HomeShowcase() {
                             href={project.repoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            data-cursor="OPEN"
                             className="inline-flex min-h-8 items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[0.7rem] text-muted transition-colors hover:border-border-control hover:bg-surface-elevated hover:text-foreground"
                           >
                             GitHub
@@ -524,6 +565,7 @@ export function HomeShowcase() {
                           href={`/work/${project.slug}`}
                           prefetch={true}
                           transitionTypes={["nav-forward"]}
+                          data-cursor="VIEW"
                           className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-foreground px-4 py-1.5 text-xs font-semibold text-background transition-transform duration-200 hover:-translate-y-0.5"
                         >
                           {project.title}
@@ -535,6 +577,20 @@ export function HomeShowcase() {
                           />
                         </Link>
                       ))}
+                      <Link
+                        href={`/work?tech=${encodeURIComponent(activeSkill)}`}
+                        transitionTypes={["nav-forward"]}
+                        data-cursor="VIEW"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-border-control bg-background px-4 py-1.5 font-mono text-xs text-foreground transition-colors hover:border-accent hover:text-accent"
+                      >
+                        <span>Filter in Grid</span>
+                        <HugeiconsIcon
+                          icon={ArrowRight02Icon}
+                          size={13}
+                          strokeWidth={1.75}
+                          aria-hidden="true"
+                        />
+                      </Link>
                       <button
                         type="button"
                         onClick={() => setActiveSkill(null)}

@@ -137,6 +137,7 @@ async function CaseStudyDetails({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="OPEN"
                   className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-hero-fg px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-hero-bg transition-transform duration-200 hover:-translate-y-0.5"
                 >
                   <span>Visit Live App</span>
@@ -151,6 +152,7 @@ async function CaseStudyDetails({
                   href={project.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-cursor="OPEN"
                   className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-hero-fg transition-colors hover:bg-white/12"
                 >
                   <span>Source on GitHub</span>

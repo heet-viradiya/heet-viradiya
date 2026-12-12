@@ -1,9 +1,33 @@
 import type { Metadata } from "next";
-import { ViewTransition } from "react";
+import { Suspense, ViewTransition } from "react";
 import { Reveal, TextReveal } from "@/components/motion-primitives";
 import { WorkGrid } from "@/components/work-grid";
 import { PROFILE } from "@/data/portfolio";
 import { getWorkCollectionJsonLd, serializeJsonLd } from "@/lib/seo";
+
+function WorkGridFallback() {
+  return (
+    <div aria-busy="true" aria-label="Loading work showcase">
+      <div className="space-y-4 border-b border-border pb-6">
+        <div className="flex flex-wrap gap-2">
+          <div className="h-10 w-24 rounded-full bg-surface" />
+          <div className="h-10 w-44 rounded-full bg-surface" />
+          <div className="h-10 w-36 rounded-full bg-surface" />
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          <div className="h-8 w-16 rounded-full bg-surface" />
+          <div className="h-8 w-24 rounded-full bg-surface" />
+          <div className="h-8 w-24 rounded-full bg-surface" />
+          <div className="h-8 w-24 rounded-full bg-surface" />
+        </div>
+      </div>
+      <div className="mt-10 grid gap-8 md:grid-cols-2 lg:gap-10">
+        <div className="aspect-[2940/1696] rounded-2xl border border-border bg-surface" />
+        <div className="aspect-[2940/1696] rounded-2xl border border-border bg-surface" />
+      </div>
+    </div>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Work — Engineering Case Studies",
@@ -65,7 +89,9 @@ export default function WorkPage() {
         </div>
 
         <Reveal immediate delay={0.12} y={16}>
-          <WorkGrid />
+          <Suspense fallback={<WorkGridFallback />}>
+            <WorkGrid />
+          </Suspense>
         </Reveal>
       </main>
     </ViewTransition>

@@ -15,6 +15,7 @@ import {
   EDUCATION,
   PROFILE,
   SKILL_GROUPS,
+  getProjectsForSkill,
 } from "@/data/portfolio";
 import { getAboutPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
@@ -199,14 +200,31 @@ export default function AboutPage() {
                     {group.category}
                   </h3>
                   <ul className="mt-4 flex flex-wrap gap-2">
-                    {group.items.map((skill) => (
-                      <li
-                        key={skill}
-                        className="rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-border-control/70"
-                      >
-                        {skill}
-                      </li>
-                    ))}
+                    {group.items.map((skill) => {
+                      const matches = getProjectsForSkill(skill);
+                      return (
+                        <li key={skill}>
+                          {matches.length > 0 ? (
+                            <Link
+                              href={`/work?tech=${encodeURIComponent(skill)}`}
+                              transitionTypes={["nav-forward"]}
+                              data-cursor="VIEW"
+                              title={`View ${matches.length} shipped project${matches.length === 1 ? "" : "s"} using ${skill}`}
+                              className="group/chip inline-flex items-center gap-1.5 rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-foreground transition-colors hover:border-accent/60 hover:text-accent"
+                            >
+                              <span>{skill}</span>
+                              <span className="font-mono text-[0.65rem] text-muted transition-colors group-hover/chip:text-accent">
+                                {matches.length}
+                              </span>
+                            </Link>
+                          ) : (
+                            <span className="inline-flex items-center rounded-full border border-border bg-surface-elevated px-3 py-1 text-xs font-medium text-muted">
+                              {skill}
+                            </span>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               </Reveal>

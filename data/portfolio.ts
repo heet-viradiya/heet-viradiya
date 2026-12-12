@@ -488,8 +488,32 @@ export function getProjectBySlug(slug: string): ProjectCaseStudy | undefined {
 }
 
 export function getProjectsForSkill(skill: string): ProjectCaseStudy[] {
-  const slugs = SKILL_PROJECT_MAP[skill] ?? [];
-  return slugs
-    .map((slug) => getProjectBySlug(slug))
-    .filter((p): p is ProjectCaseStudy => p !== undefined);
+  const normalized = skill.trim().toLowerCase();
+  if (!normalized) return [];
+
+  const mappedKey = Object.keys(SKILL_PROJECT_MAP).find(
+    (key) => key.toLowerCase() === normalized
+  );
+  const mappedSlugs = new Set<string>(
+    mappedKey ? SKILL_PROJECT_MAP[mappedKey] : []
+  );
+
+  return PROJECTS.filter(
+    (project) =>
+      mappedSlugs.has(project.slug) ||
+      project.stack.some((item) => item.toLowerCase() === normalized)
+  );
 }
+
+export const WORK_TECH_FILTERS = [
+  "Next.js",
+  "TypeScript",
+  "PostgreSQL",
+  "Supabase",
+  "Firebase Auth",
+  "Firestore",
+  "MongoDB Atlas",
+  "Google Generative AI",
+  "Recharts",
+  "ExcelJS",
+] as const;

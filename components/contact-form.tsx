@@ -16,6 +16,7 @@ import * as m from "motion/react-m";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { PROFILE } from "@/data/portfolio";
 import { CustomSelect } from "./custom-select";
+import { useToast } from "./toast-provider";
 
 const SUBJECT_OPTIONS = [
   "Full-Stack Role",
@@ -28,6 +29,7 @@ type SubjectOption = (typeof SUBJECT_OPTIONS)[number];
 
 export function ContactForm() {
   const prefersReduced = useReducedMotion();
+  const { showToast } = useToast();
   const formRef = useRef<HTMLFormElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -127,6 +129,7 @@ export function ContactForm() {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopiedEmail(true);
+      showToast("Email copied", PROFILE.email);
       window.setTimeout(() => setCopiedEmail(false), 2400);
     } catch {
       setStatusMessage(`Email address: ${PROFILE.email}`);
@@ -141,6 +144,7 @@ export function ContactForm() {
     try {
       await navigator.clipboard.writeText(formatted);
       setCopiedDraft(true);
+      showToast("Formatted note copied", "Ready to paste in your email client");
       window.setTimeout(() => setCopiedDraft(false), 2400);
     } catch {
       setStatusMessage(`Copy manually: ${PROFILE.email}`);
@@ -414,6 +418,7 @@ export function ContactForm() {
             <button
               type="button"
               onClick={handleCopyEmail}
+              data-cursor="COPY"
               className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-border-control px-3.5 py-1.5 font-mono text-xs transition-colors hover:bg-surface"
             >
               <AnimatePresence mode="wait">
@@ -633,6 +638,7 @@ export function ContactForm() {
             <m.button
               type="button"
               onClick={handleCopyDraft}
+              data-cursor="COPY"
               whileHover={prefersReduced ? undefined : { y: -1 }}
               whileTap={prefersReduced ? undefined : { scale: 0.96 }}
               transition={{ type: "spring", stiffness: 420, damping: 28 }}

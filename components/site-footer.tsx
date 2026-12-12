@@ -18,11 +18,13 @@ import * as m from "motion/react-m";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { PROFILE } from "@/data/portfolio";
+import { useToast } from "./toast-provider";
 
 export function SiteFooter() {
   const footerRef = useRef<HTMLElement>(null);
   const lenis = useLenis();
   const prefersReduced = useReducedMotion();
+  const { showToast } = useToast();
   const [copied, setCopied] = useState(false);
 
   const { scrollYProgress } = useScroll({
@@ -49,6 +51,7 @@ export function SiteFooter() {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
+      showToast("Email copied", PROFILE.email);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       window.location.href = `mailto:${PROFILE.email}`;
@@ -129,6 +132,7 @@ export function SiteFooter() {
               <button
                 type="button"
                 onClick={handleCopyEmail}
+                data-cursor="COPY"
                 className="inline-flex min-h-8 items-center gap-1.5 font-mono text-hero-fg/90 transition-colors hover:text-hero-accent"
               >
                 <AnimatePresence mode="wait">
@@ -253,6 +257,7 @@ export function SiteFooter() {
             <m.button
               type="button"
               onClick={handleBackToTop}
+              data-cursor="TOP"
               whileHover={prefersReduced ? undefined : { y: -2 }}
               whileTap={prefersReduced ? undefined : { scale: 0.94 }}
               transition={{ type: "spring", stiffness: 420, damping: 28 }}

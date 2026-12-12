@@ -6,7 +6,13 @@ import Image from "next/image";
 import { ViewTransition } from "react";
 import type { ProjectCaseStudy, ProjectSpec } from "@/data/portfolio";
 
-function XRayOverlay({ specs }: { specs: ProjectSpec[] }) {
+function XRayOverlay({
+  specs,
+  hideStatusBadge = false,
+}: {
+  specs: ProjectSpec[];
+  hideStatusBadge?: boolean;
+}) {
   const prefersReduced = useReducedMotion();
 
   return (
@@ -21,13 +27,15 @@ function XRayOverlay({ specs }: { specs: ProjectSpec[] }) {
         <span className="font-mono text-xs uppercase tracking-[0.18em] text-[#f28b66]">
           System Architecture Specs
         </span>
-        <span className="inline-flex items-center gap-2 font-mono text-xs text-white/65">
-          <span
-            className="h-1.5 w-1.5 rounded-full bg-[#f28b66]"
-            aria-hidden="true"
-          />
-          X-RAY ACTIVE
-        </span>
+        {!hideStatusBadge && (
+          <span className="inline-flex items-center gap-2 font-mono text-xs text-white/65">
+            <span
+              className="h-1.5 w-1.5 rounded-full bg-[#f28b66]"
+              aria-hidden="true"
+            />
+            X-RAY ACTIVE
+          </span>
+        )}
       </div>
       <div className="grid gap-3 sm:grid-cols-3 sm:gap-4">
         {specs.map((spec, idx) => (
@@ -63,6 +71,7 @@ export function ProjectStage({
   project,
   xray = false,
   enableViewTransition = true,
+  hideXrayStatusBadge = false,
   sizes = "(max-width: 768px) 95vw, (max-width: 1280px) 85vw, 1280px",
   preload = false,
   className = "",
@@ -70,6 +79,7 @@ export function ProjectStage({
   project: ProjectCaseStudy;
   xray?: boolean;
   enableViewTransition?: boolean;
+  hideXrayStatusBadge?: boolean;
   sizes?: string;
   preload?: boolean;
   className?: string;
@@ -104,7 +114,12 @@ export function ProjectStage({
       </div>
 
       <AnimatePresence>
-        {xray && <XRayOverlay specs={project.xraySpecs} />}
+        {xray && (
+          <XRayOverlay
+            specs={project.xraySpecs}
+            hideStatusBadge={hideXrayStatusBadge}
+          />
+        )}
       </AnimatePresence>
     </div>
   );
