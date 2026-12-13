@@ -25,7 +25,6 @@ import {
   PROJECTS,
   SKILL_GROUPS,
   getProjectsForSkill,
-  type ProjectSlug,
 } from "@/data/portfolio";
 import {
   HairlineRule,
@@ -45,10 +44,6 @@ export function HomeShowcase() {
   const lenis = useLenis();
   const prefersReduced = useReducedMotion();
   const { openCommandPalette } = useOverlays();
-  const [xray, setXray] = useState(false);
-  const [cardXrayOverrides, setCardXrayOverrides] = useState<
-    Partial<Record<ProjectSlug, boolean>>
-  >({});
   const [selectedSkillGroup, setSelectedSkillGroup] = useState<string>("all");
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
   const [statementIndex, setStatementIndex] = useState(0);
@@ -82,18 +77,6 @@ export function HomeShowcase() {
   const matchedProjects = activeSkill ? getProjectsForSkill(activeSkill) : [];
 
   const activeStatement = HERO_STATEMENTS[statementIndex];
-
-  const handleToggleGlobalXray = () => {
-    setXray((prev) => !prev);
-    setCardXrayOverrides({});
-  };
-
-  const handleToggleCardXray = (slug: ProjectSlug) => {
-    setCardXrayOverrides((prev) => {
-      const current = prev[slug] ?? xray;
-      return { ...prev, [slug]: !current };
-    });
-  };
 
   const handleHeroScrollCue = () => {
     const target = document.getElementById("manifesto");
@@ -284,7 +267,7 @@ export function HomeShowcase() {
               </TextReveal>
 
               <Reveal delay={0.12}>
-                <div className="mt-8 flex flex-wrap items-center gap-6">
+                <div className="mt-8">
                   <Link
                     href="/contact"
                     transitionTypes={["nav-forward"]}
@@ -292,40 +275,6 @@ export function HomeShowcase() {
                   >
                     Ready to build together?
                   </Link>
-
-                  <m.button
-                    type="button"
-                    role="switch"
-                    aria-checked={xray}
-                    data-cursor="X-RAY"
-                    whileHover={prefersReduced ? undefined : { y: -1 }}
-                    whileTap={prefersReduced ? undefined : { scale: 0.96 }}
-                    transition={{ type: "spring", stiffness: 420, damping: 28 }}
-                    onClick={handleToggleGlobalXray}
-                    className={`inline-flex min-h-10 items-center gap-3 rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
-                      xray
-                        ? "border-accent bg-accent text-accent-ink shadow-md"
-                        : "border-border-control text-foreground hover:bg-surface"
-                    }`}
-                  >
-                    <span>X-Ray Specs</span>
-                    <span
-                      aria-hidden="true"
-                      className={`relative inline-flex h-5 w-9 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-                        xray ? "bg-accent-ink/25" : "bg-foreground/15"
-                      }`}
-                    >
-                      <m.span
-                        layout
-                        transition={{ type: "spring", stiffness: 500, damping: 32 }}
-                        className={`h-4 w-4 rounded-full transition-colors ${
-                          xray
-                            ? "ml-auto bg-accent-ink"
-                            : "bg-foreground"
-                        }`}
-                      />
-                    </span>
-                  </m.button>
                 </div>
               </Reveal>
             </div>
@@ -372,11 +321,7 @@ export function HomeShowcase() {
             {PROJECTS.map((project, idx) => (
               <Reveal key={project.slug} delay={idx === 0 ? 0 : 0.04} y={24}>
                 <article className={idx > 0 ? "group cv-section" : "group"}>
-                  <ProjectCardFrame
-                    project={project}
-                    cardXrayActive={cardXrayOverrides[project.slug] ?? xray}
-                    onToggleXray={handleToggleCardXray}
-                  />
+                  <ProjectCardFrame project={project} />
 
                   <div className="mt-6 grid gap-5 pb-10 lg:grid-cols-12 lg:gap-8">
                     <div className="lg:col-span-6">

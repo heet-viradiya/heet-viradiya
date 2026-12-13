@@ -33,7 +33,7 @@ export interface ProjectCaseStudy {
   highlights: string[];
   problemColumn: string;
   architectureColumn: string;
-  xraySpecs: ProjectSpec[];
+  systemSpecs: ProjectSpec[];
 }
 
 export const PROFILE = {
@@ -91,7 +91,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Direct biomass trading spans supplier purchase invoices, company or client freight trips, GST eligibility checks, deductions, and partial payments. Floating-point splits and backdated ledger adjustments quickly introduce cent-level balance mismatches.",
     architectureColumn:
       "Engineered on Next.js Server Actions, TypeScript, Zod schemas, Supabase Auth, and PostgreSQL. Domain modules in lib/finance enforce branded Paise and MilliTonnes types, overdue ageing bands (1–30, 31–60, 61–90, 90+ days), and April–March financial year rules.",
-    xraySpecs: [
+    systemSpecs: [
       { label: "Precision", value: "BigInt half-up paise + Largest Remainder" },
       { label: "Trade Rules", value: "1:1:1 linking + GST close validation" },
       { label: "Settlement", value: "FIFO/manual allocation + ExcelJS export" },
@@ -133,7 +133,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Coordinating IPO applications across family and partner accounts requires tracking bank ASBA mandates, share/lot allotment outcomes, listing exits, and customized profit-sharing payouts without manual calculation errors.",
     architectureColumn:
       "Built on Next.js, TypeScript, Firebase Auth, and Firestore with modular calculation libraries for category inference, allotment win rates, ASBA bank utilization, and one-click partner settlement formatting.",
-    xraySpecs: [
+    systemSpecs: [
       { label: "Batch Commits", value: "450-record Firestore writeBatch chunks" },
       { label: "Market Feed", value: "Upstox provider with 60s TTL normalization" },
       { label: "Payouts", value: "Profit-share math + WhatsApp UPI deep links" },
@@ -176,7 +176,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Tracking multiple bank accounts alongside recurring transactions and messy bank CSV exports often leads to balance drift during concurrent edits or tedious manual reformatting before reporting.",
     architectureColumn:
       "Constructed with Next.js, TypeScript, Firebase Auth, and live Firestore onSnapshot listeners paired with atomic account-balance transactions, SheetJS spreadsheet ingestion, and jsPDF report generation.",
-    xraySpecs: [
+    systemSpecs: [
       { label: "Consistency", value: "Read-before-write Firestore runTransaction" },
       { label: "Ingestion", value: "SheetJS Excel/CSV bank header normalization" },
       { label: "Reporting", value: "Recharts cash flow + jsPDF statement export" },
@@ -219,7 +219,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Academic institutions manage coursework, class rosters, and grading across four distinct permission levels; ad-hoc spreadsheets create permission leaks, missed deadlines, and unrecorded administrative edits.",
     architectureColumn:
       "Built on Next.js Server Actions, Zod validation, Clerk RBAC, MongoDB/Mongoose, Cloudinary asset management, SSE real-time notifications, and Recharts HOD grading/submission heatmaps.",
-    xraySpecs: [
+    systemSpecs: [
       { label: "Data Model", value: "18 Mongoose schemas + Clerk Svix sync" },
       { label: "Permissions", value: "Admin · HOD · Professor · Student RBAC" },
       { label: "Realtime", value: "SSE notifications + cron deadline reminders" },
@@ -261,7 +261,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Valuable student ID cards, keys, electronics, and bags go unclaimed on campuses because physical notice boards lack search, ownership verification steps, and status visibility.",
     architectureColumn:
       "Structured as a modular Next.js App Router application featuring domain schemas for items and claims, Vercel Blob upload endpoints, API routes for reporting/claiming, and animated editorial dashboards.",
-    xraySpecs: [
+    systemSpecs: [
       { label: "Intake Flow", value: "Multi-step wizard + location/category filters" },
       { label: "Verification", value: "Proof claims + Pending/Reviewing/Approved" },
       { label: "UI System", value: "React 19 Compiler + Framer Motion choreography" },
@@ -303,7 +303,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
       "Generic gift searches ignore personal context, budget constraints, and dislikes—and leave shoppers starting from scratch before every birthday or anniversary.",
     architectureColumn:
       "Combines Next.js API routes and Google GenAI prompt engineering with Firebase Authentication and five Firestore domain services for recipients, occasions, saved gifts, bundles, and history.",
-    xraySpecs: [
+    systemSpecs: [
       { label: "AI Endpoints", value: "4 @google/genai routes + resilient fallbacks" },
       { label: "Refinement", value: "5 curated tiers + conversational modifiers" },
       { label: "State Store", value: "Firestore dossiers, vaults & gift bundles" },

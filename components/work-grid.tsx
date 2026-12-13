@@ -18,7 +18,6 @@ import {
   WORK_TECH_FILTERS,
   getProjectsForSkill,
   type ProjectCaseStudy,
-  type ProjectSlug,
 } from "@/data/portfolio";
 import { ProjectCardFrame } from "./project-card-frame";
 import { useToast } from "./toast-provider";
@@ -42,10 +41,6 @@ export function WorkGrid() {
 
   const [items, setItems] = useState<ProjectCaseStudy[]>(PROJECTS);
   const [shuffleCount, setShuffleCount] = useState(0);
-  const [globalXray, setGlobalXray] = useState(false);
-  const [cardXrayOverrides, setCardXrayOverrides] = useState<
-    Partial<Record<ProjectSlug, boolean>>
-  >({});
 
   const updateFilters = useCallback(
     (next: { category?: FilterValue; tech?: string | null }) => {
@@ -116,21 +111,6 @@ export function WorkGrid() {
     });
   };
 
-  const handleToggleGlobalXray = () => {
-    setGlobalXray((prev) => !prev);
-    setCardXrayOverrides({});
-  };
-
-  const handleToggleCardXray = useCallback(
-    (slug: ProjectSlug) => {
-      setCardXrayOverrides((prev) => {
-        const current = prev[slug] ?? globalXray;
-        return { ...prev, [slug]: !current };
-      });
-    },
-    [globalXray]
-  );
-
   const handleCopyShareUrl = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -190,63 +170,29 @@ export function WorkGrid() {
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <m.button
-              type="button"
-              role="switch"
-              aria-checked={globalXray}
-              data-cursor="X-RAY"
-              whileHover={prefersReduced ? undefined : { y: -1 }}
-              whileTap={prefersReduced ? undefined : { scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 420, damping: 28 }}
-              onClick={handleToggleGlobalXray}
-              className={`inline-flex min-h-10 items-center gap-2.5 rounded-full border px-3.5 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
-                globalXray
-                  ? "border-accent bg-accent text-accent-ink shadow-sm"
-                  : "border-border-control text-foreground hover:bg-surface"
-              }`}
+          <m.button
+            type="button"
+            onClick={handleShuffle}
+            whileHover={prefersReduced ? undefined : { y: -1 }}
+            whileTap={prefersReduced ? undefined : { scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 420, damping: 28 }}
+            className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border-control px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors hover:bg-surface"
+          >
+            <m.span
+              animate={prefersReduced ? undefined : { rotate: shuffleCount * 180 }}
+              transition={{ type: "spring", stiffness: 280, damping: 22 }}
+              className="inline-flex"
+              aria-hidden="true"
             >
-              <span>X-Ray Specs</span>
-              <span
+              <HugeiconsIcon
+                icon={ShuffleIcon}
+                size={14}
+                strokeWidth={1.75}
                 aria-hidden="true"
-                className={`relative inline-flex h-4 w-7 shrink-0 items-center rounded-full p-0.5 transition-colors ${
-                  globalXray ? "bg-accent-ink/25" : "bg-foreground/15"
-                }`}
-              >
-                <m.span
-                  layout
-                  transition={{ type: "spring", stiffness: 500, damping: 32 }}
-                  className={`h-3 w-3 rounded-full transition-colors ${
-                    globalXray ? "ml-auto bg-accent-ink" : "bg-foreground"
-                  }`}
-                />
-              </span>
-            </m.button>
-
-            <m.button
-              type="button"
-              onClick={handleShuffle}
-              whileHover={prefersReduced ? undefined : { y: -1 }}
-              whileTap={prefersReduced ? undefined : { scale: 0.95 }}
-              transition={{ type: "spring", stiffness: 420, damping: 28 }}
-              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border-control px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors hover:bg-surface"
-            >
-              <m.span
-                animate={prefersReduced ? undefined : { rotate: shuffleCount * 180 }}
-                transition={{ type: "spring", stiffness: 280, damping: 22 }}
-                className="inline-flex"
-                aria-hidden="true"
-              >
-                <HugeiconsIcon
-                  icon={ShuffleIcon}
-                  size={14}
-                  strokeWidth={1.75}
-                  aria-hidden="true"
-                />
-              </m.span>
-              Shuffle
-            </m.button>
-          </div>
+              />
+            </m.span>
+            Shuffle
+          </m.button>
         </div>
 
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
@@ -354,33 +300,29 @@ export function WorkGrid() {
       ) : (
         <div className="mt-10 grid gap-8 md:grid-cols-2 lg:gap-10">
           <AnimatePresence mode="popLayout">
-            {visibleItems.map((project, idx) => {
-              const cardXray = cardXrayOverrides[project.slug] ?? globalXray;
-              return (
-                <m.article
-                  layout
-                  key={project.slug}
-                  initial={
-                    prefersReduced ? false : { opacity: 0, y: 18, scale: 0.98 }
-                  }
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={
-                    prefersReduced ? undefined : { opacity: 0, scale: 0.96 }
-                  }
-                  transition={{
-                    layout: { type: "spring", stiffness: 280, damping: 28 },
-                    duration: 0.36,
-                    delay: idx * 0.05,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="group flex flex-col"
-                >
-                  <ProjectCardFrame
-                    project={project}
-                    cardXrayActive={cardXray}
-                    onToggleXray={handleToggleCardXray}
-                    sizes="(max-width: 768px) 95vw, (max-width: 1280px) 46vw, 620px"
-                  />
+            {visibleItems.map((project, idx) => (
+              <m.article
+                layout
+                key={project.slug}
+                initial={
+                  prefersReduced ? false : { opacity: 0, y: 18, scale: 0.98 }
+                }
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={
+                  prefersReduced ? undefined : { opacity: 0, scale: 0.96 }
+                }
+                transition={{
+                  layout: { type: "spring", stiffness: 280, damping: 28 },
+                  duration: 0.36,
+                  delay: idx * 0.05,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="group flex flex-col"
+              >
+                <ProjectCardFrame
+                  project={project}
+                  sizes="(max-width: 768px) 95vw, (max-width: 1280px) 46vw, 620px"
+                />
 
                   <div className="mt-4 flex flex-col gap-1.5">
                     <div className="flex items-baseline justify-between gap-3">
@@ -453,9 +395,8 @@ export function WorkGrid() {
                     </div>
                   </div>
                 </m.article>
-              );
-            })}
-          </AnimatePresence>
+              ))}
+            </AnimatePresence>
         </div>
       )}
     </div>

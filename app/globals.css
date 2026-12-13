@@ -641,25 +641,6 @@ dialog.portfolio-dialog[open]:where(:not([data-closing]))::backdrop {
   }
 }
 
-/* Keep per-card X-Ray triggers reachable via hover, keyboard focus, or touch */
-.project-frame-wrap .project-xray-trigger {
-  opacity: 0;
-  transition: opacity 180ms ease-out, transform 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out;
-}
-
-.project-frame-wrap:hover .project-xray-trigger,
-.project-frame-wrap:focus-within .project-xray-trigger,
-.project-frame-wrap .project-xray-trigger[aria-pressed="true"],
-.project-frame-wrap .project-xray-trigger:focus-visible {
-  opacity: 1;
-}
-
-@media (hover: none) {
-  .project-frame-wrap .project-xray-trigger {
-    opacity: 1;
-  }
-}
-
 /* Top-layer editorial toast notifications with Popover API fallback */
 .portfolio-toast-layer[popover="manual"] {
   position: fixed;

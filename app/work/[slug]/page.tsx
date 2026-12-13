@@ -242,7 +242,7 @@ async function CaseStudyDetails({
             </ul>
 
             <div className="grid gap-4 sm:grid-cols-3">
-              {project.xraySpecs.map((spec, idx) => (
+              {project.systemSpecs.map((spec, idx) => (
                 <Reveal key={spec.label} delay={idx * 0.06} y={16}>
                   <div className="h-full rounded-xl border border-border bg-surface-elevated p-4 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-border-control/70">
                     <p className="font-mono text-[0.7rem] uppercase tracking-wider text-muted">
