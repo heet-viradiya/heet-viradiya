@@ -14,6 +14,11 @@ const BASE_URL = PROFILE.portfolioUrl;
 const PERSON_ID = `${BASE_URL}/#person`;
 const WEBSITE_ID = `${BASE_URL}/#website`;
 
+export const BASE_OPEN_GRAPH = {
+  locale: "en_IN",
+  siteName: PROFILE.name,
+} as const;
+
 export function getRootGraphJsonLd(): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -48,8 +53,9 @@ export function getRootGraphJsonLd(): Record<string, unknown> {
       {
         "@type": "WebSite",
         "@id": WEBSITE_ID,
-        url: BASE_URL,
-        name: `${PROFILE.name} — ${PROFILE.role}`,
+        url: `${BASE_URL}/`,
+        name: PROFILE.name,
+        alternateName: ["Heet Viradiya Portfolio", PROFILE.domain],
         description: PROFILE.summary,
         inLanguage: "en-IN",
         author: { "@id": PERSON_ID },

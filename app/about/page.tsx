@@ -17,7 +17,7 @@ import {
   SKILL_GROUPS,
   getProjectsForSkill,
 } from "@/data/portfolio";
-import { getAboutPageJsonLd, serializeJsonLd } from "@/lib/seo";
+import { BASE_OPEN_GRAPH, getAboutPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "About — Experience, Education & Tech Stack",
@@ -27,6 +27,7 @@ export const metadata: Metadata = {
     canonical: "/about",
   },
   openGraph: {
+    ...BASE_OPEN_GRAPH,
     title: `About ${PROFILE.name} — ${PROFILE.role}`,
     description: PROFILE.summary,
     url: "/about",

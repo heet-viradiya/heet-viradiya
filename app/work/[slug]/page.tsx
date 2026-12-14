@@ -12,7 +12,7 @@ import { Suspense, ViewTransition } from "react";
 import { HairlineRule, Reveal, TextReveal } from "@/components/motion-primitives";
 import { ProjectStage } from "@/components/project-stage";
 import { PROFILE, PROJECTS, getProjectBySlug } from "@/data/portfolio";
-import { getCaseStudyJsonLd, serializeJsonLd } from "@/lib/seo";
+import { BASE_OPEN_GRAPH, getCaseStudyJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -41,6 +41,7 @@ export async function generateMetadata({
       canonical: canonicalPath,
     },
     openGraph: {
+      ...BASE_OPEN_GRAPH,
       title: `${project.title} — ${project.subtitle} | ${PROFILE.name}`,
       description: project.impact,
       url: canonicalPath,

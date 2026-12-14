@@ -3,7 +3,7 @@ import { Suspense, ViewTransition } from "react";
 import { Reveal, TextReveal } from "@/components/motion-primitives";
 import { WorkGrid } from "@/components/work-grid";
 import { PROFILE } from "@/data/portfolio";
-import { getWorkCollectionJsonLd, serializeJsonLd } from "@/lib/seo";
+import { BASE_OPEN_GRAPH, getWorkCollectionJsonLd, serializeJsonLd } from "@/lib/seo";
 
 function WorkGridFallback() {
   return (
@@ -37,6 +37,7 @@ export const metadata: Metadata = {
     canonical: "/work",
   },
   openGraph: {
+    ...BASE_OPEN_GRAPH,
     title: `Selected Engineering Work | ${PROFILE.name}`,
     description:
       "Production Next.js and TypeScript systems across biomass trading ledgers, IPO/ASBA tracking, personal finance, academic ERPs, campus recovery, and Generative AI.",

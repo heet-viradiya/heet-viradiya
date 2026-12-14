@@ -3,7 +3,7 @@ import { ViewTransition } from "react";
 import { ContactForm } from "@/components/contact-form";
 import { HairlineRule, Reveal, TextReveal } from "@/components/motion-primitives";
 import { PROFILE } from "@/data/portfolio";
-import { getContactPageJsonLd, serializeJsonLd } from "@/lib/seo";
+import { BASE_OPEN_GRAPH, getContactPageJsonLd, serializeJsonLd } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "Contact — Hire or Collaborate",
@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     canonical: "/contact",
   },
   openGraph: {
+    ...BASE_OPEN_GRAPH,
     title: `Contact ${PROFILE.name} — ${PROFILE.role}`,
     description:
       "Reach out directly for full-stack software engineering roles, Next.js builds, and technical product collaborations.",

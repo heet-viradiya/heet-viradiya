@@ -95,7 +95,8 @@ export default async function CaseStudyOpenGraphImage({
             style={{
               display: "flex",
               alignItems: "center",
-              padding: "10px 20px",
+              gap: 10,
+              padding: "8px 18px 8px 10px",
               borderRadius: 9999,
               border: "1px solid rgba(250, 246, 235, 0.22)",
               backgroundColor: "rgba(250, 246, 235, 0.08)",
@@ -103,7 +104,27 @@ export default async function CaseStudyOpenGraphImage({
               color: "#faf6eb",
             }}
           >
-            {PROFILE.name} · {PROFILE.domain}
+            <svg width="24" height="24" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="24" fill="#faf6eb" />
+              <rect x="18" y="10" width="3" height="44" fill={project.heroColor} />
+              <rect x="43" y="10" width="3" height="44" fill={project.heroColor} />
+              <path
+                d="M 24 16 H 28.5 V 29.5 H 35.5 V 16 H 40 V 48 H 35.5 V 34.5 H 28.5 V 48 H 24 Z"
+                fill={project.heroColor}
+              />
+              <circle
+                cx="32"
+                cy="32"
+                r="26"
+                stroke={project.heroColor}
+                strokeWidth="4"
+                fill="none"
+              />
+              <circle cx="54" cy="18" r="5" fill="#f28b66" />
+            </svg>
+            <span>
+              {PROFILE.name} · {PROFILE.domain}
+            </span>
           </div>
         </div>
 

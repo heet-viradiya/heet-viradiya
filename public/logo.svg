@@ -1,9 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="#14181B" stroke="#2D353C" stroke-width="2" />
-  <path d="M10 16H16V48H10V16Z" fill="#FAF6EB" />
-  <path d="M16 28H24V34H16V28Z" fill="#FAF6EB" />
-  <path d="M24 16H30V48H24V16Z" fill="#FAF6EB" />
-  <path d="M24 16H30L42 48H36L24 16Z" fill="#FAF6EB" />
-  <path d="M36 48H42L54 16H48L36 48Z" fill="#FAF6EB" />
-  <circle cx="51" cy="44" r="4" fill="#F28B66" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none">
+  <defs>
+    <clipPath id="hv-eclipse-sphere">
+      <circle cx="128" cy="128" r="76" />
+    </clipPath>
+    <clipPath id="hv-orbit-front">
+      <rect x="-12" y="128" width="280" height="140" />
+    </clipPath>
+  </defs>
+
+  <!-- Deep obsidian tile with crisp hairline border -->
+  <rect
+    x="2"
+    y="2"
+    width="252"
+    height="252"
+    rx="56"
+    fill="#14181B"
+    stroke="#2B3239"
+    stroke-width="4"
+  />
+
+  <!-- Orbital ring back arc (clean continuous ellipse behind the sphere) -->
+  <g transform="rotate(-32 128 128)">
+    <ellipse
+      cx="128"
+      cy="128"
+      rx="109"
+      ry="34"
+      stroke="#FAF6EB"
+      stroke-width="6.5"
+    />
+  </g>
+
+  <!-- Warm alabaster sphere carved with architectural negative-space H -->
+  <g clip-path="url(#hv-eclipse-sphere)">
+    <circle cx="128" cy="128" r="76" fill="#FAF6EB" />
+    <!-- Vertical channels framing the central architectural pillar -->
+    <rect x="85" y="44" width="7.5" height="168" fill="#14181B" />
+    <rect x="163.5" y="44" width="7.5" height="168" fill="#14181B" />
+    <!-- Central negative-space H with refined serif notches -->
+    <path
+      d="
+        M 104 75 H 117 V 119 H 139 V 75 H 152 V 84
+        H 158 V 172 H 152 V 181 H 139 V 137 H 117 V 181
+        H 104 V 172 H 98 V 84 H 104 Z
+      "
+      fill="#14181B"
+    />
+
+    <!-- Dark knockout gap strictly where the front orbital arc crosses the sphere -->
+    <g transform="rotate(-32 128 128)">
+      <ellipse
+        cx="128"
+        cy="128"
+        rx="109"
+        ry="34"
+        clip-path="url(#hv-orbit-front)"
+        stroke="#14181B"
+        stroke-width="15"
+      />
+    </g>
+  </g>
+
+  <!-- Front orbital arc (seamless over sphere) + coral satellite dot -->
+  <g transform="rotate(-32 128 128)">
+    <ellipse
+      cx="128"
+      cy="128"
+      rx="109"
+      ry="34"
+      clip-path="url(#hv-orbit-front)"
+      stroke="#FAF6EB"
+      stroke-width="6.5"
+    />
+    <circle
+      cx="233.5"
+      cy="119.45"
+      r="12"
+      fill="#F28B66"
+      stroke="#14181B"
+      stroke-width="4.5"
+    />
+  </g>
 </svg>

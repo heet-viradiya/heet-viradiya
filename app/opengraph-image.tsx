@@ -37,21 +37,46 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 12,
+              gap: 14,
               fontSize: 18,
               color: "#a7b1b8",
               letterSpacing: "0.14em",
               textTransform: "uppercase",
             }}
           >
-            <div
-              style={{
-                width: 12,
-                height: 12,
-                borderRadius: 9999,
-                backgroundColor: "#f28b66",
-              }}
-            />
+            <svg
+              width="34"
+              height="34"
+              viewBox="0 0 64 64"
+              fill="none"
+            >
+              <rect
+                x="1"
+                y="1"
+                width="62"
+                height="62"
+                rx="14"
+                fill="#14181b"
+                stroke="#2b3339"
+                strokeWidth="2"
+              />
+              <circle cx="32" cy="32" r="19" fill="#faf6eb" />
+              <rect x="21" y="15" width="2.2" height="34" fill="#14181b" />
+              <rect x="40.8" y="15" width="2.2" height="34" fill="#14181b" />
+              <path
+                d="M 26 19 H 29.2 V 30 H 34.8 V 19 H 38 V 45 H 34.8 V 34 H 29.2 V 45 H 26 Z"
+                fill="#14181b"
+              />
+              <circle
+                cx="32"
+                cy="32"
+                r="20.6"
+                stroke="#14181b"
+                strokeWidth="3.2"
+                fill="none"
+              />
+              <circle cx="51" cy="20" r="4" fill="#f28b66" />
+            </svg>
             <span>
               {PROFILE.name} · {PROFILE.location}
             </span>
