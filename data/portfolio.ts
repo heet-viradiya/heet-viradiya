@@ -46,7 +46,7 @@ export const PROFILE = {
   domain: "heet-viradiya.vercel.app",
   portfolioUrl: "https://heet-viradiya.vercel.app",
   linkedin: "https://www.linkedin.com/in/heet-viradiya",
-  github: "https://github.com/Heet115",
+  github: "https://github.com/heet-viradiya",
   resumeHref: "/Heet Viradiya Full Stack Developer Resume.pdf",
   summary:
     "I build full-stack web apps with Next.js, React, and TypeScript. My shipped systems link biomass trades to settlements, coordinate 50+ IPO & ASBA accounts, reconcile multi-account bank ledgers, run 4-role academic workflows, and curate gifts with Generative AI.",
@@ -68,7 +68,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     imageAlt:
       "369 TradeDesk executive dashboard showing FY 2026-27 finalized net profit, net sales, revenue trend chart, and margin mix",
     liveUrl: "https://369-tradedesk.vercel.app/",
-    repoUrl: "https://github.com/Heet115/369-tradedesk",
+    repoUrl: "https://github.com/heet-viradiya/369-tradedesk",
     stack: [
       "Next.js",
       "TypeScript",
@@ -111,7 +111,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     imageAlt:
       "IPOLog portfolio command center displaying realized profit across 52 accounts, 307 bids filed, allotment win rate, and ASBA utilization",
     liveUrl: "https://ipolog.vercel.app/",
-    repoUrl: "https://github.com/Heet115/ipolog",
+    repoUrl: "https://github.com/heet-viradiya/ipolog",
     stack: [
       "Next.js",
       "TypeScript",
@@ -153,7 +153,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     imageAlt:
       "BankLog personal finance dashboard displaying total net balance across 4 accounts, 6-month cash flow trend chart, and recent transactions",
     liveUrl: "https://banklog.vercel.app/",
-    repoUrl: "https://github.com/Heet115/banklog",
+    repoUrl: "https://github.com/heet-viradiya/banklog",
     stack: [
       "Next.js",
       "TypeScript",
@@ -196,7 +196,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     imageAlt:
       "LearnOps admin portal showing total users, departments, courses, recent student/professor/HOD accounts, and activity audit stream",
     liveUrl: "https://learnops.vercel.app/",
-    repoUrl: "https://github.com/Heet115/learnops",
+    repoUrl: "https://github.com/heet-viradiya/learnops",
     stack: [
       "Next.js",
       "TypeScript",
@@ -239,7 +239,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     imageAlt:
       "CampusClaim dashboard displaying reported items, active claims, match rate KPIs, claim status badges, and recent match activity",
     liveUrl: "https://campusclaim.vercel.app/",
-    repoUrl: "https://github.com/Heet115/campusclaim",
+    repoUrl: "https://github.com/heet-viradiya/campusclaim",
     stack: [
       "Next.js",
       "TypeScript",
@@ -281,7 +281,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     imageAlt:
       "Present Perfect concierge hub dashboard with recipient dossiers, active gift pipelines, saved vault, and Instant AI Concierge launcher",
     liveUrl: "https://presentperfect.vercel.app/",
-    repoUrl: "https://github.com/Heet115/present-perfect",
+    repoUrl: "https://github.com/heet-viradiya/present-perfect",
     stack: [
       "Next.js",
       "TypeScript",

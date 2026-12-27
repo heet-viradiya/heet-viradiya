@@ -156,7 +156,7 @@ export function CommandPalette({
         id: "action-github",
         group: "Actions",
         title: "Open GitHub Profile",
-        subtitle: "github.com/Heet115",
+        subtitle: "github.com/heet-viradiya",
         keywords: "github git code repositories source",
         action: { kind: "external", href: PROFILE.github },
       },

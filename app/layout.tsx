@@ -48,7 +48,7 @@ export const metadata: Metadata = {
   category: "technology",
   keywords: [
     "Heet Viradiya",
-    "Heet115",
+    "heet-viradiya",
     "Full-Stack Developer",
     "Full-Stack Developer India",
     "Next.js Developer Ahmedabad",

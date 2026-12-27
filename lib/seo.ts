@@ -27,7 +27,7 @@ export function getRootGraphJsonLd(): Record<string, unknown> {
         "@type": "Person",
         "@id": PERSON_ID,
         name: PROFILE.name,
-        alternateName: ["Heet115", "Heet Pareshbhai Viradiya"],
+        alternateName: ["heet-viradiya", "Heet Pareshbhai Viradiya"],
         url: BASE_URL,
         image: `${BASE_URL}/logo.png`,
         jobTitle: PROFILE.role,
