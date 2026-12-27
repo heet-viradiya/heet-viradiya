@@ -60,7 +60,7 @@ Full-Stack Developer building production web applications with **Next.js, React,
 > **Next.js 16 · TypeScript · Supabase · PostgreSQL · Zod · Recharts · ExcelJS**
 
 [![Live](https://img.shields.io/badge/Live-369--tradedesk.vercel.app-000?style=flat&logo=vercel)](https://369-tradedesk.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-Heet115/369--tradedesk-181717?style=flat&logo=github)](https://github.com/Heet115/369-tradedesk)
+[![GitHub](https://img.shields.io/badge/GitHub-heet-viradiya/369--tradedesk-181717?style=flat&logo=github)](https://github.com/heet-viradiya/369-tradedesk)
 
 - Built an internal trading & settlement platform for **369 BIO-ENERGY** linking strictly 1:1:1 purchases, vehicle freight trips, and sales invoices (`TRD` IDs, HSN `44013900`, pre-close GST gates)
 - Enforced exact integer-paise arithmetic using BigInt half-up rounding and deterministic Largest Remainder allocation so split costs never drift
@@ -72,7 +72,7 @@ Full-Stack Developer building production web applications with **Next.js, React,
 > **Next.js 16 · TypeScript · Firebase Auth · Firestore · Upstox API · Recharts**
 
 [![Live](https://img.shields.io/badge/Live-ipolog.vercel.app-000?style=flat&logo=vercel)](https://ipolog.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-Heet115/ipolog-181717?style=flat&logo=github)](https://github.com/Heet115/ipolog)
+[![GitHub](https://img.shields.io/badge/GitHub-heet-viradiya/ipolog-181717?style=flat&logo=github)](https://github.com/heet-viradiya/ipolog)
 
 - Tracks IPO bids, bank ASBA utilization, and allotment outcomes across 50+ family and partner accounts with duplicate-category guards
 - Integrates live Upstox IPO feeds (60s in-memory TTL cache) and commits bulk allotment & settlement updates in chunked Firestore `writeBatch` operations up to 450 records
@@ -84,7 +84,7 @@ Full-Stack Developer building production web applications with **Next.js, React,
 > **Next.js 16 · TypeScript · Firebase Auth · Firestore · Recharts · SheetJS · jsPDF**
 
 [![Live](https://img.shields.io/badge/Live-banklog.vercel.app-000?style=flat&logo=vercel)](https://banklog.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-Heet115/banklog-181717?style=flat&logo=github)](https://github.com/Heet115/banklog)
+[![GitHub](https://img.shields.io/badge/GitHub-heet-viradiya/banklog-181717?style=flat&logo=github)](https://github.com/heet-viradiya/banklog)
 
 - Synchronizes multi-account net worth, liquid balances, income, expenses, and transfers in real time via Firestore `onSnapshot` listeners
 - Executes income, expense, and inter-account transfer updates inside strict read-before-write Firestore `runTransaction` blocks
@@ -96,7 +96,7 @@ Full-Stack Developer building production web applications with **Next.js, React,
 > **Next.js 16 · TypeScript · MongoDB · Mongoose · Clerk Auth · Cloudinary · Recharts · Zod**
 
 [![Live](https://img.shields.io/badge/Live-learnops.vercel.app-000?style=flat&logo=vercel)](https://learnops.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-Heet115/learnops-181717?style=flat&logo=github)](https://github.com/Heet115/learnops)
+[![GitHub](https://img.shields.io/badge/GitHub-heet-viradiya/learnops-181717?style=flat&logo=github)](https://github.com/heet-viradiya/learnops)
 
 - Coordinates 18 MongoDB/Mongoose domain models across **Admin, HOD, Professor, and Student** RBAC portals backed by Clerk authentication and Svix webhooks
 - Manages hierarchical departments, courses, semesters, classes, bulk CSV/Excel student onboarding, Active Learning Activity (ALA) workflows, and Cloudinary resource uploads (up to 30MB)
@@ -108,7 +108,7 @@ Full-Stack Developer building production web applications with **Next.js, React,
 > **Next.js 16 · TypeScript · React 19 Compiler · Tailwind CSS v4 · Framer Motion · Vercel Blob**
 
 [![Live](https://img.shields.io/badge/Live-campusclaim.vercel.app-000?style=flat&logo=vercel)](https://campusclaim.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-Heet115/campusclaim-181717?style=flat&logo=github)](https://github.com/Heet115/campusclaim)
+[![GitHub](https://img.shields.io/badge/GitHub-heet-viradiya/campusclaim-181717?style=flat&logo=github)](https://github.com/heet-viradiya/campusclaim)
 
 - Replaces fragmented notice boards with a centralized lost-and-found reporting wizard, searchable/filterable item feed, and claim verification dashboard
 - Tracks item and claim lifecycles (`Open`, `Pending`, `Reviewing`, `Approved`, `Returned`) with proof descriptions, claimant messaging UI, and admin moderation views
@@ -120,7 +120,7 @@ Full-Stack Developer building production web applications with **Next.js, React,
 > **Next.js 16 · TypeScript · Google GenAI (`@google/genai`) · Firebase Auth · Firestore · shadcn/ui**
 
 [![Live](https://img.shields.io/badge/Live-presentperfect.vercel.app-000?style=flat&logo=vercel)](https://presentperfect.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-Heet115/present--perfect-181717?style=flat&logo=github)](https://github.com/Heet115/present-perfect)
+[![GitHub](https://img.shields.io/badge/GitHub-heet-viradiya/present--perfect-181717?style=flat&logo=github)](https://github.com/heet-viradiya/present-perfect)
 
 - Runs four `@google/genai` API routes (`/recommendations`, `/assistant`, `/personalize-message`, `/presentation-ideas`) with resilient curated concierge fallbacks
 - Supports structured recipient dossiers (interests, traits, dislikes, budgets, milestones) and conversational modifiers (`cheaper`, `more_personal`, `unique`, `practical`, `romantic`, `"Surprise Me"`)
@@ -157,9 +157,9 @@ Full-Stack Developer building production web applications with **Next.js, React,
 
 <div align="center">
 
-![Heet's GitHub stats](https://github-readme-stats.vercel.app/api?username=Heet115&show_icons=true&theme=dark&hide_border=true&bg_color=14181b&title_color=faf6eb&text_color=a6aeb8&icon_color=f28b66)
+![Heet's GitHub stats](https://github-readme-stats.vercel.app/api?username=heet-viradiya&show_icons=true&theme=dark&hide_border=true&bg_color=14181b&title_color=faf6eb&text_color=a6aeb8&icon_color=f28b66)
 
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Heet115&layout=compact&theme=dark&hide_border=true&bg_color=14181b&title_color=faf6eb&text_color=a6aeb8)
+![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=heet-viradiya&layout=compact&theme=dark&hide_border=true&bg_color=14181b&title_color=faf6eb&text_color=a6aeb8)
 
 </div>
 
@@ -167,6 +167,6 @@ Full-Stack Developer building production web applications with **Next.js, React,
 
 <div align="center">
 
-**[heet-viradiya.vercel.app](https://heet-viradiya.vercel.app)** &nbsp;·&nbsp; [GitHub @Heet115](https://github.com/Heet115) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/heet-viradiya) &nbsp;·&nbsp; [hpviradiya05@gmail.com](mailto:hpviradiya05@gmail.com)
+**[heet-viradiya.vercel.app](https://heet-viradiya.vercel.app)** &nbsp;·&nbsp; [GitHub @heet-viradiya](https://github.com/heet-viradiya) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/heet-viradiya) &nbsp;·&nbsp; [hpviradiya05@gmail.com](mailto:hpviradiya05@gmail.com)
 
 </div>
