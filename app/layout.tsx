@@ -1,21 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Geist } from "next/font/google";
 import Script from "next/script";
 import { Providers } from "@/components/providers";
-import { ScrollProgress } from "@/components/scroll-progress";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
-import { PROFILE } from "@/data/portfolio";
+import { PROFILE, PROJECTS } from "@/data/portfolio";
 import { getRootGraphJsonLd, serializeJsonLd } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -37,7 +31,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.portfolioUrl),
   title: {
-    default: `${PROFILE.name} — ${PROFILE.role} | Next.js, TypeScript & AI`,
+    default: `${PROFILE.name} | ${PROFILE.role} in Ahmedabad`,
     template: `%s | ${PROFILE.name}`,
   },
   description: PROFILE.summary,
@@ -54,17 +48,9 @@ export const metadata: Metadata = {
     "Next.js Developer Ahmedabad",
     "TypeScript Engineer",
     "React Developer",
-    "Supabase",
-    "PostgreSQL",
-    "MongoDB",
-    "Firebase",
-    "Google Generative AI",
-    "369 TradeDesk",
-    "IPOLog",
-    "BankLog",
-    "LearnOps",
-    "CampusClaim",
-    "Present Perfect",
+    "Freelance web developer Ahmedabad",
+    "Web developer internship",
+    ...PROJECTS.map((project) => project.title),
   ],
   alternates: {
     canonical: "/",
@@ -74,12 +60,12 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: PROFILE.name,
-    title: `${PROFILE.name} — ${PROFILE.role} | Next.js, TypeScript & AI`,
+    title: `${PROFILE.name} | ${PROFILE.role} in Ahmedabad`,
     description: PROFILE.summary,
   },
   twitter: {
     card: "summary_large_image",
-    title: `${PROFILE.name} — ${PROFILE.role}`,
+    title: `${PROFILE.name} | ${PROFILE.role}`,
     description: PROFILE.summary,
   },
   robots: {
@@ -106,7 +92,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         <script
@@ -122,7 +108,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to main content
         </a>
         <Providers>
-          <ScrollProgress />
           <SiteHeader />
           <div className="flex-1">{children}</div>
           <SiteFooter />

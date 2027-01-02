@@ -10,7 +10,6 @@ const nextConfig: NextConfig = {
     optimizePackageImports: [
       "@hugeicons/core-free-icons",
       "@hugeicons/react",
-      "motion",
     ],
   },
   turbopack: {

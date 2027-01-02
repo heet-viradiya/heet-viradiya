@@ -1,134 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --bg-light: #faf6eb;
-  --bg-dark: #0d1013;
-  --surface-light: #f2ecde;
-  --surface-dark: #151a1f;
-  --surface-elevated-light: #ffffff;
-  --surface-elevated-dark: #1d232a;
-  --ink-light: #14181b;
-  --ink-dark: #faf6eb;
-  --muted-light: #4e555c;
-  --muted-dark: #adb5bf;
-  --border-light: rgba(20, 24, 27, 0.13);
-  --border-dark: rgba(250, 246, 235, 0.14);
-  --border-control-light: #6d737a;
-  --border-control-dark: #7c8590;
-  --accent-light: #b93815;
-  --accent-dark: #f28b66;
-  --accent-ink-light: #ffffff;
-  --accent-ink-dark: #14181b;
-  --success-light: #166534;
-  --success-dark: #4ade80;
-  --error-light: #b91c1c;
-  --error-dark: #f87171;
-  --error-bg-light: #fef2f2;
-  --error-bg-dark: rgba(248, 113, 113, 0.12);
-  --capsule-shadow: 0 14px 38px -14px rgba(20, 24, 27, 0.22);
+  /* Follows the device by default; the theme button pins one through
+     meta[name="color-scheme"], handled below. */
+  color-scheme: light dark;
 
-  /* Fallback defaults (light) for browsers without light-dark() */
-  --background: var(--bg-light);
-  --surface: var(--surface-light);
-  --surface-elevated: var(--surface-elevated-light);
-  --foreground: var(--ink-light);
-  --muted: var(--muted-light);
-  --border: var(--border-light);
-  --border-control: var(--border-control-light);
-  --accent: var(--accent-light);
-  --accent-ink: var(--accent-ink-light);
-  --success: var(--success-light);
-  --error: var(--error-light);
-  --error-bg: var(--error-bg-light);
+  --background: light-dark(#faf6eb, #0d1013);
+  --surface: light-dark(#f2ecde, #151a1f);
+  --surface-elevated: light-dark(#ffffff, #1d232a);
+  --foreground: light-dark(#14181b, #faf6eb);
+  --muted: light-dark(#4e555c, #adb5bf);
+  --border: light-dark(rgb(20 24 27 / 0.13), rgb(250 246 235 / 0.14));
+  --border-control: light-dark(#6d737a, #7c8590);
+  --accent: light-dark(#b93815, #f28b66);
+  --accent-ink: light-dark(#ffffff, #14181b);
+  --success: light-dark(#166534, #4ade80);
+  --error: light-dark(#b91c1c, #f87171);
+  --error-bg: light-dark(#fef2f2, rgb(248 113 113 / 0.12));
 
-  /* Fixed charcoal hero/footer blocks across both themes */
+  /* Dark sections look the same in both themes */
   --hero-bg: #14181b;
-  --hero-surface: #1c2228;
   --hero-fg: #faf6eb;
   --hero-muted: #b2bac3;
-  --hero-border: rgba(250, 246, 235, 0.16);
+  --hero-border: rgb(250 246 235 / 0.16);
   --hero-accent: #f28b66;
 
-  --duration-exit: 150ms;
-  --duration-enter: 210ms;
-  --duration-move: 380ms;
-
-  /* Follow system preference by default, overridden when meta[name="color-scheme"] changes */
-  color-scheme: light dark;
   accent-color: var(--accent);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: var(--bg-dark);
-    --surface: var(--surface-dark);
-    --surface-elevated: var(--surface-elevated-dark);
-    --foreground: var(--ink-dark);
-    --muted: var(--muted-dark);
-    --border: var(--border-dark);
-    --border-control: var(--border-control-dark);
-    --accent: var(--accent-dark);
-    --accent-ink: var(--accent-ink-dark);
-    --success: var(--success-dark);
-    --error: var(--error-dark);
-    --error-bg: var(--error-bg-dark);
-    --capsule-shadow: 0 18px 46px -14px rgba(0, 0, 0, 0.72);
-  }
-}
-
-@supports (color: light-dark(white, black)) {
-  :root {
-    --background: light-dark(var(--bg-light), var(--bg-dark));
-    --surface: light-dark(var(--surface-light), var(--surface-dark));
-    --surface-elevated: light-dark(var(--surface-elevated-light), var(--surface-elevated-dark));
-    --foreground: light-dark(var(--ink-light), var(--ink-dark));
-    --muted: light-dark(var(--muted-light), var(--muted-dark));
-    --border: light-dark(var(--border-light), var(--border-dark));
-    --border-control: light-dark(var(--border-control-light), var(--border-control-dark));
-    --accent: light-dark(var(--accent-light), var(--accent-dark));
-    --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
-    --success: light-dark(var(--success-light), var(--success-dark));
-    --error: light-dark(var(--error-light), var(--error-dark));
-    --error-bg: light-dark(var(--error-bg-light), var(--error-bg-dark));
-    --capsule-shadow: light-dark(
-      0 14px 38px -14px rgba(20, 24, 27, 0.22),
-      0 18px 46px -14px rgba(0, 0, 0, 0.72)
-    );
-  }
 }
 
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --background: var(--bg-dark);
-  --surface: var(--surface-dark);
-  --surface-elevated: var(--surface-elevated-dark);
-  --foreground: var(--ink-dark);
-  --muted: var(--muted-dark);
-  --border: var(--border-dark);
-  --border-control: var(--border-control-dark);
-  --accent: var(--accent-dark);
-  --accent-ink: var(--accent-ink-dark);
-  --success: var(--success-dark);
-  --error: var(--error-dark);
-  --error-bg: var(--error-bg-dark);
-  --capsule-shadow: 0 18px 46px -14px rgba(0, 0, 0, 0.72);
 }
 
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
-  --background: var(--bg-light);
-  --surface: var(--surface-light);
-  --surface-elevated: var(--surface-elevated-light);
-  --foreground: var(--ink-light);
-  --muted: var(--muted-light);
-  --border: var(--border-light);
-  --border-control: var(--border-control-light);
-  --accent: var(--accent-light);
-  --accent-ink: var(--accent-ink-light);
-  --success: var(--success-light);
-  --error: var(--error-light);
-  --error-bg: var(--error-bg-light);
-  --capsule-shadow: 0 14px 38px -14px rgba(20, 24, 27, 0.22);
 }
 
 @theme inline {
@@ -145,15 +50,12 @@
   --color-error: var(--error);
   --color-error-bg: var(--error-bg);
   --color-hero-bg: var(--hero-bg);
-  --color-hero-surface: var(--hero-surface);
   --color-hero-fg: var(--hero-fg);
   --color-hero-muted: var(--hero-muted);
   --color-hero-border: var(--hero-border);
   --color-hero-accent: var(--hero-accent);
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --font-serif: var(--font-title-display), Georgia, Cambria, serif;
   --font-title: var(--font-title-display), Georgia, Cambria, serif;
 }
 
@@ -195,10 +97,13 @@ body {
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.6;
-  letter-spacing: -0.004em;
-  word-spacing: 0.015em;
   text-align: start;
   overflow-x: clip;
+}
+
+/* Keep the page still behind an open dialog */
+html:has(dialog[open]) {
+  overflow: hidden;
 }
 
 @layer base {
@@ -225,8 +130,46 @@ body {
   word-spacing: 0.03em;
 }
 
-.font-mono {
-  word-spacing: 0.06em;
+@layer components {
+  .page-shell {
+    width: 100%;
+    max-width: 90rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+
+    @variant sm {
+      padding-inline: 2.5rem;
+    }
+    @variant md {
+      padding-inline: 4.5rem;
+    }
+  }
+
+  .page-top {
+    padding-block: 7rem 5rem;
+
+    @variant sm {
+      padding-block: 9.5rem 8rem;
+    }
+  }
+
+  .page-heading {
+    font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+    font-weight: 500;
+    line-height: 1.05;
+  }
+
+  .section-heading {
+    font-size: clamp(2.125rem, 1.5rem + 2.4vw, 3.5rem);
+    font-weight: 500;
+    line-height: 1.08;
+  }
+
+  .section-intro {
+    margin-top: 1rem;
+    max-width: 54ch;
+    color: var(--muted);
+  }
 }
 
 /* Accessible skip link */
@@ -263,7 +206,7 @@ body {
   white-space: nowrap !important;
 }
 
-/* Accessible focus rings on interactive controls (inputs/textareas use custom underline focus) */
+/* Accessible focus rings on interactive controls */
 :where(a:any-link, button, select, [tabindex]):focus-visible {
   outline: 2.5px solid var(--accent);
   outline-offset: 3px;
@@ -372,41 +315,32 @@ html[data-theme-transition="true"]::view-transition-new(root) {
   }
 }
 
-/* Form validation after interaction (:user-invalid + :user-valid) */
-.portfolio-field-control {
-  font: inherit;
-  font-size: max(1rem, 1em);
+/* Form fields */
+.form-control {
+  display: block;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-control);
+  border-radius: 0.75rem;
+  background: var(--surface-elevated);
+  color: var(--foreground);
+  font-size: 1rem;
   line-height: 1.5;
-  min-block-size: 3rem;
-  border-color: var(--border-control);
-  transition: border-color 180ms ease, background-color 180ms ease;
+  transition: border-color 150ms ease;
 }
 
-.portfolio-field-control:focus,
-.portfolio-field-control:focus-visible {
-  outline: none;
+textarea.form-control {
+  resize: vertical;
 }
 
-:is(.portfolio-field-control:user-invalid, .portfolio-field-control.user-invalid-fallback) {
+.form-control:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.form-control[aria-invalid="true"] {
   border-color: var(--error);
-  background-color: var(--error-bg);
-}
-
-:is(.portfolio-field-control:user-invalid, .portfolio-field-control.user-invalid-fallback) + .portfolio-field-error {
-  display: flex;
-}
-
-.portfolio-field-control:user-valid {
-  border-color: var(--success);
-}
-
-.portfolio-field-error {
-  display: none;
-  align-items: center;
-  gap: 0.375rem;
-  color: var(--error);
-  font-size: 0.875rem;
-  margin-top: 0.375rem;
 }
 
 /* React <ViewTransition> & Next.js navigation transition choreography */
@@ -428,8 +362,9 @@ html[data-theme-transition="true"]::view-transition-new(root) {
 }
 
 ::view-transition-group(.morph) {
-  animation-duration: 380ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 10;
+  animation-duration: 640ms;
+  animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 ::view-transition-image-pair(.morph) {
@@ -442,44 +377,45 @@ html[data-theme-transition="true"]::view-transition-new(root) {
   }
 }
 
+/* Going forward lays a new sheet on top; going back lifts it off again */
+::view-transition-old(.nav-forward),
+::view-transition-new(.nav-back) {
+  transform-origin: 50% 40vh;
+}
+
+::view-transition-new(.nav-forward),
+::view-transition-old(.nav-back) {
+  transform-origin: 0 0;
+}
+
 ::view-transition-old(.nav-forward) {
-  --slide-offset: -48px;
-  animation:
-    var(--duration-exit) ease-in both vt-fade reverse,
-    var(--duration-move) cubic-bezier(0.22, 1, 0.36, 1) both vt-slide reverse;
+  animation: sheet-under 640ms cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 
 ::view-transition-new(.nav-forward) {
-  --slide-offset: 48px;
-  animation:
-    var(--duration-enter) ease-out var(--duration-exit) both vt-fade,
-    var(--duration-move) cubic-bezier(0.22, 1, 0.36, 1) both vt-slide;
+  animation: sheet-over 640ms cubic-bezier(0.7, 0, 0.2, 1) both;
 }
 
 ::view-transition-old(.nav-back) {
-  --slide-offset: 48px;
-  animation:
-    var(--duration-exit) ease-in both vt-fade reverse,
-    var(--duration-move) cubic-bezier(0.22, 1, 0.36, 1) both vt-slide reverse;
+  z-index: 1;
+  animation: sheet-over 560ms cubic-bezier(0.7, 0, 0.2, 1) reverse both;
 }
 
 ::view-transition-new(.nav-back) {
-  --slide-offset: -48px;
-  animation:
-    var(--duration-enter) ease-out var(--duration-exit) both vt-fade,
-    var(--duration-move) cubic-bezier(0.22, 1, 0.36, 1) both vt-slide;
+  animation: sheet-under 560ms cubic-bezier(0.7, 0, 0.2, 1) reverse both;
 }
 
-::view-transition-old(.slide-down) {
-  animation:
-    var(--duration-exit) ease-out both vt-fade reverse,
-    var(--duration-exit) ease-out both vt-slide-y reverse;
+@keyframes sheet-over {
+  from {
+    transform: translateY(100vh) rotate(4deg);
+  }
 }
 
-::view-transition-new(.slide-up) {
-  animation:
-    var(--duration-enter) ease-in var(--duration-exit) both vt-fade,
-    var(--duration-move) cubic-bezier(0.22, 1, 0.36, 1) both vt-slide-y;
+@keyframes sheet-under {
+  to {
+    transform: scale(0.94);
+    filter: brightness(0.55);
+  }
 }
 
 @keyframes vt-fade {
@@ -491,71 +427,328 @@ html[data-theme-transition="true"]::view-transition-new(root) {
   }
 }
 
-@keyframes vt-slide {
-  from {
-    translate: var(--slide-offset);
-  }
-  to {
-    translate: 0;
+/* Home page opening: paperwork that sorts itself into the projects */
+.paper-story {
+  overflow-x: clip;
+}
+
+.paper-story-track {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.paper-story-stage {
+  position: relative;
+  height: 100svh;
+
+  [data-mode="live"] & {
+    position: sticky;
+    top: 0;
   }
 }
 
-@keyframes vt-slide-y {
-  from {
-    transform: translateY(10px);
-  }
-  to {
-    transform: translateY(0);
+.paper-story-canvas {
+  position: absolute;
+  inset: 0;
+  /* Sheets fade out before they reach the menu */
+  mask-image: linear-gradient(transparent 3rem, #000 7.5rem);
+
+  canvas {
+    display: block;
   }
 }
 
-/* Reduced motion safeguards */
+.paper-story-intro {
+  position: relative;
+  display: flex;
+  min-height: 100svh;
+  flex-direction: column;
+  justify-content: center;
+  padding-block: 5.5rem 6rem;
+
+  /* Phones: words on top, paperwork underneath */
+  @media (max-aspect-ratio: 1) {
+    justify-content: flex-start;
+    padding-top: 7rem;
+  }
+}
+
+.paper-story-stop {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  padding-block: 5rem 2rem;
+  scroll-margin-top: -5.5rem;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+
+  @variant lg {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    gap: 3.5rem;
+    padding-block: 6rem;
+  }
+}
+
+.paper-story-picture {
+  order: -1;
+
+  @variant lg {
+    order: 0;
+  }
+
+  [data-mode="live"] & {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 35rem) {
+  .paper-story-stop {
+    min-height: 100svh;
+  }
+}
+
+.paper-story-rail {
+  display: none;
+
+  @variant lg {
+    display: block;
+    position: absolute;
+    inset: auto 0 0;
+    padding-block: 3rem 0.75rem;
+    background: linear-gradient(transparent, var(--stage) 2.75rem);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 300ms ease,
+      visibility 300ms;
+
+    &[data-shown] {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    a {
+      position: relative;
+      display: block;
+      padding-block: 0.875rem 0.625rem;
+      font-size: 0.875rem;
+      line-height: 1.25rem;
+      color: rgb(250 246 235 / 0.72);
+      transition: color 200ms ease;
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 2px;
+        background: rgb(250 246 235 / 0.28);
+      }
+
+      &::after {
+        background: var(--hero-fg);
+        transform: scaleX(var(--fill, 0));
+        transform-origin: left;
+      }
+
+      &:hover,
+      &[data-current] {
+        color: var(--hero-fg);
+      }
+    }
+  }
+}
+
+.headline-line {
+  display: block;
+  overflow: clip;
+  margin-bottom: -0.16em;
+  padding-bottom: 0.16em;
+
+  > span {
+    display: block;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .animate-float-cue {
-    animation: gentle-float 2.6s ease-in-out infinite;
+  .headline-line > span {
+    transform-origin: 0 100%;
+    animation: headline-rise 1000ms cubic-bezier(0.16, 1, 0.3, 1)
+      calc(80ms + var(--i) * 110ms) both;
   }
-  .animate-hero-orbit {
-    animation: hv-slow-orbit 42s linear infinite;
-    will-change: transform;
+
+  .hero-enter {
+    animation: vt-fade 700ms ease-out 480ms both;
   }
-  .hv-letter-animate {
-    animation-name: hv-letter-reveal;
-    animation-duration: 360ms;
-    animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-    animation-fill-mode: both;
+
+  .paper-story-canvas canvas {
+    animation: vt-fade 900ms ease-out both;
   }
 }
 
-.cv-section {
-  content-visibility: auto;
-  contain-intrinsic-size: auto 560px;
-}
-
-@keyframes hv-letter-reveal {
+@keyframes headline-rise {
   from {
-    opacity: 0.2;
+    transform: translateY(112%) rotate(5deg);
+  }
+}
+
+/* Two sheets of paper that fan out from behind a project picture */
+.paper-stack {
+  position: relative;
+  display: block;
+  isolation: isolate;
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 0.5rem;
+    background: #f3eddd;
+    transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  &::after {
+    z-index: -2;
+    background: var(--sheet, #dfe9f7);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :is(.group:hover, .group:focus-visible, article:focus-within) .paper-stack {
+    transform: translateY(-0.5rem) scale(0.965);
+
+    &::before {
+      transform: rotate(-3.2deg) translate(-1.2%, 1%);
+    }
+
+    &::after {
+      transform: rotate(3.6deg) translate(1.4%, 1.2%);
+    }
+  }
+}
+
+/* Movement tied to scrolling. Browsers without support show the final state. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-statement {
+      view-timeline: --statement block;
+
+      > span {
+        animation: word-light linear both;
+        animation-timeline: --statement;
+        animation-range: cover calc(18% + var(--i) / var(--words) * 34%)
+          cover calc(26% + var(--i) / var(--words) * 34%);
+      }
+    }
+
+    .scroll-settle {
+      transform-origin: 50% 0;
+      animation: scroll-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 42%;
+    }
+
+    .scroll-drift {
+      animation: scroll-drift linear both;
+      animation-timeline: view();
+    }
+
+    .scroll-peek {
+      animation: scroll-peek linear both;
+      animation-timeline: view();
+      animation-range: entry 0% contain 60%;
+    }
+
+    .footer-name {
+      view-timeline: --name block;
+
+      > span {
+        animation: name-rise linear both;
+        animation-timeline: --name;
+        animation-range: entry calc(var(--i) * 2.5%) entry calc(44% + var(--i) * 2.5%);
+      }
+    }
+  }
+}
+
+@keyframes word-light {
+  from {
+    opacity: 0.22;
+  }
+}
+
+@keyframes scroll-settle {
+  from {
+    transform: perspective(1200px) rotateX(14deg) scale(0.9);
+  }
+}
+
+@keyframes scroll-drift {
+  from {
+    transform: translateY(2.5rem) rotate(0.8deg);
   }
   to {
-    opacity: 1;
+    transform: translateY(-2.5rem) rotate(-0.8deg);
   }
 }
 
-@keyframes hv-slow-orbit {
+@keyframes scroll-peek {
   from {
-    transform: rotate(0deg);
+    transform: translateY(45%) rotate(7deg);
   }
   to {
-    transform: rotate(360deg);
+    transform: translateY(0) rotate(-2.5deg);
   }
 }
 
-@keyframes gentle-float {
-  0%,
-  100% {
-    transform: translateY(0);
+@keyframes name-rise {
+  from {
+    transform: translateY(105%);
+    font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
   }
-  50% {
-    transform: translateY(5px);
+}
+
+.footer-name {
+  display: flex;
+  overflow: clip;
+  font-size: 19.2cqi;
+  font-variation-settings: "SOFT" 55, "WONK" 1, "opsz" 144;
+  line-height: 1;
+  white-space: pre;
+
+  > span {
+    display: block;
+  }
+}
+
+/* Cards change places when the work list is filtered */
+::view-transition-group(.card-move) {
+  animation-duration: 520ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+::view-transition-new(.card-in) {
+  animation: card-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+::view-transition-old(.card-out) {
+  animation: card-in 200ms ease-in reverse both;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem) rotate(-3deg) scale(0.94);
   }
 }
 
@@ -570,7 +763,7 @@ html[data-theme-transition="true"]::view-transition-new(root) {
 
 @media (forced-colors: active) {
   .skip-link,
-  .portfolio-field-control {
+  .form-control {
     border: 2px solid ButtonText;
   }
 }

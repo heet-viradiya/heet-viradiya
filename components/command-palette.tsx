@@ -12,8 +12,6 @@ import {
   Search01Icon,
   Tick02Icon,
 } from "@hugeicons/core-free-icons";
-import { useReducedMotion } from "motion/react";
-import * as m from "motion/react-m";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { PROFILE, PROJECTS } from "@/data/portfolio";
@@ -22,7 +20,6 @@ import { attachDialogEnhancements, closeDialogSmoothly } from "@/lib/dialog-util
 
 type CommandAction =
   | { kind: "route"; href: string }
-  | { kind: "resume" }
   | { kind: "copy-email" }
   | { kind: "toggle-theme" }
   | { kind: "system-theme" }
@@ -30,7 +27,7 @@ type CommandAction =
 
 interface CommandItem {
   id: string;
-  group: "Pages" | "Case Studies" | "Actions";
+  group: "Pages" | "Projects" | "Actions";
   title: string;
   subtitle: string;
   keywords: string;
@@ -39,17 +36,12 @@ interface CommandItem {
 
 export function CommandPalette({
   dialogRef,
-  onOpenResume,
-  onDialogClose,
   onReady,
 }: {
   dialogRef: React.RefObject<HTMLDialogElement | null>;
-  onOpenResume: () => void;
-  onDialogClose: () => void;
-  onReady?: () => void;
+  onReady: () => void;
 }) {
   const router = useRouter();
-  const prefersReduced = useReducedMotion();
   const titleId = useId();
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -70,12 +62,11 @@ export function CommandPalette({
       if (listRef.current) {
         listRef.current.scrollTop = 0;
       }
-      onDialogClose();
     });
-  }, [dialogRef, onDialogClose]);
+  }, [dialogRef]);
 
   useEffect(() => {
-    onReady?.();
+    onReady();
   }, [onReady]);
 
   const items: CommandItem[] = useMemo(
@@ -84,23 +75,23 @@ export function CommandPalette({
         id: "nav-home",
         group: "Pages",
         title: "Home",
-        subtitle: "Hero, manifesto & selected projects",
+        subtitle: "Introduction and selected work",
         keywords: "home index overview",
         action: { kind: "route", href: "/" },
       },
       {
         id: "nav-work",
         group: "Pages",
-        title: "Work Index",
-        subtitle: "Filter & browse engineering projects",
+        title: "Work",
+        subtitle: "All six projects",
         keywords: "work projects portfolio grid",
         action: { kind: "route", href: "/work" },
       },
       {
         id: "nav-about",
         group: "Pages",
-        title: "About & Credentials",
-        subtitle: "Internship, education & full tech stack",
+        title: "About",
+        subtitle: "Experience, education and tools",
         keywords: "about bio skills education experience",
         action: { kind: "route", href: "/about" },
       },
@@ -108,54 +99,54 @@ export function CommandPalette({
         id: "nav-contact",
         group: "Pages",
         title: "Contact",
-        subtitle: "Send a message directly or copy details",
+        subtitle: "Send a message or find my details",
         keywords: "contact email hire reach out",
         action: { kind: "route", href: "/contact" },
       },
       ...PROJECTS.map((project) => ({
         id: `project-${project.slug}`,
-        group: "Case Studies" as const,
+        group: "Projects" as const,
         title: project.title,
-        subtitle: `${project.subtitle} · ${project.stack.join(" · ")}`,
+        subtitle: project.subtitle,
         keywords: `${project.title} ${project.subtitle} ${project.stack.join(" ")}`,
         action: { kind: "route" as const, href: `/work/${project.slug}` },
       })),
       {
-        id: "action-resume-preview",
+        id: "action-resume",
         group: "Actions",
-        title: "Preview Resume",
-        subtitle: "Open formatted resume modal with PDF download",
-        keywords: "resume cv pdf preview",
-        action: { kind: "resume" },
+        title: "Open resume",
+        subtitle: "PDF, one page",
+        keywords: "resume cv pdf download",
+        action: { kind: "external", href: PROFILE.resumeHref },
       },
       {
         id: "action-copy-email",
         group: "Actions",
-        title: copiedEmail ? "Email Copied!" : `Copy ${PROFILE.email}`,
-        subtitle: "Copy direct contact address to clipboard",
+        title: copiedEmail ? "Email address copied" : "Copy email address",
+        subtitle: PROFILE.email,
         keywords: "copy email mail clipboard",
         action: { kind: "copy-email" },
       },
       {
         id: "action-theme",
         group: "Actions",
-        title: "Switch Light / Dark Theme",
-        subtitle: "Toggle between warm light and obsidian dark modes",
+        title: "Switch light or dark theme",
+        subtitle: "Changes this site only",
         keywords: "theme dark light mode appearance",
         action: { kind: "toggle-theme" },
       },
       {
         id: "action-theme-system",
         group: "Actions",
-        title: "Use System Color Scheme",
-        subtitle: "Sync portfolio appearance with your OS setting",
+        title: "Match my device theme",
+        subtitle: "Follows light or dark on your device",
         keywords: "theme system auto default os dark light",
         action: { kind: "system-theme" },
       },
       {
         id: "action-github",
         group: "Actions",
-        title: "Open GitHub Profile",
+        title: "Open GitHub profile",
         subtitle: "github.com/heet-viradiya",
         keywords: "github git code repositories source",
         action: { kind: "external", href: PROFILE.github },
@@ -163,7 +154,7 @@ export function CommandPalette({
       {
         id: "action-linkedin",
         group: "Actions",
-        title: "Open LinkedIn Profile",
+        title: "Open LinkedIn profile",
         subtitle: "linkedin.com/in/heet-viradiya",
         keywords: "linkedin social profile",
         action: { kind: "external", href: PROFILE.linkedin },
@@ -220,11 +211,6 @@ export function CommandPalette({
         void closeDialogSmoothly(dialog);
         router.push(action.href);
         break;
-      case "resume":
-        void closeDialogSmoothly(dialog).then(() => {
-          onOpenResume();
-        });
-        break;
       case "copy-email":
         void navigator.clipboard?.writeText(PROFILE.email);
         setCopiedEmail(true);
@@ -277,7 +263,7 @@ export function CommandPalette({
   };
 
   const renderIcon = (item: CommandItem) => {
-    if (item.action.kind === "resume") return File01Icon;
+    if (item.id === "action-resume") return File01Icon;
     if (item.action.kind === "copy-email")
       return copiedEmail ? Tick02Icon : Copy01Icon;
     if (item.action.kind === "toggle-theme") return Moon02Icon;
@@ -295,7 +281,7 @@ export function CommandPalette({
     >
       <div
         onKeyDown={handleContainerKeyDown}
-        className="overflow-hidden rounded-[1.5rem] border border-border bg-surface-elevated text-foreground shadow-2xl"
+        className="overflow-hidden rounded-[1.5rem] border border-border bg-surface-elevated text-foreground"
       >
         <div className="flex items-center gap-3 border-b border-border px-4 py-3.5 sm:px-5">
           <HugeiconsIcon
@@ -306,12 +292,14 @@ export function CommandPalette({
             aria-hidden="true"
           />
           <h1 id={titleId} className="visually-hidden">
-            Command Palette
+            Search this site
           </h1>
           <input
             ref={inputRef}
             autoFocus
-            type="search"
+            type="text"
+            enterKeyHint="go"
+            autoComplete="off"
             role="combobox"
             aria-expanded="true"
             aria-controls={listboxId}
@@ -320,8 +308,8 @@ export function CommandPalette({
                 ? `${listboxId}-${filtered[safeIndex].id}`
                 : undefined
             }
-            aria-label="Search pages, projects, and quick actions"
-            placeholder="Jump to project, page, or action..."
+            aria-label="Search pages, projects and actions"
+            placeholder="Search pages and projects"
             value={query}
             onChange={(event) => {
               navSourceRef.current = "keyboard";
@@ -335,7 +323,7 @@ export function CommandPalette({
             onClick={(e) =>
               void closeDialogSmoothly(e.currentTarget.closest("dialog"))
             }
-            aria-label="Close command palette"
+            aria-label="Close search"
             className="inline-flex min-h-9 min-w-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:bg-surface hover:text-foreground"
           >
             <HugeiconsIcon
@@ -351,12 +339,11 @@ export function CommandPalette({
           ref={listRef}
           id={listboxId}
           role="listbox"
-          data-lenis-prevent
           className="max-h-[min(62vh,26rem)] overflow-y-auto overscroll-contain p-2"
         >
           {filtered.length === 0 ? (
             <li className="px-4 py-8 text-center text-sm text-muted">
-              No matching pages, projects, or actions found.
+              Nothing matches. Try a project name or a tool such as Firebase.
             </li>
           ) : (
             filtered.map((item, idx) => {
@@ -372,7 +359,7 @@ export function CommandPalette({
                   aria-selected={selected}
                 >
                   {showHeading && (
-                    <div className="px-3 pt-2.5 pb-1 font-mono text-[0.65rem] uppercase tracking-[0.16em] text-muted">
+                    <div className="px-3 pt-2.5 pb-1 text-sm text-muted">
                       {item.group}
                     </div>
                   )}
@@ -385,27 +372,12 @@ export function CommandPalette({
                     onClick={(e) =>
                       executeItem(item, e.currentTarget.closest("dialog"))
                     }
-                    className={`relative z-10 flex w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors ${
+                    className={`flex min-h-12 w-full items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-left transition-colors ${
                       selected
-                        ? "text-foreground"
-                        : "text-foreground/85 hover:bg-surface/45"
+                        ? "bg-surface text-foreground"
+                        : "text-foreground/85"
                     }`}
                   >
-                    {selected && (
-                      <m.span
-                        layoutId={
-                          prefersReduced
-                            ? undefined
-                            : `${listboxId}-highlight`
-                        }
-                        transition={{
-                          type: "spring",
-                          stiffness: 460,
-                          damping: 34,
-                        }}
-                        className="absolute inset-0 -z-10 rounded-xl bg-surface"
-                      />
-                    )}
                     <div className="min-w-0">
                       <p className="text-sm font-medium text-foreground">
                         {item.title}
@@ -430,9 +402,9 @@ export function CommandPalette({
           )}
         </ul>
 
-        <div className="flex items-center justify-between border-t border-border bg-surface/60 px-4 py-2.5 font-mono text-[0.7rem] text-muted">
-          <span>↑↓ Navigate · Enter Select</span>
-          <span>Esc Close</span>
+        <div className="flex items-center justify-between border-t border-border bg-surface/60 px-4 py-2.5 text-sm text-muted max-sm:hidden">
+          <span>↑↓ to move, Enter to open</span>
+          <span>Esc to close</span>
         </div>
       </div>
     </dialog>

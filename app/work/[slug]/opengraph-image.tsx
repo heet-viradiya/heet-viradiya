@@ -1,7 +1,12 @@
 import { ImageResponse } from "next/og";
-import { PROFILE, PROJECTS, getProjectBySlug } from "@/data/portfolio";
+import {
+  PROFILE,
+  PROJECTS,
+  getProjectBySlug,
+  getProjectKindLabel,
+} from "@/data/portfolio";
 
-export const alt = `Case Study — ${PROFILE.name}`;
+export const alt = `Project by ${PROFILE.name}`;
 
 export const size = {
   width: 1200,
@@ -39,10 +44,10 @@ export default async function CaseStudyOpenGraphImage({
           }}
         >
           <div style={{ display: "flex", fontSize: 20, color: "#f28b66" }}>
-            {PROFILE.name} · {PROFILE.role}
+            {PROFILE.name}, {PROFILE.role}
           </div>
           <div style={{ display: "flex", fontSize: 64, fontWeight: 700 }}>
-            Selected Engineering Case Studies
+            Work
           </div>
           <div style={{ display: "flex", fontSize: 22, color: "#a7b1b8" }}>
             {PROFILE.domain}
@@ -80,14 +85,12 @@ export default async function CaseStudyOpenGraphImage({
               display: "flex",
               alignItems: "center",
               gap: 12,
-              fontSize: 18,
-              letterSpacing: "0.16em",
-              textTransform: "uppercase",
+              fontSize: 24,
               color: project.accentColor,
             }}
           >
             <span>
-              Case Study {project.index} · {project.domain}
+              {getProjectKindLabel(project.kind)}
             </span>
           </div>
 
@@ -123,7 +126,7 @@ export default async function CaseStudyOpenGraphImage({
               <circle cx="54" cy="18" r="5" fill="#f28b66" />
             </svg>
             <span>
-              {PROFILE.name} · {PROFILE.domain}
+              {PROFILE.name}, {PROFILE.domain}
             </span>
           </div>
         </div>
@@ -168,7 +171,7 @@ export default async function CaseStudyOpenGraphImage({
               maxWidth: 980,
             }}
           >
-            {project.impact}
+            {project.summary}
           </div>
         </div>
 
@@ -203,13 +206,11 @@ export default async function CaseStudyOpenGraphImage({
           <div
             style={{
               display: "flex",
-              fontSize: 18,
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
+              fontSize: 24,
               color: project.accentColor,
             }}
           >
-            {project.categoryLabel}
+            {project.year}
           </div>
         </div>
       </div>

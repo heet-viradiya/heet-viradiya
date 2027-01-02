@@ -2,8 +2,6 @@
 
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Cancel01Icon, Tick02Icon } from "@hugeicons/core-free-icons";
-import { AnimatePresence, useReducedMotion } from "motion/react";
-import * as m from "motion/react-m";
 import {
   createContext,
   useCallback,
@@ -32,7 +30,6 @@ export function useToast() {
 }
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
-  const prefersReduced = useReducedMotion();
   const [toast, setToast] = useState<ToastState | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const toastRef = useRef<HTMLDivElement>(null);
@@ -134,7 +131,6 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
           {announcement}
         </div>
 
-        <AnimatePresence>
           {toast && (
             <div
               key={toast.id}
@@ -174,14 +170,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 scheduleDismiss();
               }}
             >
-              <m.div
-                initial={
-                  prefersReduced ? false : { opacity: 0, y: 10, scale: 0.97 }
-                }
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={prefersReduced ? undefined : { opacity: 0, y: 8 }}
-                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="flex items-center gap-3 rounded-full border border-white/15 bg-hero-bg/95 py-2 pr-2.5 pl-3.5 text-hero-fg shadow-[0_18px_42px_-12px_rgba(10,12,14,0.45)] backdrop-blur-md"
+              <div className="flex items-center gap-3 rounded-full bg-hero-bg py-2 pr-2 pl-4 text-hero-fg shadow-xl ring-1 ring-white/15"
               >
                 <span
                   aria-hidden="true"
@@ -194,12 +183,12 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                   />
                 </span>
 
-                <div className="flex flex-wrap items-baseline gap-x-2 text-xs leading-tight">
-                  <span className="font-semibold tracking-[0.01em] text-hero-fg">
+                <div className="flex flex-wrap items-baseline gap-x-2 text-sm leading-tight">
+                  <span className="font-medium">
                     {toast.title}
                   </span>
                   {toast.detail && (
-                    <span className="max-w-[26ch] truncate font-mono text-[0.7rem] text-hero-muted">
+                    <span className="max-w-[30ch] truncate text-hero-muted">
                       {toast.detail}
                     </span>
                   )}
@@ -209,7 +198,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                   type="button"
                   onClick={() => hideToast(true)}
                   aria-label="Dismiss notification"
-                  className="inline-flex min-h-7 min-w-7 shrink-0 items-center justify-center rounded-full text-hero-muted transition-colors hover:bg-white/10 hover:text-hero-fg"
+                  className="inline-flex min-h-9 min-w-9 shrink-0 items-center justify-center rounded-full text-hero-muted transition-colors hover:bg-white/10 hover:text-hero-fg"
                 >
                   <HugeiconsIcon
                     icon={Cancel01Icon}
@@ -218,10 +207,9 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                     aria-hidden="true"
                   />
                 </button>
-              </m.div>
+              </div>
             </div>
           )}
-        </AnimatePresence>
       </div>
     </ToastContext.Provider>
   );

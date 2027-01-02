@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
-import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { PROFILE, PROJECTS, getProjectKindLabel } from "@/data/portfolio";
 
-export const alt = `${PROFILE.name} — ${PROFILE.role}`;
+export const alt = `${PROFILE.name}, ${PROFILE.role}`;
 
 export const size = {
   width: 1200,
@@ -40,8 +40,6 @@ export default function OpenGraphImage() {
               gap: 14,
               fontSize: 18,
               color: "#a7b1b8",
-              letterSpacing: "0.14em",
-              textTransform: "uppercase",
             }}
           >
             <svg
@@ -78,7 +76,7 @@ export default function OpenGraphImage() {
               <circle cx="51" cy="20" r="4" fill="#f28b66" />
             </svg>
             <span>
-              {PROFILE.name} · {PROFILE.location}
+              {PROFILE.name}, {PROFILE.location}
             </span>
           </div>
 
@@ -108,13 +106,11 @@ export default function OpenGraphImage() {
           <div
             style={{
               display: "flex",
-              fontSize: 18,
-              letterSpacing: "0.18em",
-              textTransform: "uppercase",
+              fontSize: 26,
               color: "#f28b66",
             }}
           >
-            {PROFILE.role} · Next.js · TypeScript · PostgreSQL · MongoDB
+            {PROFILE.role}
           </div>
 
           <div
@@ -128,19 +124,19 @@ export default function OpenGraphImage() {
               color: "#faf6eb",
             }}
           >
-            Full-stack software built for accuracy in production.
+            I build web apps and websites for small businesses.
           </div>
 
           <div
             style={{
               display: "flex",
-              fontSize: 22,
+              fontSize: 26,
               lineHeight: 1.4,
               color: "#c7ced2",
               maxWidth: 940,
             }}
           >
-            Trading desks, IPO &amp; ASBA command centers, atomic ledgers, academic ERPs, and Generative AI concierge products.
+            Open to internships, freelance projects and remote work.
           </div>
         </div>
 
@@ -169,14 +165,11 @@ export default function OpenGraphImage() {
                 style={{
                   display: "flex",
                   justifyContent: "space-between",
-                  fontSize: 13,
+                  fontSize: 16,
                   color: project.accentColor,
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
                 }}
               >
-                <span>{project.index}</span>
-                <span>{project.domain}</span>
+                <span>{getProjectKindLabel(project.kind)}</span>
               </div>
               <div
                 style={{

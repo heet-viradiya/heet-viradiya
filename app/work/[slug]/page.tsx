@@ -1,18 +1,22 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowLeft02Icon,
-  ArrowRight02Icon,
-  ArrowUpRight01Icon,
-  CheckmarkCircle02Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowLeft02Icon } from "@hugeicons/core-free-icons";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense, ViewTransition } from "react";
-import { HairlineRule, Reveal, TextReveal } from "@/components/motion-primitives";
-import { ProjectStage } from "@/components/project-stage";
-import { PROFILE, PROJECTS, getProjectBySlug } from "@/data/portfolio";
-import { BASE_OPEN_GRAPH, getCaseStudyJsonLd, serializeJsonLd } from "@/lib/seo";
+import { Suspense } from "react";
+import { ButtonLink } from "@/components/button-link";
+import { JsonLd } from "@/components/json-ld";
+import { PageTransition } from "@/components/page-transition";
+import { ProjectShot, ProjectStage } from "@/components/project-stage";
+import {
+  PROFILE,
+  PROJECTS,
+  getProjectBySlug,
+  getProjectKindLabel,
+  type Project,
+  type ProjectPoint,
+} from "@/data/portfolio";
+import { BASE_OPEN_GRAPH, getCaseStudyJsonLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return PROJECTS.map((project) => ({ slug: project.slug }));
@@ -23,349 +27,244 @@ export async function generateMetadata({
 }: PageProps<"/work/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
-  if (!project) {
-    return { title: "Project Not Found" };
-  }
-  const canonicalPath = `/work/${project.slug}`;
+  if (!project) return { title: "Project not found" };
+
+  const title = `${project.title}: ${project.subtitle}`;
+  const url = `/work/${project.slug}`;
   return {
-    title: `${project.title} — ${project.subtitle}`,
-    description: project.impact,
-    keywords: [
-      project.title,
-      project.subtitle,
-      project.domain,
-      ...project.stack,
-      PROFILE.name,
-    ],
-    alternates: {
-      canonical: canonicalPath,
-    },
+    title,
+    description: project.summary,
+    alternates: { canonical: url },
     openGraph: {
       ...BASE_OPEN_GRAPH,
-      title: `${project.title} — ${project.subtitle} | ${PROFILE.name}`,
-      description: project.impact,
-      url: canonicalPath,
+      title: `${title} | ${PROFILE.name}`,
+      description: project.summary,
+      url,
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${project.title} — ${project.subtitle}`,
-      description: project.impact,
+      title,
+      description: project.summary,
     },
   };
 }
 
-function CaseStudyFallback() {
-  return (
-    <div aria-busy="true" aria-label="Loading case study">
-      <div className="bg-hero-bg pb-16 text-hero-fg sm:pb-24">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-10 md:px-[4.5rem]">
-          <div className="mt-10 grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-4 lg:col-span-7">
-              <div className="h-4 w-44 rounded bg-white/10" />
-              <div className="h-14 w-3/4 rounded-lg bg-white/10" />
-            </div>
-            <div className="space-y-2 lg:col-span-5">
-              <div className="h-3 w-28 rounded bg-white/10" />
-              <div className="h-5 w-full rounded bg-white/10" />
-              <div className="h-5 w-4/5 rounded bg-white/10" />
-            </div>
-          </div>
-        </div>
-      </div>
+function Facts({ project }: { project: Project }) {
+  const facts = [
+    { label: "Made for", value: project.madeFor },
+    { label: "My role", value: "Design and development" },
+    { label: "Year", value: project.year },
+    {
+      label: "Type",
+      value:
+        project.kind === "client"
+          ? "Client project, private code"
+          : getProjectKindLabel(project.kind),
+    },
+  ];
 
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 md:px-[4.5rem]">
-        <div className="-mt-8 aspect-[2940/1696] w-full rounded-2xl border border-border bg-hero-surface sm:-mt-12" />
-      </div>
-    </div>
+  return (
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4">
+      {facts.map((fact) => (
+        <div key={fact.label}>
+          <dt className="text-sm text-hero-fg/70">{fact.label}</dt>
+          <dd className="mt-0.5">{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
-async function getCaseStudy(slug: string) {
-  "use cache";
-  return getProjectBySlug(slug);
+function PointList({ points }: { points: ProjectPoint[] }) {
+  return (
+    <ul className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+      {points.map((point) => (
+        <li key={point.title}>
+          <h3 className="text-xl">{point.title}</h3>
+          <p className="mt-1.5 max-w-[48ch] text-muted">{point.text}</p>
+        </li>
+      ))}
+    </ul>
+  );
 }
 
-async function CaseStudyDetails({
+async function CaseStudy({
   params,
 }: {
   params: PageProps<"/work/[slug]">["params"];
 }) {
   const { slug } = await params;
-  const project = await getCaseStudy(slug);
-  if (!project) {
-    notFound();
-  }
+  const project = getProjectBySlug(slug);
+  if (!project) notFound();
 
-  const currentIdx = PROJECTS.findIndex((p) => p.slug === project.slug);
-  const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
+  const next = PROJECTS[(PROJECTS.indexOf(project) + 1) % PROJECTS.length];
 
   return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(getCaseStudyJsonLd(project)),
-        }}
-      />
-      <section
-        data-surface="dark"
-        className="border-b border-hero-border bg-hero-bg pt-8 pb-16 text-hero-fg sm:pt-10 sm:pb-24"
-      >
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-10 md:px-[4.5rem]">
-          <div className="grid items-end gap-8 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-7">
-              <p className="font-mono text-xs uppercase tracking-[0.18em] text-white/75">
-                {project.index} · {project.categoryLabel}
-              </p>
-              <TextReveal immediate>
-                <h1 className="mt-3 font-serif text-[clamp(2.25rem,1.3rem+3.2vw,4.25rem)] leading-[1.1] tracking-[-0.012em] [word-spacing:0.03em]">
-                  {project.title}:{" "}
-                  <span className="italic">{project.subtitle}</span>
-                </h1>
-              </TextReveal>
-            </div>
+    <article>
+      <JsonLd data={getCaseStudyJsonLd(project)} />
 
-            <Reveal immediate delay={0.1} y={16} className="lg:col-span-5">
-              <p className="font-mono text-xs uppercase tracking-wider text-white/70">
-                Impact &amp; Scope
-              </p>
-              <p className="mt-2 text-base leading-relaxed text-white/90">
-                {project.impact}
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2.5">
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="OPEN"
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-hero-fg px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-hero-bg transition-transform duration-200 hover:-translate-y-0.5"
-                >
-                  <span>Visit Live App</span>
-                  <HugeiconsIcon
-                    icon={ArrowUpRight01Icon}
-                    size={14}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                </a>
-                {project.repoUrl && (
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor="OPEN"
-                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-hero-fg transition-colors hover:bg-white/12"
-                  >
-                    <span>Source on GitHub</span>
-                    <HugeiconsIcon
-                      icon={ArrowUpRight01Icon}
-                      size={14}
-                      strokeWidth={1.75}
-                      aria-hidden="true"
-                    />
-                  </a>
-                )}
-              </div>
-            </Reveal>
+      <header
+        data-surface="dark"
+        style={{ backgroundColor: project.heroColor }}
+        className="text-hero-fg"
+      >
+        <div className="page-shell pt-24 pb-28 sm:pt-32 sm:pb-52">
+          <Link
+            href="/work"
+            transitionTypes={["nav-back"]}
+            className="-ml-1 inline-flex min-h-11 items-center gap-2 text-hero-fg/85 hover:text-hero-fg"
+          >
+            <HugeiconsIcon
+              icon={ArrowLeft02Icon}
+              size={18}
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            All work
+          </Link>
+          <h1 className="page-heading mt-4">{project.title}</h1>
+          <p className="mt-4 max-w-[46ch] text-xl text-hero-fg/90 sm:text-2xl">
+            {project.summary}
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <ButtonLink href={project.liveUrl} variant="solid-on-dark">
+              Open live site
+            </ButtonLink>
+            {project.repoUrl && (
+              <ButtonLink href={project.repoUrl} variant="outline-on-dark">
+                View code
+              </ButtonLink>
+            )}
+          </div>
+          {project.needsLogin && (
+            <p className="mt-4 max-w-[54ch] text-sm text-hero-fg/75">
+              The live app asks visitors to sign in, so the screens below show
+              what is inside.
+            </p>
+          )}
+          <div className="mt-10 border-t border-white/20 pt-6">
+            <Facts project={project} />
           </div>
         </div>
-      </section>
+      </header>
 
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-10 md:px-[4.5rem]">
-        <Reveal immediate delay={0.08} y={24}>
-          <div className="-mt-8 overflow-hidden rounded-2xl border border-border shadow-xl sm:-mt-12">
-            <ProjectStage project={project} preload={true} />
+      <div className="page-shell">
+        <figure className="-mt-20 sm:-mt-40">
+          <div className="scroll-settle rounded-xl shadow-2xl">
+            <ProjectStage
+              project={project}
+              preload
+              sizes="(max-width: 639px) 200vw, (max-width: 1440px) 92vw, 1296px"
+            />
           </div>
-        </Reveal>
+          <figcaption className="mt-3 text-sm text-muted">
+            {project.cover.caption}
+            {project.sampleData && " Names and numbers are sample data."}
+          </figcaption>
+        </figure>
 
-        <section className="grid gap-10 py-14 md:grid-cols-2 lg:gap-16 lg:py-20">
-          <Reveal>
-            <div>
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-                Problem &amp; Domain Rules
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-foreground sm:text-lg">
-                {project.problemColumn}
-              </p>
-            </div>
-          </Reveal>
+        <div className="grid gap-10 py-16 sm:py-24 md:grid-cols-2 md:gap-16">
+          <section>
+            <h2 className="text-3xl">The problem</h2>
+            <p className="mt-4 max-w-[58ch] text-lg">{project.problem}</p>
+          </section>
+          <section>
+            <h2 className="text-3xl">What I built</h2>
+            <p className="mt-4 max-w-[58ch] text-lg">{project.solution}</p>
+          </section>
+        </div>
 
-          <Reveal delay={0.08}>
-            <div>
-              <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-muted">
-                Architecture &amp; Implementation
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-foreground sm:text-lg">
-                {project.architectureColumn}
-              </p>
-            </div>
-          </Reveal>
-        </section>
-
-        <HairlineRule />
-
-        <section className="grid gap-10 py-14 lg:grid-cols-12 lg:py-20">
-          <div className="lg:col-span-5">
-            <TextReveal>
-              <h2 className="font-serif text-3xl">Key System Guarantees</h2>
-            </TextReveal>
-            <Reveal delay={0.08} y={14}>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="rounded-full border border-border bg-surface px-3.5 py-1.5 font-mono text-xs font-medium text-foreground transition-colors hover:border-border-control/70"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
-          </div>
-
-          <div className="space-y-6 lg:col-span-7">
-            <ul className="space-y-4">
-              {project.highlights.map((bullet, idx) => (
-                <Reveal key={bullet} delay={idx * 0.06} y={16}>
-                  <li className="flex items-start gap-3 rounded-2xl border border-border bg-surface/55 p-5 transition-[transform,border-color,background-color] duration-300 hover:-translate-y-0.5 hover:border-border-control/70 hover:bg-surface/80">
-                    <HugeiconsIcon
-                      icon={CheckmarkCircle02Icon}
-                      size={20}
-                      strokeWidth={1.75}
-                      className="mt-0.5 shrink-0 text-accent"
-                      aria-hidden="true"
-                    />
-                    <span className="text-base leading-relaxed text-foreground">
-                      {bullet}
-                    </span>
-                  </li>
-                </Reveal>
-              ))}
-            </ul>
-
-            <div className="grid gap-4 sm:grid-cols-3">
-              {project.systemSpecs.map((spec, idx) => (
-                <Reveal key={spec.label} delay={idx * 0.06} y={16}>
-                  <div className="h-full rounded-xl border border-border bg-surface-elevated p-4 transition-[transform,border-color] duration-300 hover:-translate-y-0.5 hover:border-border-control/70">
-                    <p className="font-mono text-[0.7rem] uppercase tracking-wider text-muted">
-                      {spec.label}
-                    </p>
-                    <p className="mt-1.5 text-sm font-medium leading-snug text-foreground">
-                      {spec.value}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <HairlineRule />
-
-        <section className="py-12 sm:py-16">
-          <Reveal>
-            <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-border bg-surface/60 p-6 transition-colors hover:border-border-control/70 sm:flex-row sm:items-center sm:p-10">
-              <div>
-                <p className="font-mono text-xs uppercase tracking-[0.18em] text-muted">
-                  Next Case Study
-                </p>
-                <h2 className="mt-1 font-serif text-2xl sm:text-3xl">
-                  {nextProject.title}:{" "}
-                  <span className="italic">{nextProject.subtitle}</span>
-                </h2>
-              </div>
-
-              <Link
-                href={`/work/${nextProject.slug}`}
-                prefetch={true}
-                transitionTypes={["nav-forward"]}
-                className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-foreground px-6 py-2.5 text-sm font-semibold text-background transition-transform duration-200 hover:-translate-y-0.5"
-              >
-                <span>Explore {nextProject.title}</span>
-                <HugeiconsIcon
-                  icon={ArrowRight02Icon}
-                  size={16}
-                  strokeWidth={1.75}
-                  className="transition-transform duration-300 group-hover:translate-x-1"
-                  aria-hidden="true"
+        {project.gallery.map((image) => (
+          <figure key={image.src}>
+            <div
+              style={{ backgroundColor: project.heroColor }}
+              className="overflow-clip rounded-2xl px-3 py-12 sm:p-16 lg:px-24 lg:py-24"
+            >
+              <div className="scroll-drift overflow-hidden rounded-lg sm:rounded-xl">
+                <ProjectShot
+                  image={image}
+                  sizes="(max-width: 639px) 200vw, (max-width: 1440px) 85vw, 1100px"
                 />
-              </Link>
+              </div>
             </div>
-          </Reveal>
+            <figcaption className="mt-3 text-sm text-muted">
+              {image.caption}
+              {project.sampleData &&
+                image.src !== "/projects/learnops-home.webp" &&
+                " Names and numbers are sample data."}
+            </figcaption>
+          </figure>
+        ))}
+
+        <section className="grid gap-8 py-16 sm:py-24 lg:grid-cols-12">
+          <h2 className="text-3xl lg:col-span-4">What it does</h2>
+          <div className="lg:col-span-8">
+            <PointList points={project.features} />
+          </div>
+        </section>
+
+        <section className="grid gap-8 border-t border-border py-16 sm:py-24 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 className="text-3xl">How it is built</h2>
+            <p className="mt-4 max-w-[36ch] text-muted">
+              {project.stack.join(", ")}
+            </p>
+          </div>
+          <div className="lg:col-span-8">
+            <PointList points={project.engineering} />
+          </div>
         </section>
       </div>
-    </>
+
+      <Link
+        href={`/work/${next.slug}`}
+        prefetch
+        transitionTypes={["nav-forward"]}
+        data-surface="dark"
+        style={{ backgroundColor: next.heroColor }}
+        className="group block overflow-clip text-hero-fg"
+      >
+        <div className="page-shell grid items-center gap-10 pt-14 sm:pt-20 lg:grid-cols-2">
+          <div className="lg:pb-20">
+            <p className="text-hero-fg/75">Next project</p>
+            <p className="font-title mt-1 text-4xl decoration-1 underline-offset-8 group-hover:underline sm:text-6xl">
+              {next.title}
+            </p>
+            <p className="mt-3 text-lg text-hero-fg/85">{next.subtitle}</p>
+          </div>
+          <div className="scroll-peek -mb-10 sm:-mb-24">
+            <div
+              className="paper-stack"
+              style={{ "--sheet": next.accentColor } as React.CSSProperties}
+            >
+              <ProjectShot
+                image={{ ...next.cover, alt: "" }}
+                sizes="(max-width: 1023px) 92vw, 600px"
+                className="rounded-lg"
+              />
+            </div>
+          </div>
+        </div>
+      </Link>
+    </article>
   );
 }
 
 export default function CaseStudyPage({ params }: PageProps<"/work/[slug]">) {
   return (
-    <ViewTransition
-      enter={{
-        "nav-forward": "nav-forward",
-        "nav-back": "nav-back",
-        default: "none",
-      }}
-      exit={{
-        "nav-forward": "nav-forward",
-        "nav-back": "nav-back",
-        default: "none",
-      }}
-      default="none"
-    >
+    <PageTransition>
       <main id="main-content">
-        <div
-          data-surface="dark"
-          className="bg-hero-bg pt-28 text-hero-fg sm:pt-36"
-        >
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-10 md:px-[4.5rem]">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <Link
-                href="/work"
-                transitionTypes={["nav-back"]}
-                className="group inline-flex min-h-10 items-center gap-2 rounded-full border border-white/25 px-4 py-1.5 text-sm font-medium text-hero-fg transition-colors hover:bg-white/10"
-              >
-                <HugeiconsIcon
-                  icon={ArrowLeft02Icon}
-                  size={16}
-                  strokeWidth={1.75}
-                  className="transition-transform duration-300 group-hover:-translate-x-0.5"
-                  aria-hidden="true"
-                />
-                Back to Work
-              </Link>
-
-              <nav
-                aria-label="Breadcrumb"
-                className="flex items-center gap-2 font-mono text-xs text-white/70"
-              >
-                <Link href="/" className="hover:text-white">
-                  Home
-                </Link>
-                <span aria-hidden="true">/</span>
-                <Link href="/work" className="hover:text-white">
-                  Work
-                </Link>
-                <span aria-hidden="true">/</span>
-                <span className="text-white">Case Study</span>
-              </nav>
-            </div>
-          </div>
-        </div>
-
         <Suspense
           fallback={
-            <ViewTransition exit="slide-down" default="none">
-              <CaseStudyFallback />
-            </ViewTransition>
+            <div aria-busy="true" className="min-h-[200svh] bg-hero-bg">
+              <span className="sr-only">Loading project</span>
+            </div>
           }
         >
-          <ViewTransition enter="slide-up" default="none">
-            <CaseStudyDetails params={params} />
-          </ViewTransition>
+          <CaseStudy params={params} />
         </Suspense>
       </main>
-    </ViewTransition>
+    </PageTransition>
   );
 }

@@ -12,118 +12,53 @@
 
 ## 👤 About Me
 
-Full-Stack Developer building production web applications with **Next.js, React, TypeScript, PostgreSQL/Supabase, MongoDB, and Firebase**. My shipped work links biomass trading purchases to sales with exact integer-paise math, coordinates 50+ IPO & ASBA accounts, reconciles multi-account bank ledgers atomically, powers 4-role academic operations, manages campus recovery workflows, and curates bespoke gifts using Google Generative AI.
+Full-stack developer and computer engineering student. I build web apps and websites with **Next.js, React and TypeScript**, including trading, inventory and marketing projects for clients.
+
+Open to **internships, freelance projects and remote work**.
 
 ---
 
-## 🛠️ Technical Stack
+## 🛠️ Tools
 
-### Frontend
-![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)
-![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_v4-38B2AC?style=flat&logo=tailwind-css&logoColor=white)
-![shadcn/ui](https://img.shields.io/badge/shadcn/ui-000000?style=flat&logo=shadcnui&logoColor=white)
-
-### Backend & Validation
-![Node.js](https://img.shields.io/badge/Node.js-43853D?style=flat&logo=node.js&logoColor=white)
-![REST APIs](https://img.shields.io/badge/REST_APIs-005571?style=flat)
-![Server Actions](https://img.shields.io/badge/Next.js_Server_Actions-000000?style=flat&logo=next.js&logoColor=white)
-![React Hook Form](https://img.shields.io/badge/React_Hook_Form-EC5990?style=flat&logo=reacthookform&logoColor=white)
-![Zod](https://img.shields.io/badge/Zod-3E67B1?style=flat&logo=zod&logoColor=white)
-
-### Databases & Auth
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat&logo=postgresql&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat&logo=supabase&logoColor=black)
-![MongoDB](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=flat&logo=mongodb&logoColor=white)
-![Firebase](https://img.shields.io/badge/Firebase_Firestore-FFCA28?style=flat&logo=firebase&logoColor=black)
-![Clerk](https://img.shields.io/badge/Clerk-6C47FF?style=flat&logo=clerk&logoColor=white)
-![NextAuth](https://img.shields.io/badge/NextAuth-000000?style=flat&logo=next.js&logoColor=white)
-
-### Reporting, AI & Deployment
-![Recharts](https://img.shields.io/badge/Recharts-22B5BF?style=flat)
-![ExcelJS](https://img.shields.io/badge/ExcelJS-217346?style=flat&logo=microsoftexcel&logoColor=white)
-![Google AI](https://img.shields.io/badge/Google_Generative_AI-4285F4?style=flat&logo=google&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat&logo=vercel&logoColor=white)
-![Cloudinary](https://img.shields.io/badge/Cloudinary-3448C5?style=flat&logo=cloudinary&logoColor=white)
-![Vercel Blob](https://img.shields.io/badge/Vercel_Blob-000000?style=flat&logo=vercel&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=flat&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white)
+| Area | Tools |
+|---|---|
+| Front end | Next.js, React, TypeScript, JavaScript, HTML, CSS, Tailwind CSS, shadcn/ui |
+| Back end | Node.js, REST APIs, Next.js Server Actions, Zod, React Hook Form, Resend |
+| Data and sign-in | PostgreSQL, Supabase, MongoDB, Firestore, Firebase Auth, Clerk |
+| Charts and reports | Recharts, TanStack Table, ExcelJS, React PDF |
+| 3D and motion | Three.js, GSAP, Motion |
+| AI and tools | Google Gemini, Vercel, Cloudinary, Git, GitHub |
 
 ---
 
-## 🚀 Featured Projects
+## 🚀 Client Projects
 
-### [369 TradeDesk](https://369-tradedesk.vercel.app/) — Biomass Trading & Settlement Desk
-> **Next.js 16 · TypeScript · Supabase · PostgreSQL · Zod · Recharts · ExcelJS**
+The code for client projects is private. Each link explains how the project works.
 
-[![Live](https://img.shields.io/badge/Live-369--tradedesk.vercel.app-000?style=flat&logo=vercel)](https://369-tradedesk.vercel.app/)
+| Project | What it does | Links |
+|---|---|---|
+| **369 TradeDesk** | Records every purchase, truck trip and sale for a biomass company, and shows what each trade earned and who still has to pay | [Case study](https://heet-viradiya.vercel.app/work/369-tradedesk) · [Live](https://369-tradedesk.vercel.app) |
+| **369 BIO-ENERGY** | Company website for a pellet maker, with 3D pellets, a savings estimator and enquiry forms | [Case study](https://heet-viradiya.vercel.app/work/369-bioenergy) · [Live](https://www.369bioenergy.in) |
+| **Diaporium StockFlow** | Tracks stock, sales, repacking and returns for a diaper brand | [Case study](https://heet-viradiya.vercel.app/work/diaporium-stockflow) · [Live](https://diaporium-stockflow.vercel.app) |
 
-- Built an internal trading & settlement platform for **369 BIO-ENERGY** linking strictly 1:1:1 purchases, vehicle freight trips, and sales invoices (`TRD` IDs, HSN `44013900`, pre-close GST gates)
-- Enforced exact integer-paise arithmetic using BigInt half-up rounding and deterministic Largest Remainder allocation so split costs never drift
-- Implemented FIFO oldest-due and manual admin payment allocations, backdated edit recalculation, ageing bands (`1–30`, `31–60`, `61–90`, `90+` days), and multi-sheet ExcelJS/CSV exports
+## 🌱 Open Source
 
----
-
-### [IPOLog](https://ipolog.vercel.app/) — Multi-Account IPO & ASBA Command Center
-> **Next.js 16 · TypeScript · Firebase Auth · Firestore · Upstox API · Recharts**
-
-[![Live](https://img.shields.io/badge/Live-ipolog.vercel.app-000?style=flat&logo=vercel)](https://ipolog.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-heet--viradiya/ipolog-181717?style=flat&logo=github)](https://github.com/heet-viradiya/ipolog)
-
-- Tracks IPO bids, bank ASBA utilization, and allotment outcomes across 50+ family and partner accounts with duplicate-category guards
-- Integrates live Upstox IPO feeds (60s in-memory TTL cache) and commits bulk allotment & settlement updates in chunked Firestore `writeBatch` operations up to 450 records
-- Calculates realized/unrealized profit shares and generates ready-to-send WhatsApp settlement summaries paired with pre-filled `upi://pay` links
+| Project | What it does | Links |
+|---|---|---|
+| **IPOLog** | Tracks IPO applications across family and partner accounts, from applying to sharing the profit | [Live](https://ipolog.vercel.app) · [Code](https://github.com/heet-viradiya/ipolog) |
+| **LearnOps** | Coursework platform for colleges with admin, department head, professor and student dashboards | [Live](https://learnops.vercel.app) · [Code](https://github.com/heet-viradiya/learnops) |
+| **Present Perfect** | Gift finder and planner that uses AI to suggest gifts for a person and a budget | [Live](https://presentperfect.vercel.app) · [Code](https://github.com/heet-viradiya/present-perfect) |
 
 ---
 
-### [BankLog](https://banklog.vercel.app/) — Personal Finance & Cash Flow Ledger
-> **Next.js 16 · TypeScript · Firebase Auth · Firestore · Recharts · SheetJS · jsPDF**
+## ✨ This Website
 
-[![Live](https://img.shields.io/badge/Live-banklog.vercel.app-000?style=flat&logo=vercel)](https://banklog.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-heet--viradiya/banklog-181717?style=flat&logo=github)](https://github.com/heet-viradiya/banklog)
+The home page turns loose bills and stock sheets into screenshots of finished apps as you scroll. It is built with Next.js, TypeScript, Tailwind CSS and OGL, and shows a still version to anyone who prefers less movement.
 
-- Synchronizes multi-account net worth, liquid balances, income, expenses, and transfers in real time via Firestore `onSnapshot` listeners
-- Executes income, expense, and inter-account transfer updates inside strict read-before-write Firestore `runTransaction` blocks
-- Supports multi-column CSV/Excel bank statement ingestion (`xlsx`), daily/weekly/monthly/yearly recurring schedules, 6-month Recharts cash flow analytics, and formatted `jspdf-autotable` exports
-
----
-
-### [LearnOps](https://learnops.vercel.app/) — Multi-Role Academic Operations ERP
-> **Next.js 16 · TypeScript · MongoDB · Mongoose · Clerk Auth · Cloudinary · Recharts · Zod**
-
-[![Live](https://img.shields.io/badge/Live-learnops.vercel.app-000?style=flat&logo=vercel)](https://learnops.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-heet--viradiya/learnops-181717?style=flat&logo=github)](https://github.com/heet-viradiya/learnops)
-
-- Coordinates 18 MongoDB/Mongoose domain models across **Admin, HOD, Professor, and Student** RBAC portals backed by Clerk authentication and Svix webhooks
-- Manages hierarchical departments, courses, semesters, classes, bulk CSV/Excel student onboarding, Active Learning Activity (ALA) workflows, and Cloudinary resource uploads (up to 30MB)
-- Streams real-time alerts over Server-Sent Events (`/api/notifications/stream`), runs deadline reminder cron jobs, and logs 26+ audit action types alongside HOD submission heatmaps
-
----
-
-### [CampusClaim](https://campusclaim.vercel.app/) — Smart Campus Lost & Found Portal
-> **Next.js 16 · TypeScript · React 19 Compiler · Tailwind CSS v4 · Framer Motion · Vercel Blob**
-
-[![Live](https://img.shields.io/badge/Live-campusclaim.vercel.app-000?style=flat&logo=vercel)](https://campusclaim.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-heet--viradiya/campusclaim-181717?style=flat&logo=github)](https://github.com/heet-viradiya/campusclaim)
-
-- Replaces fragmented notice boards with a centralized lost-and-found reporting wizard, searchable/filterable item feed, and claim verification dashboard
-- Tracks item and claim lifecycles (`Open`, `Pending`, `Reviewing`, `Approved`, `Returned`) with proof descriptions, claimant messaging UI, and admin moderation views
-- Built with React 19 Compiler and Framer Motion choreography for editorial clarity across public, user, and admin workflows
-
----
-
-### [Present Perfect](https://presentperfect.vercel.app/) — Atelier: Bespoke AI Gifting Concierge
-> **Next.js 16 · TypeScript · Google GenAI (`@google/genai`) · Firebase Auth · Firestore · shadcn/ui**
-
-[![Live](https://img.shields.io/badge/Live-presentperfect.vercel.app-000?style=flat&logo=vercel)](https://presentperfect.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-heet--viradiya/present--perfect-181717?style=flat&logo=github)](https://github.com/heet-viradiya/present-perfect)
-
-- Runs four `@google/genai` API routes (`/recommendations`, `/assistant`, `/personalize-message`, `/presentation-ideas`) with resilient curated concierge fallbacks
-- Supports structured recipient dossiers (interests, traits, dislikes, budgets, milestones) and conversational modifiers (`cheaper`, `more_personal`, `unique`, `practical`, `romantic`, `"Surprise Me"`)
-- Persists 5-tier gift suggestions, active gift plans, multi-item presentation bundles, saved vaults, and gift history per user in Firestore
+```bash
+pnpm install
+pnpm dev
+```
 
 ---
 

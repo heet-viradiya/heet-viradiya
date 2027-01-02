@@ -3,7 +3,7 @@ import {
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
-  type ProjectCaseStudy,
+  type Project,
 } from "@/data/portfolio";
 
 export function serializeJsonLd(data: Record<string, unknown>): string {
@@ -45,9 +45,9 @@ export function getRootGraphJsonLd(): Record<string, unknown> {
           new Set(SKILL_GROUPS.flatMap((group) => group.items))
         ),
         knowsLanguage: [...PROFILE.languages],
-        alumniOf: EDUCATION.map((edu) => ({
+        alumniOf: EDUCATION.filter((edu) => !edu.organization.startsWith("Udemy")).map((edu) => ({
           "@type": "EducationalOrganization",
-          name: edu.institution,
+          name: edu.organization,
         })),
       },
       {
@@ -71,7 +71,7 @@ export function getHomePageJsonLd(): Record<string, unknown> {
     "@type": "ProfilePage",
     "@id": `${BASE_URL}/#profilepage`,
     url: BASE_URL,
-    name: `${PROFILE.name} — ${PROFILE.role} Portfolio`,
+    name: `${PROFILE.name}: ${PROFILE.role} Portfolio`,
     description: PROFILE.summary,
     isPartOf: { "@id": WEBSITE_ID },
     mainEntity: { "@id": PERSON_ID },
@@ -98,7 +98,7 @@ export function getAboutPageJsonLd(): Record<string, unknown> {
         "@type": "AboutPage",
         "@id": `${BASE_URL}/about#aboutpage`,
         url: `${BASE_URL}/about`,
-        name: `About ${PROFILE.name} — ${PROFILE.role}`,
+        name: `About ${PROFILE.name}: ${PROFILE.role}`,
         description: PROFILE.summary,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
@@ -128,7 +128,7 @@ export function getContactPageJsonLd(): Record<string, unknown> {
         "@id": `${BASE_URL}/contact#contactpage`,
         url: `${BASE_URL}/contact`,
         name: `Contact ${PROFILE.name}`,
-        description: `Reach out to ${PROFILE.name} (${PROFILE.email}) in Ahmedabad, India for full-stack software engineering roles and Next.js builds.`,
+        description: `Reach out to ${PROFILE.name} (${PROFILE.email}) in Ahmedabad, India about internships, freelance projects or remote work.`,
         isPartOf: { "@id": WEBSITE_ID },
         mainEntity: { "@id": PERSON_ID },
       },
@@ -161,9 +161,9 @@ export function getWorkCollectionJsonLd(): Record<string, unknown> {
         "@type": "CollectionPage",
         "@id": `${BASE_URL}/work#collection`,
         url: `${BASE_URL}/work`,
-        name: `Selected Engineering Work — ${PROFILE.name}`,
+        name: `Work by ${PROFILE.name}`,
         description:
-          "Production full-stack applications across trading ledgers, IPO tracking, personal finance, academic ERP, campus recovery, and Generative AI.",
+          "Client and open-source web apps and websites built with Next.js and TypeScript.",
         isPartOf: { "@id": WEBSITE_ID },
         author: { "@id": PERSON_ID },
         mainEntity: {
@@ -173,7 +173,7 @@ export function getWorkCollectionJsonLd(): Record<string, unknown> {
             "@type": "ListItem",
             position: idx + 1,
             url: `${BASE_URL}/work/${project.slug}`,
-            name: `${project.title} — ${project.subtitle}`,
+            name: `${project.title}: ${project.subtitle}`,
           })),
         },
       },
@@ -182,7 +182,7 @@ export function getWorkCollectionJsonLd(): Record<string, unknown> {
 }
 
 export function getCaseStudyJsonLd(
-  project: ProjectCaseStudy
+  project: Project
 ): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -215,9 +215,9 @@ export function getCaseStudyJsonLd(
           ? ["CreativeWork", "SoftwareSourceCode"]
           : ["CreativeWork", "WebApplication"],
         "@id": `${BASE_URL}/work/${project.slug}#project`,
-        name: `${project.title} — ${project.subtitle}`,
+        name: `${project.title}: ${project.subtitle}`,
         headline: project.subtitle,
-        description: project.impact,
+        description: project.summary,
         url: `${BASE_URL}/work/${project.slug}`,
         sameAs: project.repoUrl
           ? [project.liveUrl, project.repoUrl]
@@ -229,11 +229,9 @@ export function getCaseStudyJsonLd(
               runtimePlatform: "Next.js",
             }
           : {}),
-        image: `${BASE_URL}${project.image}`,
+        image: `${BASE_URL}${project.cover.src}`,
         thumbnailUrl: `${BASE_URL}/work/${project.slug}/opengraph-image`,
-        keywords: [...project.stack, project.domain, project.categoryLabel].join(
-          ", "
-        ),
+        keywords: project.stack.join(", "),
         author: { "@id": PERSON_ID },
         creator: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },

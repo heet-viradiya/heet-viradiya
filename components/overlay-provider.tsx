@@ -1,6 +1,5 @@
 "use client";
 
-import { useLenis } from "lenis/react";
 import dynamic from "next/dynamic";
 import {
   createContext,
@@ -10,142 +9,63 @@ import {
   useRef,
   useState,
 } from "react";
+import { closeDialogSmoothly } from "@/lib/dialog-utils";
 
-const DynamicCommandPalette = dynamic(
-  () => import("./command-palette").then((mod) => mod.CommandPalette),
+const loadCommandPalette = () =>
+  import("./command-palette").then((mod) => mod.CommandPalette);
+
+const CommandPalette = dynamic(
+  loadCommandPalette,
   { ssr: false }
 );
 
-const DynamicResumeDialog = dynamic(
-  () => import("./resume-dialog").then((mod) => mod.ResumeDialog),
-  { ssr: false }
-);
-
-interface OverlayContextValue {
-  openCommandPalette: () => void;
-  openResumePreview: () => void;
-}
-
-const OverlayContext = createContext<OverlayContextValue>({
-  openCommandPalette: () => {},
-  openResumePreview: () => {},
+const OverlayContext = createContext<{
+  openSearch: () => void;
+  /** Downloads the search early so it opens at once. */
+  prepareSearch: () => void;
+}>({
+  openSearch: () => {},
+  prepareSearch: () => {},
 });
+
+const prepareSearch = () => void loadCommandPalette();
 
 export function useOverlays() {
   return useContext(OverlayContext);
 }
 
+/** Owns the site search, which is only downloaded once someone is about to open it. */
 export function OverlayProvider({ children }: { children: React.ReactNode }) {
-  const lenis = useLenis();
-  const commandDialogRef = useRef<HTMLDialogElement>(null);
-  const resumeDialogRef = useRef<HTMLDialogElement>(null);
-  const pendingOpenRef = useRef<"command" | "resume" | null>(null);
-  const [commandMounted, setCommandMounted] = useState(false);
-  const [resumeMounted, setResumeMounted] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [mounted, setMounted] = useState(false);
 
-  const showModalDialog = useCallback(
-    (
-      targetRef: React.RefObject<HTMLDialogElement | null>,
-      otherRef: React.RefObject<HTMLDialogElement | null>
-    ) => {
-      const dialog = targetRef.current;
-      if (!dialog || dialog.open) return false;
-      if (otherRef.current?.open) {
-        otherRef.current.close();
-      }
-      lenis?.stop();
-      dialog.showModal();
-      return true;
-    },
-    [lenis]
-  );
+  const showDialog = useCallback(() => {
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) dialog.showModal();
+  }, []);
 
-  const openCommandPalette = useCallback(() => {
-    if (showModalDialog(commandDialogRef, resumeDialogRef)) {
-      pendingOpenRef.current = null;
-      return;
-    }
-    if (!commandDialogRef.current) {
-      pendingOpenRef.current = "command";
-      if (resumeDialogRef.current?.open) {
-        resumeDialogRef.current.close();
-      }
-      setCommandMounted(true);
-    }
-  }, [showModalDialog]);
-
-  const openResumePreview = useCallback(() => {
-    if (showModalDialog(resumeDialogRef, commandDialogRef)) {
-      pendingOpenRef.current = null;
-      return;
-    }
-    if (!resumeDialogRef.current) {
-      pendingOpenRef.current = "resume";
-      if (commandDialogRef.current?.open) {
-        commandDialogRef.current.close();
-      }
-      setResumeMounted(true);
-    }
-  }, [showModalDialog]);
-
-  const handleCommandReady = useCallback(() => {
-    if (pendingOpenRef.current !== "command") return;
-    pendingOpenRef.current = null;
-    showModalDialog(commandDialogRef, resumeDialogRef);
-  }, [showModalDialog]);
-
-  const handleResumeReady = useCallback(() => {
-    if (pendingOpenRef.current !== "resume") return;
-    pendingOpenRef.current = null;
-    showModalDialog(resumeDialogRef, commandDialogRef);
-  }, [showModalDialog]);
-
-  const handleDialogClose = useCallback(() => {
-    if (
-      !commandDialogRef.current?.open &&
-      !resumeDialogRef.current?.open &&
-      !pendingOpenRef.current
-    ) {
-      lenis?.start();
-    }
-  }, [lenis]);
+  const openSearch = useCallback(() => {
+    if (dialogRef.current) showDialog();
+    else setMounted(true);
+  }, [showDialog]);
 
   useEffect(() => {
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        if (commandDialogRef.current?.open) {
-          commandDialogRef.current.close();
-        } else {
-          openCommandPalette();
-        }
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") {
+        return;
       }
+      event.preventDefault();
+      if (dialogRef.current?.open) void closeDialogSmoothly(dialogRef.current);
+      else openSearch();
     };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [openCommandPalette]);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [openSearch]);
 
   return (
-    <OverlayContext.Provider
-      value={{ openCommandPalette, openResumePreview }}
-    >
+    <OverlayContext.Provider value={{ openSearch, prepareSearch }}>
       {children}
-      {commandMounted && (
-        <DynamicCommandPalette
-          dialogRef={commandDialogRef}
-          onOpenResume={openResumePreview}
-          onDialogClose={handleDialogClose}
-          onReady={handleCommandReady}
-        />
-      )}
-      {resumeMounted && (
-        <DynamicResumeDialog
-          dialogRef={resumeDialogRef}
-          onDialogClose={handleDialogClose}
-          onReady={handleResumeReady}
-        />
-      )}
+      {mounted && <CommandPalette dialogRef={dialogRef} onReady={showDialog} />}
     </OverlayContext.Provider>
   );
 }

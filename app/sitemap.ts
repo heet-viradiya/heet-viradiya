@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { PROFILE, PROJECTS } from "@/data/portfolio";
 
-const SITE_UPDATED_AT = new Date("2026-12-12T00:00:00.000Z");
+const SITE_UPDATED_AT = new Date("2027-01-02T00:00:00.000Z");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = PROFILE.portfolioUrl;
@@ -18,7 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_UPDATED_AT,
       changeFrequency: "weekly",
       priority: 0.9,
-      images: PROJECTS.map((project) => `${baseUrl}${project.image}`),
+      images: PROJECTS.map((project) => `${baseUrl}${project.cover.src}`),
     },
     {
       url: `${baseUrl}/about`,
@@ -39,7 +39,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: SITE_UPDATED_AT,
     changeFrequency: "monthly",
     priority: 0.85,
-    images: [`${baseUrl}${project.image}`],
+    images: [project.cover, ...project.gallery].map(
+      (image) => `${baseUrl}${image.src}`
+    ),
   }));
 
   return [...staticRoutes, ...projectRoutes];
