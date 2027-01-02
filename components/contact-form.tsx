@@ -8,6 +8,7 @@ import {
 } from "@/data/portfolio";
 import { getIntro } from "@/data/intros";
 import { useReader } from "@/lib/reader-store";
+import { READER_OPTION, pill } from "@/lib/styles";
 
 type FieldName = "name" | "email" | "message";
 type FieldErrors = Partial<Record<FieldName, string>>;
@@ -139,7 +140,7 @@ export function ContactForm() {
         className="space-y-10"
       >
         {/* Hidden from people; automated senders tend to fill it in. */}
-        <div aria-hidden="true" className="visually-hidden">
+        <div aria-hidden="true" className="sr-only">
           <label htmlFor="contact-company">Company</label>
           <input
             id="contact-company"
@@ -156,7 +157,7 @@ export function ContactForm() {
             {CONTACT_TOPICS.map((topic) => (
               <label
                 key={topic}
-                className="reader-option text-mid"
+                className={`${READER_OPTION} text-mid`}
               >
                 <input
                   type="radio"
@@ -204,19 +205,19 @@ export function ContactForm() {
         <button
           type="submit"
           disabled={isSending}
-          className="display-link text-mid min-h-11 cursor-pointer disabled:cursor-wait disabled:text-muted"
+          className={pill("solid")}
         >
           {isSending ? "Sending…" : "Send message"}
         </button>
 
         <div role="status" aria-live="polite">
           {sendState.status === "sent" && (
-            <p className="text-mid">
+            <p className="text-mid motion-safe:animate-appear">
               Message sent. I will reply to the email address you gave.
             </p>
           )}
           {sendState.status === "failed" && (
-            <div className="text-mid space-y-2">
+            <div className="space-y-2 text-mid motion-safe:animate-appear">
               <p>{sendState.message}</p>
               {sendState.emailDraftHref && (
                 <a
@@ -275,7 +276,9 @@ function Field({
     onChange: (
       event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
     ) => onRecheck(name, event.target.value),
-    className: "form-control",
+    // A second line draws itself along the bottom while the field is in use.
+    className:
+      "block w-full border-b border-control bg-[linear-gradient(var(--foreground),var(--foreground))] bg-size-[0_2px] bg-position-[0_100%] bg-no-repeat py-2 text-[1.375rem] leading-normal transition-[border-color,background-size] duration-450 ease-settle hover:border-foreground focus-visible:bg-size-[100%_2px] focus-visible:outline-none aria-invalid:border-foreground forced-colors:border-2",
   };
 
   return (
@@ -289,12 +292,17 @@ function Field({
         </p>
       )}
       {multiline ? (
-        <textarea {...shared} rows={4} maxLength={4000} />
+        <textarea
+          {...shared}
+          rows={4}
+          maxLength={4000}
+          className={`${shared.className} field-sizing-content min-h-24 resize-y`}
+        />
       ) : (
         <input {...shared} type={type} autoComplete={autoComplete} />
       )}
       {error && (
-        <p id={errorId} className="mt-1.5">
+        <p id={errorId} className="mt-1.5 motion-safe:animate-appear">
           {error}
         </p>
       )}

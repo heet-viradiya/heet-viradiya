@@ -6,7 +6,7 @@ const NAV_CLASSES = {
   default: "none",
 } as const;
 
-/** Fades between pages when a project is opened or closed. */
+/** The old page lifts away and the next one rises in its place. */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <ViewTransition enter={NAV_CLASSES} exit={NAV_CLASSES} default="none">

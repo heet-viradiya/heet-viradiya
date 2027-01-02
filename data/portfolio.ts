@@ -41,6 +41,8 @@ export interface Project {
   sampleData: boolean;
   cover: ProjectImage;
   gallery: ProjectImage[];
+  /** What search results show. Titles stay under 45 letters, as the name follows. */
+  search: { title: string; description: string };
   summary: string;
   problem: string;
   solution: string;
@@ -62,6 +64,9 @@ export const PROFILE = {
   resumeHref: "/Heet Viradiya Full Stack Developer Resume.pdf",
   summary:
     "Full-stack developer in Ahmedabad, India. I build web apps and websites with Next.js, React and TypeScript, including trading, inventory and marketing projects for clients. Open to internships, freelance projects and remote work.",
+  /** Short enough for search results to show in full. */
+  searchDescription:
+    "Full-stack developer in Ahmedabad, India, building web apps with Next.js, React and TypeScript. Open to internships, freelance projects and remote work.",
   languages: ["English", "Gujarati", "Hindi"],
 } as const;
 
@@ -99,6 +104,11 @@ export const PROJECTS: Project[] = [
         phoneFocus: "33%",
       },
     ],
+    search: {
+      title: "369 TradeDesk: trading and payments app",
+      description:
+        "A private web app I built for 369 BIO-ENERGY in Bhavnagar. It tracks every purchase, truck trip and sale, with profit per trade and late payments.",
+    },
     summary:
       "One place to record every purchase, truck trip and sale, and see what each trade earned and who still has to pay.",
     problem:
@@ -162,6 +172,11 @@ export const PROJECTS: Project[] = [
         phoneFocus: "6%",
       },
     ],
+    search: {
+      title: "369 BIO-ENERGY: website for a pellet maker",
+      description:
+        "The website I designed and built for 369 BIO-ENERGY, a wood pellet maker in Bhavnagar, with 3D pellets, a savings estimator and enquiry forms.",
+    },
     summary:
       "A website that explains what the company makes, shows the product up close, and brings in quote and site-visit requests.",
     problem:
@@ -222,6 +237,11 @@ export const PROJECTS: Project[] = [
         phoneFocus: "8%",
       },
     ],
+    search: {
+      title: "Diaporium StockFlow: stock and sales app",
+      description:
+        "A stock and sales app I built for the diaper brand DIAPORIUM. It counts every pack sold, repacked or returned, and warns when stock runs low.",
+    },
     summary:
       "Tracks every pack that comes in, sells, gets repacked or comes back, so the stock on screen matches the shelf.",
     problem:
@@ -283,6 +303,11 @@ export const PROJECTS: Project[] = [
         phoneFocus: "34%",
       },
     ],
+    search: {
+      title: "IPOLog: IPO application tracker for families",
+      description:
+        "An open-source IPO tracker for families who apply from several accounts. It follows applications, blocked money, allotment and each person’s profit share.",
+    },
     summary:
       "Keeps IPO applications from many family and partner accounts in one place, from applying to sharing the profit.",
     problem:
@@ -344,6 +369,11 @@ export const PROJECTS: Project[] = [
         phoneFocus: "50%",
       },
     ],
+    search: {
+      title: "LearnOps: coursework platform for colleges",
+      description:
+        "An open-source coursework platform for colleges, built with Next.js and MongoDB. Students submit work, professors grade it and departments see progress.",
+    },
     summary:
       "Students submit work, professors grade it, and departments see progress, each from their own dashboard.",
     problem:
@@ -405,6 +435,11 @@ export const PROJECTS: Project[] = [
         phoneFocus: "8%",
       },
     ],
+    search: {
+      title: "Present Perfect: AI gift finder and planner",
+      description:
+        "An open-source AI gift finder built with Next.js and Google Gemini. Describe a person and a budget, get five gift ideas, then save them or write the card.",
+    },
     summary:
       "Describe a person and a budget, get five gift ideas, then refine them, save them or write the card.",
     problem:

@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     return ["work", "about", "contact"].map((page) => ({
       source: `/${page}`,
       destination: `/#${page === "about" ? "background" : page}`,
-      permanent: false,
+      permanent: true,
     }));
   },
   images: {

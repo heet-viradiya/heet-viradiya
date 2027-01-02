@@ -1,16 +1,22 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { PROFILE } from "@/data/portfolio";
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 
 /** The picture shown when a page is shared. */
-export function createShareImage({
+export async function createShareImage({
   heading,
   text,
 }: {
   heading: string;
   text: string;
 }) {
+  const font = await readFile(
+    join(process.cwd(), "lib/fonts/bricolage-grotesque-medium.ttf")
+  );
+
   return new ImageResponse(
     (
       <div
@@ -49,6 +55,9 @@ export function createShareImage({
         </div>
       </div>
     ),
-    SHARE_IMAGE_SIZE
+    {
+      ...SHARE_IMAGE_SIZE,
+      fonts: [{ name: "Bricolage Grotesque", data: font, weight: 500 }],
+    }
   );
 }

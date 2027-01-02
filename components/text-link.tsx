@@ -1,14 +1,16 @@
-/** A plain underlined link to another site or a file. */
+import { pill } from "@/lib/styles";
+
+/** A link to another site or a file: underlined, or a button when `tone` is set. */
 export function TextLink({
   href,
   about,
-  className = "",
+  tone,
   children,
 }: {
   href: string;
   /** Tells apart links that share the same words, for screen readers. */
   about?: string;
-  className?: string;
+  tone?: "solid" | "quiet";
   children: React.ReactNode;
 }) {
   const leavesSite = !/^(mailto|tel):/.test(href);
@@ -18,7 +20,11 @@ export function TextLink({
       href={href}
       target={leavesSite ? "_blank" : undefined}
       rel={leavesSite ? "noopener noreferrer" : undefined}
-      className={`inline-flex min-h-8 items-center underline decoration-1 underline-offset-4 hover:decoration-2 ${className}`}
+      className={
+        tone
+          ? pill(tone)
+          : "inline-flex min-h-8 items-center underline decoration-1 underline-offset-[0.25em] transition-[text-underline-offset] duration-200 hover:underline-offset-[0.4em]"
+      }
     >
       {children}
       <span className="sr-only">

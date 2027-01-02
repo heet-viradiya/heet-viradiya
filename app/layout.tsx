@@ -1,14 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Hanken_Grotesk } from "next/font/google";
-import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { PROFILE } from "@/data/portfolio";
 import { STYLE_KEY } from "@/lib/brightness-key";
 import { getRootGraphJsonLd, serializeJsonLd } from "@/lib/seo";
+import "./font.css";
 import "./globals.css";
-
-const hankenGrotesk = Hanken_Grotesk({
-  variable: "--font-hanken",
-  subsets: ["latin"],
-});
 
 export const viewport: Viewport = {
   colorScheme: "dark light",
@@ -24,50 +19,30 @@ export const metadata: Metadata = {
     default: `${PROFILE.name} | ${PROFILE.role} in Ahmedabad`,
     template: `%s | ${PROFILE.name}`,
   },
-  description: PROFILE.summary,
+  description: PROFILE.searchDescription,
   applicationName: PROFILE.name,
   authors: [{ name: PROFILE.name, url: PROFILE.portfolioUrl }],
   creator: PROFILE.name,
   publisher: PROFILE.name,
   category: "technology",
-  keywords: [
-    "Heet Viradiya",
-    "heet-viradiya",
-    "Full-Stack Developer",
-    "Full-Stack Developer India",
-    "Next.js Developer Ahmedabad",
-    "TypeScript Engineer",
-    "React Developer",
-    "Freelance web developer Ahmedabad",
-    "Web developer internship",
-    ...PROJECTS.map((project) => project.title),
-  ],
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "/",
     siteName: PROFILE.name,
     title: `${PROFILE.name} | ${PROFILE.role} in Ahmedabad`,
-    description: PROFILE.summary,
+    description: PROFILE.searchDescription,
   },
   twitter: {
     card: "summary_large_image",
     title: `${PROFILE.name} | ${PROFILE.role}`,
-    description: PROFILE.summary,
+    description: PROFILE.searchDescription,
   },
+  // Pages are open to search by default. This allows large pictures and full
+  // text beside a result, without clashing with "noindex" on the 404 page.
   robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
   },
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
     ? {
@@ -78,13 +53,18 @@ export const metadata: Metadata = {
     : {}),
 };
 
-/** Restores the chosen brightness and starts the opening on a first visit. */
+/**
+ * Restores the chosen brightness, and starts the opening whenever the
+ * home page is loaded or refreshed.
+ */
 const FIRST_PAINT = `try {
   var root = document.documentElement;
   var style = localStorage.getItem("${STYLE_KEY}");
   if (style) root.style.cssText = style;
-  if (location.pathname === "/" && !location.hash && !sessionStorage.opened) {
-    sessionStorage.opened = "1";
+  var visit = performance.getEntriesByType("navigation")[0];
+  var isReturn = visit && visit.type === "back_forward";
+  if (location.pathname === "/" && !location.hash && !isReturn) {
+    history.scrollRestoration = "manual";
     root.dataset.opening = "";
   }
 } catch (error) {}`;
@@ -93,10 +73,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth" // New pages open at their place at once
       suppressHydrationWarning // The script below changes it first
-      className={`${hankenGrotesk.variable} antialiased`}
+      className="scroll-smooth antialiased [scrollbar-color:var(--muted)_transparent] [scrollbar-width:thin] motion-reduce:scroll-auto"
     >
-      <body className="bg-background text-foreground">
+      <body className="overflow-x-clip bg-background font-sans leading-snug font-medium wrap-break-word text-foreground selection:bg-foreground selection:text-background">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -105,7 +86,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         />
         {/* Runs before anything is drawn, so nothing flashes. */}
         <script dangerouslySetInnerHTML={{ __html: FIRST_PAINT }} />
-        <a href="#main-content" className="skip-link">
+        <a href="#main-content" className="fixed start-4 -top-full z-200 bg-foreground px-5 py-3 text-background focus:top-4 forced-colors:border-2">
           Skip to main content
         </a>
         {children}

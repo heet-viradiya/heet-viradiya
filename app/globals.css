@@ -36,7 +36,6 @@
   --muted: rgb(133 133 133);
   --control: rgb(100 100 100);
   --mark: none;
-  --ease: cubic-bezier(0.33, 0, 0.2, 1);
 
   accent-color: var(--foreground);
 }
@@ -61,745 +60,244 @@
   }
 }
 
+@theme {
+  --ease-glide: cubic-bezier(0.33, 0, 0.2, 1);
+  --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --text-display: clamp(2.5rem, 1.2rem + 3.8vw, 6rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.03em;
+
+  --text-mid: clamp(1.375rem, 1.25rem + 0.42vw, 1.75rem);
+  --text-mid--line-height: 1.16;
+  --text-mid--letter-spacing: -0.015em;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-control: var(--control);
+  --color-soft: color-mix(in srgb, var(--foreground) 11%, var(--background));
+  --color-soft-mid: color-mix(in srgb, var(--foreground) 16%, var(--background));
+  --color-soft-strong: color-mix(in srgb, var(--foreground) 24%, var(--background));
 
-  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+
+  /* Each word comes up from behind its own line */
+  --animate-word: rise 800ms var(--ease-settle) calc(var(--word-start, 80ms) + var(--i) * 22ms) backwards;
+  --animate-arrive: reveal 700ms var(--ease-settle) 250ms backwards;
+  --animate-appear: appear 350ms var(--ease-settle);
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+
+  /*
+   * The opening. Letters rise and fold back into the first one, which travels
+   * to the corner from 1.4s to 2.4s. The page arrives behind it.
+   */
+  --animate-opening-first: opening-up 800ms var(--ease-settle) 100ms backwards;
+  --animate-opening-letter:
+    opening-up 800ms var(--ease-settle) calc(100ms + var(--i) * 28ms) backwards,
+    opening-fold 320ms ease-in calc(1250ms + (var(--last) - var(--i)) * 16ms) forwards;
+  --animate-opening-role:
+    opening-up 800ms var(--ease-settle) calc(420ms + var(--i) * 70ms) backwards,
+    opening-away 380ms ease-in calc(1200ms + var(--i) * 50ms) forwards;
+  --animate-opening-name: opening-name 1s cubic-bezier(0.7, 0, 0.15, 1) 1.4s both;
+  --animate-opening-mark: opening-hidden 2.4s step-end;
+  --animate-opening-arrive: reveal 900ms var(--ease-settle) calc(var(--page-start) + var(--i, 0) * 45ms) backwards;
+
+  @keyframes rise {
+    from {
+      clip-path: inset(-0.1em -0.1em 100%);
+      translate: 0 100%;
+    }
+    to {
+      clip-path: inset(-0.1em -0.1em -0.25em);
+    }
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      translate: 0 2rem;
+    }
+  }
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      translate: 0 0.375rem;
+    }
+  }
+
+  @keyframes breathe {
+    50% {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes opening-up {
+    from {
+      transform: translateY(130%);
+    }
+  }
+
+  @keyframes opening-fold {
+    to {
+      opacity: 0;
+      transform: translateX(-0.5em);
+    }
+  }
+
+  @keyframes opening-away {
+    to {
+      transform: translateY(130%);
+    }
+  }
+
+  /* From one line above the middle, at full size, to the size of the mark */
+  @keyframes opening-name {
+    from {
+      transform: translateY(calc(50svh - 1em - 1.5625rem));
+    }
+    99.9% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: scale(tan(atan2(1.625rem, var(--text-display))));
+    }
+  }
+
+  @keyframes opening-hidden {
+    from,
+    to {
+      opacity: 0;
+    }
+  }
 }
 
-html {
-  scroll-behavior: smooth;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  scrollbar-width: thin;
-  scrollbar-color: var(--muted) transparent;
-}
+/* The page waits for the letter to pass, which on small screens crosses it */
+[data-opening] {
+  --word-start: 1.95s;
+  --page-start: 2.05s;
 
-::selection {
-  background-color: var(--foreground);
-  color: var(--background);
-}
-
-body {
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1.375;
-  overflow-x: clip;
+  @variant lg {
+    --word-start: 1.78s;
+    --page-start: 1.8s;
+  }
 }
 
 @layer base {
-  h1,
-  h2,
-  h3,
-  h4 {
-    font-weight: inherit;
-  }
-
   p {
-    text-wrap: pretty;
+    @apply text-pretty;
+  }
+
+  :where(a:any-link, button, [tabindex]):focus-visible {
+    @apply outline-[2.5px] outline-offset-3 outline-foreground;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-delay: 0s !important;
+      transition-duration: 0s !important;
+    }
   }
 }
 
-@layer components {
-  /* ---------- Layout ---------- */
+/* ---------- Layout ---------- */
 
-  .page-grid {
-    display: grid;
-    padding-inline: 1.25rem;
+@utility page-grid {
+  @apply grid px-5 sm:px-10 lg:grid-cols-12 lg:gap-x-5;
+}
 
-    @variant sm {
-      padding-inline: 2.5rem;
-    }
+@utility main-column {
+  @apply min-w-0 lg:col-[5/-1];
+}
 
-    @variant lg {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: 1.25rem;
-    }
-  }
+/* ---------- Motion tied to scrolling ---------- */
 
-  .main-column {
-    min-width: 0;
-
-    @variant lg {
-      grid-column: 5 / -1;
-    }
-  }
-
-  .half-grid {
-    display: grid;
-    gap: 1rem 1.25rem;
-
-    @variant sm {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  .page-section {
-    padding-block: 7rem;
-
-    @variant lg {
-      padding-block: 13.75rem;
-    }
-  }
-
-  /* ---------- Type ---------- */
-
-  .display {
-    font-size: clamp(2.5rem, 1.2rem + 3.8vw, 6rem);
-    line-height: 0.98;
-    letter-spacing: -0.03em;
-    overflow-wrap: break-word;
-    text-wrap: wrap;
-  }
-
-  .text-mid {
-    font-size: clamp(1.375rem, 1.25rem + 0.42vw, 1.75rem);
-    line-height: 1.16;
-    letter-spacing: -0.015em;
-  }
-
-  .display-link {
-    text-decoration: underline;
-    text-decoration-thickness: 0.05em;
-    text-underline-offset: 0.1em;
-
-    &:hover {
-      text-decoration-thickness: 0.085em;
-    }
-  }
-
-  /* ---------- Intro ---------- */
-
-  .reader-option {
-    display: inline-flex;
-    min-height: 2.5rem;
-    align-items: center;
-    color: var(--muted);
-    cursor: pointer;
-
-    &:hover,
-    &:has(:checked) {
-      color: var(--foreground);
-    }
-
-    &:has(:checked) {
-      text-decoration: var(--mark);
-      text-underline-offset: 0.25em;
-    }
-
-    &:has(:focus-visible) {
-      outline: 2.5px solid var(--foreground);
-      outline-offset: 2px;
-    }
-  }
-
-  .intro-versions {
-    display: grid;
-
-    > * {
-      grid-area: 1 / 1;
-      visibility: hidden;
-      opacity: 0;
-    }
-
-    > [data-shown] {
-      visibility: visible;
-      opacity: 1;
-      transition: opacity 350ms ease;
-    }
-  }
-
-  /* ---------- Sections at the left ---------- */
-
-  .page-mark {
-    position: fixed;
-    z-index: 30;
-    top: 1.25rem;
-    inset-inline-start: 0.75rem;
-    display: inline-flex;
-    min-height: 2.25rem;
-    align-items: center;
-    padding-inline: 0.5rem;
-    background: var(--background);
-    font-size: 1.625rem;
-    line-height: 1;
-    white-space: pre;
-
-    @variant sm {
-      inset-inline-start: 2rem;
-    }
-  }
-
-  .page-mark-rest {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: calc(100% - 0.5rem);
-    display: flex;
-    align-items: center;
-    padding-inline-end: 0.5rem;
-    background: var(--background);
-    clip-path: inset(0 100% 0 0);
-    pointer-events: none;
-    transition: clip-path 300ms ease-in 60ms;
-
-    > span {
-      margin-inline-start: -0.035em;
-      opacity: 0;
-      transition: 300ms ease-in calc((var(--letters) - 1 - var(--i)) * 10ms);
-      transition-property: margin, opacity;
-    }
-
-    .page-mark:is(:hover, :focus-visible) & {
-      clip-path: inset(0);
-      transition: clip-path 120ms linear;
-
-      > span {
-        margin-inline-start: 0;
-        opacity: 1;
-        transition-delay: calc(var(--i) * 14ms);
-        transition-timing-function: ease-out;
-      }
-    }
-  }
-
-  .page-index-list {
-    /* A full page of its own on small screens */
-    @variant max-lg {
-      position: fixed;
-      z-index: 25;
-      inset: 0;
-      padding: 7rem 1.25rem 6rem;
-      overflow-y: auto;
-      background: var(--background);
-      visibility: hidden;
-      opacity: 0;
-      transition:
-        opacity 200ms ease-in 160ms,
-        visibility 0s 360ms;
-
-      @variant sm {
-        padding-inline: 2.5rem;
-      }
-
-      li {
-        opacity: 0;
-        translate: 0 -0.5rem;
-        transition: 200ms ease-in calc((5 - var(--i)) * 20ms);
-        transition-property: opacity, translate;
-      }
-
-      a {
-        display: flex;
-        min-height: 3.5rem;
-        align-items: center;
-        color: var(--muted);
-        font-size: 2.5rem;
-        line-height: 1;
-        letter-spacing: -0.03em;
-      }
-
-      [data-open] > & {
-        visibility: visible;
-        opacity: 1;
-        transition: opacity 200ms ease-out;
-
-        li {
-          opacity: 1;
-          translate: 0;
-          transition-delay: calc(120ms + var(--i) * 25ms);
-          transition-timing-function: ease-out;
-        }
-      }
-    }
-
-    @variant lg {
-      position: fixed;
-      z-index: 20;
-      top: 13.625rem;
-      inset-inline-start: 2rem;
-
-      /* The page colour behind each word keeps it readable over the pictures */
-      a {
-        display: block;
-        width: fit-content;
-        padding: 0.0625rem 0.5rem;
-        background: var(--background);
-        color: var(--muted);
-      }
-    }
-
-    a:hover,
-    a[aria-current] {
-      color: var(--foreground);
-    }
-
-    a[aria-current] {
-      text-decoration: var(--mark);
-      text-underline-offset: 0.25em;
-    }
-  }
-
-  /* Two lines that cross when the menu is open */
-  .menu-button {
-    position: fixed;
-    z-index: 30;
-    top: 1rem;
-    right: 0.75rem;
-    display: grid;
-    width: 2.75rem;
-    height: 2.75rem;
-    place-content: center;
-    background: var(--background);
-    cursor: pointer;
-
-    @variant sm {
-      right: 2rem;
-    }
-    @variant lg {
-      display: none;
-    }
-
-    &::before,
-    &::after {
-      content: "";
-      grid-area: 1 / 1;
-      width: 1.5rem;
-      height: 2px;
-      background: currentColor;
-      translate: 0 -0.25rem;
-      transition:
-        translate 120ms ease-out 120ms,
-        rotate 120ms ease-in;
-    }
-
-    &::after {
-      translate: 0 0.25rem;
-    }
-
-    &[aria-expanded="true"] {
-      &::before,
-      &::after {
-        translate: 0;
-        rotate: 45deg;
-        transition:
-          translate 120ms ease-in,
-          rotate 120ms ease-out 120ms;
-      }
-
-      &::after {
-        rotate: -45deg;
-      }
-    }
-  }
-
-  /* On small screens this sits beside the letter, where the list is hidden */
-  .page-back {
-    position: fixed;
-    z-index: 20;
-    top: 1.25rem;
-    right: 0.75rem;
-    display: inline-flex;
-    min-height: 2.25rem;
-    align-items: center;
-    padding-inline: 0.5rem;
-    background: var(--background);
-
-    @variant lg {
-      inset: 13.25rem auto auto 2rem;
-    }
-  }
-
-  /* ---------- Controls ---------- */
-
-  .dock {
-    position: fixed;
-    z-index: 40;
-    inset: auto auto 1.5rem 1.25rem;
-    display: flex;
-    align-items: end;
-    gap: 0.5rem;
-
-    @variant lg {
-      inset-inline-start: 1.75rem;
-      flex-direction: column;
-    }
-  }
-
-  .dock-button,
-  .sun-control {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 1.5rem;
-    background: color-mix(in srgb, var(--foreground) 11%, var(--background));
-    color: var(--foreground);
-  }
-
-  .dock-button {
-    display: grid;
-    place-content: center;
-    cursor: pointer;
-    transition: background-color 200ms ease;
-
-    &:hover,
-    &[aria-pressed="true"] {
-      background: color-mix(in srgb, var(--foreground) 24%, var(--background));
-    }
-  }
-
-  .dock-bars {
-    width: 1.4375rem;
-    height: 1.375rem;
-    background: repeating-linear-gradient(
-      90deg,
-      currentColor 0 2px,
-      transparent 2px 5.25px
-    );
-  }
-
-  .sun-control {
-    --track: min(20rem, 100svh - 12rem);
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    transition:
-      height 300ms ease 180ms,
-      background-color 200ms ease;
-
-    &[data-open] {
-      height: calc(3rem + var(--track));
-      background: color-mix(in srgb, var(--foreground) 16%, var(--background));
-      transition:
-        height 300ms ease,
-        background-color 200ms ease;
-    }
-
-    &:has(:focus-visible) {
-      outline: 2.5px solid var(--foreground);
-      outline-offset: 3px;
-    }
-
-    input {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      appearance: none;
-      background: none;
-      writing-mode: vertical-lr;
-      direction: rtl;
-      cursor: pointer;
-      outline: none;
-      pointer-events: none;
-      touch-action: none;
-    }
-
-    &[data-open] input {
-      pointer-events: auto;
-    }
-
-    input::-webkit-slider-thumb {
-      appearance: none;
-      width: 3rem;
-      height: 3rem;
-    }
-
-    input::-moz-range-thumb {
-      width: 3rem;
-      height: 3rem;
-      border: 0;
-      background: none;
-    }
-  }
-
-  .sun-icon {
-    position: absolute;
-    top: 0.5rem;
-    left: 0.5rem;
-    width: 2rem;
-    height: 2rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    transition: rotate 500ms var(--ease);
-
-    [data-open] > & {
-      rotate: 45deg;
-    }
-  }
-
-  .sun-dot {
-    position: absolute;
-    bottom: calc(1.5rem + var(--track) * var(--i) / 16 - 0.125rem);
-    left: calc(50% - 0.125rem);
-    width: 0.25rem;
-    height: 0.25rem;
-    border-radius: 50%;
-    background: color-mix(in srgb, currentColor 40%, transparent);
-    opacity: 0;
-    scale: 0;
-    transition: 180ms ease calc((16 - var(--i)) * 8ms);
-    transition-property: opacity, scale;
-
-    /* The top step sits inside the sun */
-    &:nth-of-type(17) {
-      visibility: hidden;
-    }
-
-    &:nth-of-type(4n + 1) {
-      background: currentColor;
-    }
-
-    [data-open] > & {
-      opacity: 1;
-      scale: 1;
-      transition: 300ms ease calc(var(--i) * 20ms);
-      transition-property: opacity, scale;
-    }
-
-    &[data-current] {
-      visibility: visible;
-      background: currentColor;
-
-      [data-open] > & {
-        scale: 2.5;
-        transition: scale 160ms ease;
-      }
-    }
-
-    &[data-current]:nth-of-type(17) {
-      scale: 1.75;
-    }
-  }
-
-  .column-lines {
-    position: fixed;
-    z-index: 15;
-    inset: 0;
-    pointer-events: none;
-
-    span {
-      border-inline: 1px solid color-mix(in srgb, var(--control) 75%, transparent);
-      clip-path: inset(0 -1px 100%);
-      transition: clip-path 500ms var(--ease) calc(var(--i) * 25ms);
-    }
-
-    &[data-shown] span {
-      clip-path: inset(0 -1px);
-    }
-
-    @variant max-lg {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      column-gap: 1.25rem;
-
-      span:nth-child(n + 5) {
-        display: none;
-      }
-    }
-  }
-
-  /* ---------- Work ---------- */
-
-  .wall {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: start;
-    view-timeline: --wall;
-
-    @variant sm {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-    }
-
-    a {
-      position: relative;
-      display: block;
-      overflow: hidden;
-      transition: opacity 250ms ease;
-    }
-
-    img {
-      width: 100%;
-      height: auto;
-    }
-
-    span {
-      position: absolute;
-      inset: auto auto 0 0;
-      padding: 0.125rem 0.5rem;
-      background: var(--background);
-      color: var(--foreground);
-      opacity: 0;
-      transition: opacity 150ms ease;
-    }
-
-    a:hover > span {
-      opacity: 1;
-    }
-  }
-
-  .wall-column:nth-child(n + 4) {
-    @variant max-sm {
-      display: none;
-    }
-  }
-
-  /* Pointing at one picture keeps its whole project lit */
-  @media (hover: hover) {
-    .wall:has(a:hover) a {
-      opacity: 0.2;
-    }
-
-    .wall:has([data-project="369-tradedesk"]:hover) [data-project="369-tradedesk"],
-    .wall:has([data-project="369-bioenergy"]:hover) [data-project="369-bioenergy"],
-    .wall:has([data-project="diaporium-stockflow"]:hover) [data-project="diaporium-stockflow"],
-    .wall:has([data-project="ipolog"]:hover) [data-project="ipolog"],
-    .wall:has([data-project="learnops"]:hover) [data-project="learnops"],
-    .wall:has([data-project="present-perfect"]:hover) [data-project="present-perfect"] {
-      opacity: 1;
-    }
-  }
-
-  /* Pointing at a project quiets the others */
-  @media (hover: hover) {
-    .project-list > li {
-      transition: opacity 250ms ease;
-    }
-
-    .project-list:has(h3 a:hover) > li:not(:has(h3 a:hover)) {
-      opacity: 0.3;
-    }
-  }
-
-  /* ---------- Values ---------- */
-
-  .values > div {
-    display: grid;
-    align-items: baseline;
-    column-gap: 1.25rem;
-    margin-bottom: 1.25rem;
-
-    @variant sm {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      margin-bottom: 0;
-    }
-  }
-
-  /* ---------- Contact ---------- */
-
-  .open-dot {
-    width: 0.625rem;
-    height: 0.625rem;
-    flex-shrink: 0;
-    border-radius: 50%;
-    background: var(--foreground);
-
+/* As quick or as slow as the reader; still where a browser does not support it */
+@custom-variant scroll-motion {
+  @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      animation: pulse 2.4s ease-in-out infinite;
+      @slot;
     }
   }
+}
 
-  /* ---------- Form ---------- */
-
-  .form-control {
-    display: block;
-    width: 100%;
-    padding: 0.5rem 0;
-    border: 0;
-    border-bottom: 1px solid var(--control);
-    border-radius: 0;
-    background: transparent;
-    color: var(--foreground);
-    font-size: 1.375rem;
-    line-height: 1.5;
-
-    &:hover,
-    &[aria-invalid="true"] {
-      border-color: var(--foreground);
-    }
-
-    &:focus-visible {
-      outline: none;
-      border-color: var(--foreground);
-      box-shadow: 0 1px 0 var(--foreground);
-    }
-  }
-
-  textarea.form-control {
-    field-sizing: content;
-    min-height: 6rem;
-    resize: vertical;
+@utility reveal {
+  @variant scroll-motion {
+    animation: reveal var(--ease-settle) backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 24%;
   }
 }
 
-/* Skip link */
-.skip-link {
-  position: fixed;
-  inset-block-start: -100%;
-  inset-inline-start: 1rem;
-  z-index: 200;
-  padding: 0.75rem 1.25rem;
-  background: var(--foreground);
-  color: var(--background);
+@utility rise {
+  @variant scroll-motion {
+    animation: rise var(--ease-settle) backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 24%;
+  }
 }
 
-.skip-link:focus {
-  inset-block-start: 1rem;
+@utility uncover {
+  @variant scroll-motion {
+    animation: uncover var(--ease-settle) backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
 }
 
-/* Visually hidden utility keeping content accessible to screen readers */
-.visually-hidden:where(:not(:focus-within, :active)) {
-  position: absolute !important;
-  clip-path: inset(50%) !important;
-  overflow: hidden !important;
-  width: 1px !important;
-  height: 1px !important;
-  margin: -1px !important;
-  padding: 0 !important;
-  border: 0 !important;
-  white-space: nowrap !important;
+@utility settle {
+  @variant scroll-motion {
+    animation: settle linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% cover 45%;
+  }
 }
 
-/* Focus rings */
-:where(a:any-link, button, input[type="range"], [tabindex]):focus-visible {
-  outline: 2.5px solid var(--foreground);
-  outline-offset: 3px;
-}
-
-/* Moving between pages: a quick cross-fade */
-::view-transition {
-  pointer-events: none;
-}
-
-::view-transition-old(*),
-::view-transition-new(*) {
-  animation-duration: 280ms;
-}
-
-/* ---------- Scrolling ---------- */
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .wall-column {
-      animation: drift linear both;
-      animation-timeline: --wall;
-
-      &:nth-child(3n + 1) {
-        --from: 0rem;
-        --to: 0rem;
-      }
-      &:nth-child(3n + 2) {
-        --from: 7rem;
-        --to: -5rem;
-      }
-      &:nth-child(3n) {
-        --from: 3rem;
-        --to: -2rem;
-      }
+/* Starts as wide as the text and grows to both edges of the screen */
+@utility grow-wide {
+  @variant scroll-motion {
+    @variant lg {
+      transform-origin: calc(100% - 2.5rem) 0;
+      animation: grow-wide linear backwards;
+      animation-timeline: view();
+      animation-range: entry 30% cover 50%;
     }
+  }
+}
+
+/* Moves from --from to --to while the wall it belongs to passes by */
+@utility drift {
+  @variant scroll-motion {
+    animation: drift linear both;
+    animation-timeline: --wall;
+  }
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(0 0 60%);
+    translate: 0 2rem;
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(1.18);
+  }
+}
+
+@keyframes grow-wide {
+  from {
+    transform: scale(0.655);
   }
 }
 
@@ -812,110 +310,78 @@ body {
   }
 }
 
-@keyframes pulse {
-  50% {
-    opacity: 0.35;
-  }
+/* ---------- Moving between pages ---------- */
+
+/*
+ * The pressed name and picture travel to their place on the next page while the
+ * rest of the old page lifts away. The letter and the controls stay put.
+ */
+::view-transition {
+  pointer-events: none;
 }
 
-/* ---------- Opening ---------- */
-
-/* On the first visit the name holds the page, then the introduction rises. */
-.opening {
-  display: none;
+::view-transition-group(.morph) {
+  z-index: 1;
+  animation-duration: 650ms;
+  animation-timing-function: var(--ease-glide);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  [data-opening] {
-    .opening {
-      position: fixed;
-      z-index: 50;
-      inset: 50% 1.25rem auto;
-      display: block;
-      pointer-events: none;
-      animation: opening-name 2.3s both;
-
-      @variant sm {
-        inset-inline: 2.5rem;
-      }
-    }
-
-    .intro .main-column {
-      animation: opening-rise 1.5s var(--ease) 1.25s both;
-    }
-
-    .page-index,
-    .dock {
-      animation: opening-fade 800ms ease 2.1s both;
-    }
-  }
+::view-transition-old(.morph),
+::view-transition-new(.morph) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  overflow: clip;
+  animation-duration: 350ms;
 }
 
-@keyframes opening-name {
-  0% {
+::view-transition-old(.nav-forward),
+::view-transition-old(.nav-back) {
+  animation: page-out 220ms ease-in both;
+}
+
+::view-transition-new(.nav-forward),
+::view-transition-new(.nav-back) {
+  animation: page-in 600ms var(--ease-settle) 160ms both;
+}
+
+::view-transition-old(.nav-back),
+::view-transition-new(.nav-back) {
+  --shift: -1;
+}
+
+::view-transition-group(page-mark),
+::view-transition-group(page-side),
+::view-transition-group(dock) {
+  z-index: 2;
+}
+
+::view-transition-old(page-side),
+::view-transition-new(page-side) {
+  width: auto;
+  height: auto;
+}
+
+@keyframes page-out {
+  to {
     opacity: 0;
-    translate: 0 -50%;
-  }
-  18%,
-  52% {
-    opacity: 1;
-    translate: 0 -50%;
-    animation-timing-function: var(--ease);
-  }
-  100% {
-    opacity: 0;
-    translate: 0 calc(-50% - 60vh);
+    translate: 0 calc(var(--shift, 1) * -1.5rem);
   }
 }
 
-@keyframes opening-rise {
-  from {
-    transform: translateY(90vh);
-  }
-}
-
-@keyframes opening-fade {
+@keyframes page-in {
   from {
     opacity: 0;
+    translate: 0 calc(var(--shift, 1) * 2.5rem);
   }
-}
-
-.menu-open {
-  overflow: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .intro-versions > [data-shown],
-  .page-mark-rest,
-  .page-mark-rest *,
-  .page-index-list,
-  .page-index-list *,
-  .sun-control,
-  .sun-control *,
-  .column-lines * {
-    transition: none !important;
-  }
-
   ::view-transition-old(*),
   ::view-transition-new(*),
   ::view-transition-group(*) {
     animation-duration: 0s !important;
     animation-delay: 0s !important;
-  }
-}
-
-@media (forced-colors: active) {
-  .skip-link,
-  .form-control,
-  .dock-button {
-    border: 2px solid ButtonText;
-  }
-
-  .dock-bars {
-    forced-color-adjust: none;
   }
 }
