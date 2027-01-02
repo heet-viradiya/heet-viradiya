@@ -60,7 +60,6 @@ Full-Stack Developer building production web applications with **Next.js, React,
 > **Next.js 16 · TypeScript · Supabase · PostgreSQL · Zod · Recharts · ExcelJS**
 
 [![Live](https://img.shields.io/badge/Live-369--tradedesk.vercel.app-000?style=flat&logo=vercel)](https://369-tradedesk.vercel.app/)
-[![GitHub](https://img.shields.io/badge/GitHub-heet--viradiya/369--tradedesk-181717?style=flat&logo=github)](https://github.com/heet-viradiya/369-tradedesk)
 
 - Built an internal trading & settlement platform for **369 BIO-ENERGY** linking strictly 1:1:1 purchases, vehicle freight trips, and sales invoices (`TRD` IDs, HSN `44013900`, pre-close GST gates)
 - Enforced exact integer-paise arithmetic using BigInt half-up rounding and deterministic Largest Remainder allocation so split costs never drift

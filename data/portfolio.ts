@@ -26,7 +26,8 @@ export interface ProjectCaseStudy {
   image: string;
   imageAlt: string;
   liveUrl: string;
-  repoUrl: string;
+  /** Omitted for client projects whose source is private. */
+  repoUrl?: string;
   stack: string[];
   impact: string;
   overview: string;
@@ -68,7 +69,6 @@ export const PROJECTS: ProjectCaseStudy[] = [
     imageAlt:
       "369 TradeDesk executive dashboard showing FY 2026-27 finalized net profit, net sales, revenue trend chart, and margin mix",
     liveUrl: "https://369-tradedesk.vercel.app/",
-    repoUrl: "https://github.com/heet-viradiya/369-tradedesk",
     stack: [
       "Next.js",
       "TypeScript",
@@ -310,6 +310,20 @@ export const PROJECTS: ProjectCaseStudy[] = [
     ],
   },
 ];
+
+const FEATURED_SLUGS: readonly ProjectSlug[] = [
+  "369-tradedesk",
+  "ipolog",
+  "learnops",
+];
+
+export const FEATURED_PROJECTS = PROJECTS.filter((project) =>
+  FEATURED_SLUGS.includes(project.slug)
+);
+
+export const MORE_PROJECTS = PROJECTS.filter(
+  (project) => !FEATURED_SLUGS.includes(project.slug)
+);
 
 export interface SkillGroup {
   id: string;

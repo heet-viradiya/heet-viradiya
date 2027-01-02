@@ -22,6 +22,8 @@ import { useEffect, useState } from "react";
 import {
   ACHIEVEMENTS,
   EDUCATION,
+  FEATURED_PROJECTS,
+  MORE_PROJECTS,
   PROJECTS,
   SKILL_GROUPS,
   getProjectsForSkill,
@@ -305,7 +307,7 @@ export function HomeShowcase() {
                   transitionTypes={["nav-forward"]}
                   className="group inline-flex min-h-10 items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-muted transition-colors hover:text-foreground"
                 >
-                  <span>View All in Grid</span>
+                  <span>View All {PROJECTS.length} Projects</span>
                   <HugeiconsIcon
                     icon={ArrowRight02Icon}
                     size={14}
@@ -318,7 +320,7 @@ export function HomeShowcase() {
               <HairlineRule />
             </div>
 
-            {PROJECTS.map((project, idx) => (
+            {FEATURED_PROJECTS.map((project, idx) => (
               <Reveal key={project.slug} delay={idx === 0 ? 0 : 0.04} y={24}>
                 <article className={idx > 0 ? "group cv-section" : "group"}>
                   <ProjectCardFrame project={project} />
@@ -327,7 +329,7 @@ export function HomeShowcase() {
                     <div className="lg:col-span-6">
                       <div className="flex items-baseline gap-3.5">
                         <span className="font-mono text-xs tracking-wider text-muted">
-                          {project.index}
+                          {String(idx + 1).padStart(2, "0")}
                         </span>
                         <h3 className="font-serif text-2xl leading-snug tracking-[-0.01em] [word-spacing:0.03em] sm:text-3xl">
                           <Link
@@ -393,21 +395,23 @@ export function HomeShowcase() {
                               aria-hidden="true"
                             />
                           </a>
-                          <a
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            data-cursor="OPEN"
-                            className="inline-flex min-h-8 items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[0.7rem] text-muted transition-colors hover:border-border-control hover:bg-surface-elevated hover:text-foreground"
-                          >
-                            GitHub
-                            <HugeiconsIcon
-                              icon={ArrowUpRight01Icon}
-                              size={12}
-                              strokeWidth={1.75}
-                              aria-hidden="true"
-                            />
-                          </a>
+                          {project.repoUrl && (
+                            <a
+                              href={project.repoUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              data-cursor="OPEN"
+                              className="inline-flex min-h-8 items-center gap-1 rounded-full border border-border bg-surface px-3 py-1 font-mono text-[0.7rem] text-muted transition-colors hover:border-border-control hover:bg-surface-elevated hover:text-foreground"
+                            >
+                              GitHub
+                              <HugeiconsIcon
+                                icon={ArrowUpRight01Icon}
+                                size={12}
+                                strokeWidth={1.75}
+                                aria-hidden="true"
+                              />
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>
@@ -416,6 +420,56 @@ export function HomeShowcase() {
                 </article>
               </Reveal>
             ))}
+
+            <Reveal y={18}>
+              <div>
+                <h3 className="font-serif text-2xl sm:text-3xl">
+                  More Projects
+                </h3>
+                <ul className="mt-6 border-t border-border">
+                  {MORE_PROJECTS.map((project) => (
+                    <li key={project.slug} className="border-b border-border">
+                      <Link
+                        href={`/work/${project.slug}`}
+                        transitionTypes={["nav-forward"]}
+                        data-cursor="VIEW"
+                        className="group/more flex min-h-16 items-center justify-between gap-5 py-5 transition-colors hover:text-accent"
+                      >
+                        <span className="grid gap-1 sm:flex sm:items-baseline sm:gap-4">
+                          <span className="font-serif text-xl sm:text-2xl">
+                            {project.title}
+                          </span>
+                          <span className="text-sm text-muted">
+                            {project.subtitle}
+                          </span>
+                        </span>
+                        <HugeiconsIcon
+                          icon={ArrowRight02Icon}
+                          size={18}
+                          strokeWidth={1.75}
+                          className="shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/more:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/work"
+                  transitionTypes={["nav-forward"]}
+                  className="group mt-8 inline-flex min-h-11 items-center gap-2 rounded-full border border-border-control px-6 py-2.5 text-sm font-medium transition-colors hover:bg-surface"
+                >
+                  <span>View All {PROJECTS.length} Projects</span>
+                  <HugeiconsIcon
+                    icon={ArrowRight02Icon}
+                    size={16}
+                    strokeWidth={1.75}
+                    className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+            </Reveal>
           </section>
 
           <section

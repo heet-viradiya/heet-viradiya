@@ -16,11 +16,21 @@ import {
 } from "motion/react";
 import * as m from "motion/react-m";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { PROFILE } from "@/data/portfolio";
 import { useToast } from "./toast-provider";
 
+const subscribeNever = () => () => {};
+const getCurrentYear = () => new Date().getFullYear();
+// Prerendered HTML can't read the clock; the browser corrects this on load.
+const getPrerenderedYear = () => 2027;
+
 export function SiteFooter() {
+  const currentYear = useSyncExternalStore(
+    subscribeNever,
+    getCurrentYear,
+    getPrerenderedYear
+  );
   const footerRef = useRef<HTMLElement>(null);
   const lenis = useLenis();
   const prefersReduced = useReducedMotion();
@@ -172,7 +182,7 @@ export function SiteFooter() {
               <span aria-hidden="true">/</span>
               <span>{PROFILE.location}</span>
               <span aria-hidden="true">/</span>
-              <span>&copy; 2026</span>
+              <span>&copy; {currentYear}</span>
             </div>
           </div>
 

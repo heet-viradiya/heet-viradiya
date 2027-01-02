@@ -361,21 +361,23 @@ export function WorkGrid() {
                             aria-hidden="true"
                           />
                         </a>
-                        <a
-                          href={project.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          data-cursor="OPEN"
-                          className="inline-flex items-center gap-0.5 font-mono text-xs text-muted transition-colors hover:text-foreground"
-                        >
-                          Repo
-                          <HugeiconsIcon
-                            icon={ArrowUpRight01Icon}
-                            size={12}
-                            strokeWidth={1.75}
-                            aria-hidden="true"
-                          />
-                        </a>
+                        {project.repoUrl && (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-cursor="OPEN"
+                            className="inline-flex items-center gap-0.5 font-mono text-xs text-muted transition-colors hover:text-foreground"
+                          >
+                            Repo
+                            <HugeiconsIcon
+                              icon={ArrowUpRight01Icon}
+                              size={12}
+                              strokeWidth={1.75}
+                              aria-hidden="true"
+                            />
+                          </a>
+                        )}
                         <Link
                           href={`/work/${project.slug}`}
                           prefetch={true}

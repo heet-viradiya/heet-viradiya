@@ -211,16 +211,24 @@ export function getCaseStudyJsonLd(
         ],
       },
       {
-        "@type": ["CreativeWork", "SoftwareSourceCode"],
+        "@type": project.repoUrl
+          ? ["CreativeWork", "SoftwareSourceCode"]
+          : ["CreativeWork", "WebApplication"],
         "@id": `${BASE_URL}/work/${project.slug}#project`,
         name: `${project.title} — ${project.subtitle}`,
         headline: project.subtitle,
         description: project.impact,
         url: `${BASE_URL}/work/${project.slug}`,
-        sameAs: [project.liveUrl, project.repoUrl],
-        codeRepository: project.repoUrl,
-        programmingLanguage: "TypeScript",
-        runtimePlatform: "Next.js",
+        sameAs: project.repoUrl
+          ? [project.liveUrl, project.repoUrl]
+          : [project.liveUrl],
+        ...(project.repoUrl
+          ? {
+              codeRepository: project.repoUrl,
+              programmingLanguage: "TypeScript",
+              runtimePlatform: "Next.js",
+            }
+          : {}),
         image: `${BASE_URL}${project.image}`,
         thumbnailUrl: `${BASE_URL}/work/${project.slug}/opengraph-image`,
         keywords: [...project.stack, project.domain, project.categoryLabel].join(

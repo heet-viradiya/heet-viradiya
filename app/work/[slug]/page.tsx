@@ -149,21 +149,23 @@ async function CaseStudyDetails({
                     aria-hidden="true"
                   />
                 </a>
-                <a
-                  href={project.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-cursor="OPEN"
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-hero-fg transition-colors hover:bg-white/12"
-                >
-                  <span>Source on GitHub</span>
-                  <HugeiconsIcon
-                    icon={ArrowUpRight01Icon}
-                    size={14}
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                </a>
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-cursor="OPEN"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-full border border-white/25 bg-white/[0.06] px-5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-hero-fg transition-colors hover:bg-white/12"
+                  >
+                    <span>Source on GitHub</span>
+                    <HugeiconsIcon
+                      icon={ArrowUpRight01Icon}
+                      size={14}
+                      strokeWidth={1.75}
+                      aria-hidden="true"
+                    />
+                  </a>
+                )}
               </div>
             </Reveal>
           </div>
