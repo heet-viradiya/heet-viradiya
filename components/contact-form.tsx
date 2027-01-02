@@ -1,14 +1,13 @@
 "use client";
 
-import { useSearchParams } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import {
   CONTACT_TOPICS,
   PROFILE,
   type ContactTopic,
 } from "@/data/portfolio";
-import { ButtonLink, buttonClasses } from "./button-link";
-import { CopyEmailButton } from "./copy-email-button";
+import { getIntro } from "@/data/intros";
+import { useReader } from "@/lib/reader-store";
 
 type FieldName = "name" | "email" | "message";
 type FieldErrors = Partial<Record<FieldName, string>>;
@@ -45,21 +44,11 @@ function buildEmailDraft(
   return `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
 }
 
-/** Picks the topic from links such as /contact?topic=Internship. */
-export function ContactFormFromLink() {
-  const requested = useSearchParams().get("topic");
-  return (
-    <ContactForm
-      initialTopic={CONTACT_TOPICS.find((topic) => topic === requested)}
-    />
-  );
-}
-
-export function ContactForm({
-  initialTopic = CONTACT_TOPICS[0],
-}: {
-  initialTopic?: ContactTopic;
-}) {
+/** Starts on the topic that suits the kind of visitor chosen in the introduction. */
+export function ContactForm() {
+  const suggestedTopic = getIntro(useReader()).topic;
+  const [chosenTopic, setChosenTopic] = useState<ContactTopic>();
+  const activeTopic = chosenTopic ?? suggestedTopic;
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [sendState, setSendState] = useState<SendState>({ status: "idle" });
@@ -142,13 +131,12 @@ export function ContactForm({
   const isSending = sendState.status === "sending";
 
   return (
-    <div className="grid gap-14 lg:grid-cols-12 lg:gap-16">
       <form
         ref={formRef}
         noValidate
         onSubmit={handleSubmit}
         aria-label={`Message ${PROFILE.name}`}
-        className="space-y-7 lg:col-span-7"
+        className="space-y-10"
       >
         {/* Hidden from people; automated senders tend to fill it in. */}
         <div aria-hidden="true" className="visually-hidden">
@@ -163,18 +151,19 @@ export function ContactForm({
         </div>
 
         <fieldset>
-          <legend className="font-medium">What is it about?</legend>
-          <div className="mt-2.5 flex flex-wrap gap-2">
+          <legend>What is it about?</legend>
+          <div className="flex flex-wrap gap-x-5">
             {CONTACT_TOPICS.map((topic) => (
               <label
                 key={topic}
-                className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-border-control px-4 text-[0.9375rem] transition-colors hover:bg-surface has-checked:border-foreground has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-[2.5px] has-focus-visible:outline-offset-3 has-focus-visible:outline-accent"
+                className="reader-option text-mid"
               >
                 <input
                   type="radio"
                   name="topic"
                   value={topic}
-                  defaultChecked={topic === initialTopic}
+                  checked={topic === activeTopic}
+                  onChange={() => setChosenTopic(topic)}
                   className="sr-only"
                 />
                 {topic}
@@ -183,7 +172,7 @@ export function ContactForm({
           </div>
         </fieldset>
 
-        <div className="grid gap-7 sm:grid-cols-2">
+        <div className="grid gap-x-5 gap-y-10 sm:grid-cols-2">
           <Field
             label="Your name"
             name="name"
@@ -215,27 +204,24 @@ export function ContactForm({
         <button
           type="submit"
           disabled={isSending}
-          className={buttonClasses(
-            "solid",
-            "min-h-12 px-7 disabled:cursor-wait disabled:opacity-70"
-          )}
+          className="display-link text-mid min-h-11 cursor-pointer disabled:cursor-wait disabled:text-muted"
         >
           {isSending ? "Sending…" : "Send message"}
         </button>
 
         <div role="status" aria-live="polite">
           {sendState.status === "sent" && (
-            <p className="rounded-xl border border-success/40 bg-success/10 px-4 py-3">
+            <p className="text-mid">
               Message sent. I will reply to the email address you gave.
             </p>
           )}
           {sendState.status === "failed" && (
-            <div className="space-y-3 rounded-xl border border-error/40 bg-error-bg px-4 py-3.5">
+            <div className="text-mid space-y-2">
               <p>{sendState.message}</p>
               {sendState.emailDraftHref && (
                 <a
                   href={sendState.emailDraftHref}
-                  className={buttonClasses("outline")}
+                  className="inline-flex min-h-8 items-center underline underline-offset-4"
                 >
                   Open in email app
                 </a>
@@ -244,48 +230,6 @@ export function ContactForm({
           )}
         </div>
       </form>
-
-      <aside aria-label="Other ways to reach me" className="lg:col-span-5">
-        <h2 className="text-2xl">Prefer to write directly?</h2>
-        <dl className="mt-5 space-y-4">
-          <div>
-            <dt className="text-sm text-muted">Email</dt>
-            <dd>
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="inline-flex min-h-11 items-center text-lg break-all underline decoration-1 underline-offset-4 hover:text-accent"
-              >
-                {PROFILE.email}
-              </a>
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-muted">Phone</dt>
-            <dd>
-              <a
-                href={`tel:${PROFILE.phone.replace(/\s/g, "")}`}
-                className="inline-flex min-h-11 items-center text-lg underline decoration-1 underline-offset-4 hover:text-accent"
-              >
-                {PROFILE.phone}
-              </a>
-            </dd>
-          </div>
-          <div>
-            <dt className="text-sm text-muted">Location</dt>
-            <dd className="mt-1 text-lg">{PROFILE.location}</dd>
-          </div>
-        </dl>
-        <div className="mt-6 flex flex-wrap gap-2.5">
-          <CopyEmailButton />
-          <ButtonLink href={PROFILE.linkedin} variant="outline">
-            LinkedIn
-          </ButtonLink>
-          <ButtonLink href={PROFILE.github} variant="outline">
-            GitHub
-          </ButtonLink>
-        </div>
-      </aside>
-    </div>
   );
 }
 
@@ -336,21 +280,21 @@ function Field({
 
   return (
     <div>
-      <label htmlFor={id} className="font-medium">
+      <label htmlFor={id}>
         {label}
       </label>
       {hint && (
-        <p id={hintId} className="mt-0.5 text-sm text-muted">
+        <p id={hintId} className="text-muted">
           {hint}
         </p>
       )}
       {multiline ? (
-        <textarea {...shared} rows={7} maxLength={4000} />
+        <textarea {...shared} rows={4} maxLength={4000} />
       ) : (
         <input {...shared} type={type} autoComplete={autoComplete} />
       )}
       {error && (
-        <p id={errorId} className="mt-1.5 text-sm text-error">
+        <p id={errorId} className="mt-1.5">
           {error}
         </p>
       )}

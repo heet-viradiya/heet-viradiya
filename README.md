@@ -53,7 +53,7 @@ The code for client projects is private. Each link explains how the project work
 
 ## ✨ This Website
 
-The home page turns loose bills and stock sheets into screenshots of finished apps as you scroll. It is built with Next.js, TypeScript, Tailwind CSS and OGL, and shows a still version to anyone who prefers less movement.
+One long page in black and white, where the project pictures bring the colour. The introduction changes for whoever is reading, and visitors can set the brightness or show the column lines. Built with Next.js, TypeScript and Tailwind CSS.
 
 ```bash
 pnpm install

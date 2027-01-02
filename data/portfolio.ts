@@ -39,8 +39,6 @@ export interface Project {
   needsLogin: boolean;
   /** True when the screenshots use made-up names and numbers. */
   sampleData: boolean;
-  heroColor: string;
-  accentColor: string;
   cover: ProjectImage;
   gallery: ProjectImage[];
   summary: string;
@@ -67,30 +65,10 @@ export const PROFILE = {
   languages: ["English", "Gujarati", "Hindi"],
 } as const;
 
-/** Visitor types the site speaks to. `topic` preselects the contact form. */
-export const OPEN_TO = [
-  {
-    topic: "Internship",
-    title: "Internships",
-    text: "I am studying computer engineering and have completed a web development internship. Six projects I built are live today.",
-    action: "Talk about an internship",
-  },
-  {
-    topic: "Freelance project",
-    title: "Freelance projects",
-    text: "Business websites, stock and sales tools, dashboards and reports. I handle the design, the build and putting it online.",
-    action: "Describe your project",
-  },
-  {
-    topic: "Remote work",
-    title: "Remote work",
-    text: "I work from Ahmedabad on India time, and speak English, Gujarati and Hindi.",
-    action: "Ask about remote work",
-  },
-] as const;
-
 export const CONTACT_TOPICS = [
-  ...OPEN_TO.map((item) => item.topic),
+  "Internship",
+  "Freelance project",
+  "Remote work",
   "Something else",
 ] as const;
 
@@ -107,8 +85,6 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://369-tradedesk.vercel.app",
     needsLogin: true,
     sampleData: true,
-    heroColor: "#16301f",
-    accentColor: "#9fd8ae",
     cover: {
       src: "/projects/369-tradedesk-home.webp",
       alt: "369 TradeDesk home screen with money to receive, money to pay, late bills and a monthly profit chart",
@@ -173,8 +149,6 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://www.369bioenergy.in",
     needsLogin: false,
     sampleData: false,
-    heroColor: "#1b2f14",
-    accentColor: "#e3c65c",
     cover: {
       src: "/projects/369-bioenergy-home.webp",
       alt: "369 BIO-ENERGY home page with the numbers 3, 6 and 9 built from wood pellets above a forest",
@@ -234,8 +208,6 @@ export const PROJECTS: Project[] = [
     liveUrl: "https://diaporium-stockflow.vercel.app",
     needsLogin: true,
     sampleData: true,
-    heroColor: "#131d33",
-    accentColor: "#9dbdf2",
     cover: {
       src: "/projects/diaporium-stockflow-overview.webp",
       alt: "Diaporium StockFlow overview with available packs, packs sold, low stock and a daily stock chart",
@@ -297,8 +269,6 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/heet-viradiya/ipolog",
     needsLogin: true,
     sampleData: true,
-    heroColor: "#102c2b",
-    accentColor: "#8fd6cc",
     cover: {
       src: "/projects/ipolog-dashboard.webp",
       alt: "IPOLog dashboard with net profit, money blocked in applications, holdings and realised profit",
@@ -360,8 +330,6 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/heet-viradiya/learnops",
     needsLogin: true,
     sampleData: true,
-    heroColor: "#102a3f",
-    accentColor: "#8fcaf0",
     cover: {
       src: "/projects/learnops-dashboard.webp",
       alt: "LearnOps admin dashboard with totals for users, departments, courses and classes",
@@ -423,8 +391,6 @@ export const PROJECTS: Project[] = [
     repoUrl: "https://github.com/heet-viradiya/present-perfect",
     needsLogin: false,
     sampleData: false,
-    heroColor: "#3a1512",
-    accentColor: "#f4c84d",
     cover: {
       src: "/projects/present-perfect-home.webp",
       alt: "Present Perfect home page with a quick gift search and an example gift card",
@@ -476,16 +442,6 @@ export const PROJECTS: Project[] = [
     stack: ["Next.js", "TypeScript", "Google Gemini", "Firebase Auth", "Firestore", "Tailwind CSS"],
   },
 ];
-
-const RESUME_SLUGS: ProjectSlug[] = [
-  "369-tradedesk",
-  "diaporium-stockflow",
-  "ipolog",
-  "learnops",
-];
-export const RESUME_PROJECTS = PROJECTS.filter((p) =>
-  RESUME_SLUGS.includes(p.slug)
-);
 
 export const SKILL_GROUPS = [
   {
@@ -548,43 +504,8 @@ export const EDUCATION = [
   },
 ] as const;
 
-const ALL_SLUGS = PROJECTS.map((p) => p.slug);
-
-/** Skills used across projects that are not listed in each project's stack. */
-const SHARED_SKILLS: Record<string, ProjectSlug[]> = {
-  React: ALL_SLUGS,
-  "Tailwind CSS": ALL_SLUGS,
-  "shadcn/ui": ALL_SLUGS,
-  Vercel: ALL_SLUGS,
-  "Next.js Server Actions": ["369-tradedesk", "learnops"],
-  "REST APIs": ["369-bioenergy", "ipolog", "learnops", "present-perfect"],
-  Motion: [
-    "369-tradedesk",
-    "369-bioenergy",
-    "diaporium-stockflow",
-    "ipolog",
-    "learnops",
-    "present-perfect",
-  ],
-};
-
 export function getProjectBySlug(slug: string): Project | undefined {
   return PROJECTS.find((p) => p.slug === slug);
-}
-
-export function getProjectsForSkill(skill: string): Project[] {
-  const wanted = skill.trim().toLowerCase();
-  if (!wanted) return [];
-
-  const shared = Object.entries(SHARED_SKILLS).find(
-    ([name]) => name.toLowerCase() === wanted
-  )?.[1];
-
-  return PROJECTS.filter(
-    (project) =>
-      shared?.includes(project.slug) ||
-      project.stack.some((item) => item.toLowerCase() === wanted)
-  );
 }
 
 export function getProjectKindLabel(kind: ProjectKind): string {

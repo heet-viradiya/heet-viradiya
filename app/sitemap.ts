@@ -12,25 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: SITE_UPDATED_AT,
       changeFrequency: "weekly",
       priority: 1.0,
-    },
-    {
-      url: `${baseUrl}/work`,
-      lastModified: SITE_UPDATED_AT,
-      changeFrequency: "weekly",
-      priority: 0.9,
       images: PROJECTS.map((project) => `${baseUrl}${project.cover.src}`),
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: SITE_UPDATED_AT,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: SITE_UPDATED_AT,
-      changeFrequency: "monthly",
-      priority: 0.8,
     },
   ];
 

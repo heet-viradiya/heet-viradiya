@@ -1,7 +1,6 @@
 import {
   EDUCATION,
   PROFILE,
-  PROJECTS,
   SKILL_GROUPS,
   type Project,
 } from "@/data/portfolio";
@@ -78,109 +77,6 @@ export function getHomePageJsonLd(): Record<string, unknown> {
   };
 }
 
-export function getAboutPageJsonLd(): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "About",
-            item: `${BASE_URL}/about`,
-          },
-        ],
-      },
-      {
-        "@type": "AboutPage",
-        "@id": `${BASE_URL}/about#aboutpage`,
-        url: `${BASE_URL}/about`,
-        name: `About ${PROFILE.name}: ${PROFILE.role}`,
-        description: PROFILE.summary,
-        isPartOf: { "@id": WEBSITE_ID },
-        mainEntity: { "@id": PERSON_ID },
-      },
-    ],
-  };
-}
-
-export function getContactPageJsonLd(): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: BASE_URL },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Contact",
-            item: `${BASE_URL}/contact`,
-          },
-        ],
-      },
-      {
-        "@type": "ContactPage",
-        "@id": `${BASE_URL}/contact#contactpage`,
-        url: `${BASE_URL}/contact`,
-        name: `Contact ${PROFILE.name}`,
-        description: `Reach out to ${PROFILE.name} (${PROFILE.email}) in Ahmedabad, India about internships, freelance projects or remote work.`,
-        isPartOf: { "@id": WEBSITE_ID },
-        mainEntity: { "@id": PERSON_ID },
-      },
-    ],
-  };
-}
-
-export function getWorkCollectionJsonLd(): Record<string, unknown> {
-  return {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: "Home",
-            item: BASE_URL,
-          },
-          {
-            "@type": "ListItem",
-            position: 2,
-            name: "Work",
-            item: `${BASE_URL}/work`,
-          },
-        ],
-      },
-      {
-        "@type": "CollectionPage",
-        "@id": `${BASE_URL}/work#collection`,
-        url: `${BASE_URL}/work`,
-        name: `Work by ${PROFILE.name}`,
-        description:
-          "Client and open-source web apps and websites built with Next.js and TypeScript.",
-        isPartOf: { "@id": WEBSITE_ID },
-        author: { "@id": PERSON_ID },
-        mainEntity: {
-          "@type": "ItemList",
-          numberOfItems: PROJECTS.length,
-          itemListElement: PROJECTS.map((project, idx) => ({
-            "@type": "ListItem",
-            position: idx + 1,
-            url: `${BASE_URL}/work/${project.slug}`,
-            name: `${project.title}: ${project.subtitle}`,
-          })),
-        },
-      },
-    ],
-  };
-}
-
 export function getCaseStudyJsonLd(
   project: Project
 ): Record<string, unknown> {
@@ -200,7 +96,7 @@ export function getCaseStudyJsonLd(
             "@type": "ListItem",
             position: 2,
             name: "Work",
-            item: `${BASE_URL}/work`,
+            item: `${BASE_URL}/#work`,
           },
           {
             "@type": "ListItem",

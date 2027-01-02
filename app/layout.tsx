@@ -1,30 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Geist } from "next/font/google";
-import Script from "next/script";
-import { Providers } from "@/components/providers";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
+import { Hanken_Grotesk } from "next/font/google";
 import { PROFILE, PROJECTS } from "@/data/portfolio";
+import { STYLE_KEY } from "@/lib/brightness-key";
 import { getRootGraphJsonLd, serializeJsonLd } from "@/lib/seo";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const hankenGrotesk = Hanken_Grotesk({
+  variable: "--font-hanken",
   subsets: ["latin"],
-});
-
-const fraunces = Fraunces({
-  variable: "--font-title-display",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
-  axes: ["SOFT", "WONK", "opsz"],
 });
 
 export const viewport: Viewport = {
-  colorScheme: "light dark",
+  colorScheme: "dark light",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf6eb" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d1013" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
@@ -88,30 +78,37 @@ export const metadata: Metadata = {
     : {}),
 };
 
+/** Restores the chosen brightness and starts the opening on a first visit. */
+const FIRST_PAINT = `try {
+  var root = document.documentElement;
+  var style = localStorage.getItem("${STYLE_KEY}");
+  if (style) root.style.cssText = style;
+  if (location.pathname === "/" && !location.hash && !sessionStorage.opened) {
+    sessionStorage.opened = "1";
+    root.dataset.opening = "";
+  }
+} catch (error) {}`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${fraunces.variable} h-full antialiased`}
+      suppressHydrationWarning // The script below changes it first
+      className={`${hankenGrotesk.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+      <body className="bg-background text-foreground">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: serializeJsonLd(getRootGraphJsonLd()),
           }}
         />
-        <Script id="color-scheme-init" strategy="beforeInteractive">
-          {`try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=s;}}catch(e){}`}
-        </Script>
+        {/* Runs before anything is drawn, so nothing flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: FIRST_PAINT }} />
         <a href="#main-content" className="skip-link">
           Skip to main content
         </a>
-        <Providers>
-          <SiteHeader />
-          <div className="flex-1">{children}</div>
-          <SiteFooter />
-        </Providers>
+        {children}
       </body>
     </html>
   );

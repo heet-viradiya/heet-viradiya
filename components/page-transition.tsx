@@ -6,7 +6,7 @@ const NAV_CLASSES = {
   default: "none",
 } as const;
 
-/** Slides a page in or out depending on the direction of navigation. */
+/** Fades between pages when a project is opened or closed. */
 export function PageTransition({ children }: { children: React.ReactNode }) {
   return (
     <ViewTransition enter={NAV_CLASSES} exit={NAV_CLASSES} default="none">
